@@ -256,6 +256,9 @@ BLOCK_OVERBLOCK_ROOTS = {
     "amazonaws.com","azureedge.net","azurefd.net","fastly.net","fastlylb.net",
     # 国民级 App / 服务主域
     "amap.com","autonavi.com","dianping.com","126.com","google.com","bytedance.com",
+    # 百度主站 CDN：a.shifen.com 是 www.baidu.com 的 CNAME 目标，整域拦截会误伤百度主站
+    # (旗下精确广告/追踪子域如 hm.e.shifen.com / collector.n.shifen.com 不受影响)
+    "a.shifen.com",
 }
 
 def norm(d): return d.strip().lower().rstrip(".")
