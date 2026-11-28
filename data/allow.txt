@@ -1,5 +1,5 @@
 ! 放行白名单 | 全量版可选导入，优先级最高
-! 纯域名 11459 + 通配符 557
+! 纯域名 11460 + 通配符 557
 ============================================================
 
 @@||000714.xyz^
@@ -3537,6 +3537,7 @@
 @@||einthusan.tv^
 @@||eircomphonebook.ie^
 @@||ekamus.info^
+@@||ekitan.com^
 @@||eksenload.site^
 @@||elabs12.com^
 @@||elconfidencial.com^
