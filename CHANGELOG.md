@@ -42,12 +42,18 @@
 - **白名单**：约 1.2 万条（12,015），仅供全量版可选订阅（精简版无需）
 - **自动更新**：GitHub Actions 每 6 小时无人值守更新 + watchdog 看门狗每 2 小时兜底；Actions 直连 scp 推送到服务器，热刷新零中断；源清单 `urls.txt` 新增源自动纳入
 - **数据源**：89 个开源规则源（15 号因 WAF 拦截页跳过，41 号 trli-Pro 为超大全球黑名单，42 号 EasyList-China，43–90 为 hagezi/官方推荐等源）
-- **服务器**：DoH/DoT 加密入口 `zhcluck.duckdns.org`，6 个加密 DoH 上游并行 + 乐观缓存，IPv6 开启、ECS/DNSSEC 关闭
+- **服务器**：DoH/DoT 加密入口 `zhcluck.duckdns.org`，6 个加密 DoH 上游并行 + 乐观缓存，IPv6 开启、ECS 开启（按客户端 /24 子网调度，修复掌盟等活动页 CDN 跨网错配）、DNSSEC 关闭
 
 ## 2026-11-26
 
 | 时间 | 类型 | 更新内容 |
 |---|---|---|
 | 08:01 | 重大修复 | 修复 App Store / iCloud / Apple Music 打不开：07:37 轮自动更新引入的 `||akadns.net^` 整域 CDN 规则，把 Apple 依赖的 Akamai CDN（CNAME 到 akadns.net）全部误杀成 `0.0.0.0`。在 `update_rules.py` 新增 `BLOCK_CDN_ROOTS`（akadns/cloudfront/azure/fastly/amazonaws 等 14 个根域），只剔除「整域 CDN 一把梭」规则，旗下具体广告子域（如 `a1.adformnet.akadns.net`）全部保留。规则数仍 750 万，去广告能力不变；同时清理服务器上临时加的苹果 user_rules 冗余白名单，源头已根治无需兜底 |
+
+## 2026-11-28
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 23:52 | 重大修复 | 根治百度主站打不开：`||a.shifen.com^` 是 `www.baidu.com` 的 CNAME 目标，整域拦截误杀百度主站。此前只在服务器临时剔除，云端 `update_rules.py` 未同步，每 6 小时自动更新又把误伤带回（23:30 轮复发）。本次把 `a.shifen.com` 加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除（提交 `ae796ab`），并清除服务器站点文件/黄金备份/filter 中的该条规则；因热刷新存在「文件已换但内存引擎未替换」的死锁，重启 AdGuard 重新加载干净规则。最终规则数 750 万，`www.baidu.com` 恢复真实 IP，`a.shifen.com` 整域不再拦截，而 `img.a.shifen.com`、`hm.e.shifen.com`、`collector.n.shifen.com` 等具体广告子域照常拦截——去广告能力不变。ECS 保持开启 |
 
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
