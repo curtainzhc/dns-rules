@@ -67,4 +67,10 @@
 | 16:40 | 重大修复 | 修复两个网站打不开：`artificialanalysis.ai`（AI 模型跑分站）裸域被 `0.0.0.0 artificialanalysis.ai` 误拦；`boxer.baidu.com` CNAME 到 `mbd.n.shifen.com` 被整域误拦。均加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除（提交 `bd850504a6`）。**关键教训**：此前修复只改了站点 `rules-lite.txt` 和黄金备份，但 AdGuard 实际加载的是 `work/data/filters/1795611427.txt`，热刷新死锁导致站点改了内存没改——此次三个文件全部剔除并重启。实测两站恢复真实 IP（`artificialanalysis.ai`→76.76.21.21、`boxer.baidu.com`→183.2.172.69），`hm.e.shifen.com`/`gdt.qq.com`/`pgdt.gtimg.cn` 等广告照拦，规则数 7499999，ECS 保持开启 |
 | 17:08 | 重大修复 | 修复 `arena.ai`（原 lmarena.ai，AI 模型竞技场 LMArena）打不开：`0.0.0.0 arena.ai` 与 `0.0.0.0 lmarena.ai` 两条 hosts 式裸域规则整域误拦。加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除，服务器三个文件（站点/黄金备份/1795611427）各精确删除这 2 行——保留 `arenamaipu-casino.com`/`crypto-arena.ai` 等赌博/加密货币规则不动。验证发现 user_rules 的 `@@` 白名单压不过过滤器 hosts 式规则、热刷新再次死锁（refresh 90 秒超时），故重启 AdGuard（PID 81594→82436）加载干净规则。实测 `arena.ai`→104.18.15.206、`lmarena.ai`→108.160.172.1 真实 IP，`pgdt.gtimg.cn`→0.0.0.0 广告照拦，规则数 7499997（下轮自动更新从母集补满且源头已排除不复发），ECS 保持开启 |
 
+## 2026-11-30
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 01:36 | 重大修复 | 修复 DeepSeek App「对话加载失败」：`||deepseek.com^` 整域规则把 `chat.deepseek.com`（主 API）及 `hif-leim`/`hif-dliq.deepseek.com`（推理域）全部拦成 0.0.0.0。日志显示 01:34:43–52 这三个域被连续查询并拦截，正是对话加载失败时刻。加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除（主域下无广告子域，整域放行安全），服务器三个文件各精确删除这 1 行——保留 985 条 `ai-deepseek.com`/`chat-deepseek.com` 等仿冒钓鱼域继续拦截。热刷新仍需重启，重启 AdGuard（PID 82441→84213）加载干净规则。实测 `chat.deepseek.com`→116.205.40.113/114 真实 IP、`hif-*` 三域不再被拦，而 `ai-deepseek.com`→0.0.0.0、`pgdt.gtimg.cn`→0.0.0.0 照拦，规则数 7499996，ECS 保持开启 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。

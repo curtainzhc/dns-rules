@@ -277,6 +277,9 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 旗下具体广告/追踪子域不受影响。
     "arena.ai",
     "lmarena.ai",
+    # DeepSeek 官方服务被 ||deepseek.com^ 整域误拦：chat.deepseek.com（主 API）、
+    # hif-*.deepseek.com（推理域）全部打不开、App 对话加载失败。主域下无广告子域，整域放行安全。
+    "deepseek.com",
     # 百度 boxer.baidu.com CNAME 到 mbd.n.shifen.com，该百度 CDN 子域被整域误拦导致打不开。
     # (shifen 家族具体广告/追踪子域如 hm.e.shifen.com / collector.n.shifen.com 不受影响)
     "mbd.n.shifen.com",
