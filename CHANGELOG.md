@@ -55,5 +55,13 @@
 | 时间 | 类型 | 更新内容 |
 |---|---|---|
 | 23:52 | 重大修复 | 根治百度主站打不开：`||a.shifen.com^` 是 `www.baidu.com` 的 CNAME 目标，整域拦截误杀百度主站。此前只在服务器临时剔除，云端 `update_rules.py` 未同步，每 6 小时自动更新又把误伤带回（23:30 轮复发）。本次把 `a.shifen.com` 加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除（提交 `ae796ab`），并清除服务器站点文件/黄金备份/filter 中的该条规则；因热刷新存在「文件已换但内存引擎未替换」的死锁，重启 AdGuard 重新加载干净规则。最终规则数 750 万，`www.baidu.com` 恢复真实 IP，`a.shifen.com` 整域不再拦截，而 `img.a.shifen.com`、`hm.e.shifen.com`、`collector.n.shifen.com` 等具体广告子域照常拦截——去广告能力不变。ECS 保持开启 |
+| 23:59 | 修复 | 修复配置检测页误报「正在使用 LuckDNS」：原逻辑在本机一次性探测未命中时，只要该公网 IP 在 querylog 里有过加密查询记录（含删除描述文件前的历史残留、IP 被复用等情况）就判成功。改为**只有实时探测命中（`used=true`）才判「正在使用」**；历史记录降级为灰色参考提示，不再作为成功依据。`index.html` / `check.html` 同步修复并推送到服务器 |
+
+## 2026-11-29
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 08:23 | 重大修复 | 修复掌盟「发现-活动」页 -1000 打不开：`||jcc.qq.com^`（来自 41 号源 trli-Pro）把腾讯游戏活动 H5 依赖的 `jcc.qq.com`（解析到 `cloud.tc.qq.com`/`legopic2.tdnsv6.com` 腾讯 CDN）误拦。把 `jcc.qq.com` 加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除（提交 `1f0fcdeac0`），服务器站点/黄金备份剔除该条；热刷新再次出现内存未替换死锁，重启 AdGuard 加载干净规则。最终 `jcc.qq.com` 解析到真实 IP、活动页恢复，而 `gdt.qq.com`/`iadsdk.apple.com`/`doubleclick.net`/`hm.e.shifen.com` 等具体广告域照常拦截——去广告能力不变。ECS 保持开启 |
+| 08:58 | 功能修复 | 恢复掌盟开屏广告拦截：查明开屏广告素材走 `pgdt.gtimg.cn`（广点通素材 CDN，CNAME `pgdt.tc.qq.com`），而规则库只有 `pgdt.ugdtimg.com`、漏了 `.cn` 这个域。新增 `FORCE_BLOCK` 强制补充机制，把 `||pgdt.gtimg.cn^` 置顶注入精简版并从价值尾部等量移除，保持 750 万恒定（提交 `aefe4d008d`）；服务器 user_rules 同步写入保证即时生效、不受自动更新影响。实测 `pgdt.gtimg.cn` 返回 0.0.0.0，`jcc.qq.com`/`game.gtimg.cn`/`mlol.qt.qq.com` 等活动页域名仍为真实 IP——开屏广告被拦且活动页不受影响 |
 
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
