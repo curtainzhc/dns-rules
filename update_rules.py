@@ -259,6 +259,10 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 百度主站 CDN：a.shifen.com 是 www.baidu.com 的 CNAME 目标，整域拦截会误伤百度主站
     # (旗下精确广告/追踪子域如 hm.e.shifen.com / collector.n.shifen.com 不受影响)
     "a.shifen.com",
+    # 腾讯游戏活动页：jcc.qq.com 解析到 cloud.tc.qq.com/legopic2.tdnsv6.com 腾讯CDN，
+    # 掌盟等"发现-活动"H5 依赖它，整域拦会导致活动页 -1000 打不开。
+    # (旗下具体广告/追踪子域如 gdt.qq.com / beacon.qq.com 不受影响)
+    "jcc.qq.com",
 }
 
 def norm(d): return d.strip().lower().rstrip(".")
