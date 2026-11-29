@@ -53,6 +53,14 @@ LITE_VALUE = {
 }
 LITE_EXCLUDE = set()  # 无硬性排除；所有规则一律按价值过滤
 
+# 强制补充拦截：源库未收录、但实测确认是纯广告素材/CDN 的域名。
+# 写入精简版时置顶加入，并从价值尾部等量移除，保持 LITE_TOTAL 恒定。
+# pgdt.gtimg.cn：广点通素材 CDN（CNAME pgdt.tc.qq.com），掌盟等 App 开屏广告图从这里加载；
+#   与活动页域名（jcc/game.gtimg.cn → cloud.tc.qq.com）路径不同，拦截不影响活动页。
+FORCE_BLOCK = {
+    "||pgdt.gtimg.cn^",
+}
+
 # 白名单里的广告/统计类顶级父域必须剔除：
 # 这类父域会把旗下所有广告子域(google-analytics/doubleclick/facebook pixel 等)
 # 一并放行，导致 AdGuard Home 实测大量广告漏拦。具体子域白名单仍保留，防误杀。
@@ -502,7 +510,12 @@ def build():
             break
     del lite_buckets; gc.collect()
     lite_items = lite_items[:LITE_TOTAL]
-    lite_rules = sorted(v for d, (v, _) in lite_items)
+    # 强制补充拦截：置顶加入，尾部等量移除，总数保持 LITE_TOTAL 不变
+    force_list = sorted(FORCE_BLOCK)
+    force_set = set(force_list)
+    base_lite = sorted(v for d, (v, _) in lite_items if v not in force_set)
+    lite_rules = force_list + base_lite
+    lite_rules = lite_rules[:LITE_TOTAL]   # 尾部被挤掉等量条数，总数恒定
     lite_cat = {}
     for d, (v, c) in lite_items:
         lite_cat[c] = lite_cat.get(c, 0) + 1
