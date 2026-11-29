@@ -271,6 +271,11 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 掌盟等"发现-活动"H5 依赖它，整域拦会导致活动页 -1000 打不开。
     # (旗下具体广告/追踪子域如 gdt.qq.com / beacon.qq.com 不受影响)
     "jcc.qq.com",
+    # AI 模型跑分评测站 artificialanalysis.ai 裸域被 hosts 式规则 0.0.0.0 误拦、打不开。
+    "artificialanalysis.ai",
+    # 百度 boxer.baidu.com CNAME 到 mbd.n.shifen.com，该百度 CDN 子域被整域误拦导致打不开。
+    # (shifen 家族具体广告/追踪子域如 hm.e.shifen.com / collector.n.shifen.com 不受影响)
+    "mbd.n.shifen.com",
 }
 
 def norm(d): return d.strip().lower().rstrip(".")
