@@ -63,5 +63,6 @@
 |---|---|---|
 | 08:23 | 重大修复 | 修复掌盟「发现-活动」页 -1000 打不开：`||jcc.qq.com^`（来自 41 号源 trli-Pro）把腾讯游戏活动 H5 依赖的 `jcc.qq.com`（解析到 `cloud.tc.qq.com`/`legopic2.tdnsv6.com` 腾讯 CDN）误拦。把 `jcc.qq.com` 加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除（提交 `1f0fcdeac0`），服务器站点/黄金备份剔除该条；热刷新再次出现内存未替换死锁，重启 AdGuard 加载干净规则。最终 `jcc.qq.com` 解析到真实 IP、活动页恢复，而 `gdt.qq.com`/`iadsdk.apple.com`/`doubleclick.net`/`hm.e.shifen.com` 等具体广告域照常拦截——去广告能力不变。ECS 保持开启 |
 | 08:58 | 功能修复 | 恢复掌盟开屏广告拦截：查明开屏广告素材走 `pgdt.gtimg.cn`（广点通素材 CDN，CNAME `pgdt.tc.qq.com`），而规则库只有 `pgdt.ugdtimg.com`、漏了 `.cn` 这个域。新增 `FORCE_BLOCK` 强制补充机制，把 `||pgdt.gtimg.cn^` 置顶注入精简版并从价值尾部等量移除，保持 750 万恒定（提交 `aefe4d008d`）；服务器 user_rules 同步写入保证即时生效、不受自动更新影响。实测 `pgdt.gtimg.cn` 返回 0.0.0.0，`jcc.qq.com`/`game.gtimg.cn`/`mlol.qt.qq.com` 等活动页域名仍为真实 IP——开屏广告被拦且活动页不受影响 |
+| 11:45 | 功能修复 | 拦截微信小程序开屏广告：日志证实广告素材走 `mmbizwxadpobcos-bak-v11-1258344707.cos-dualstack.ap-shanghai.myqcloud.com`（微信广告专用 COS 素材仓，11:40 被查询 9 次且放行）。该域是广告专用、拦它不影响小程序正常功能；而 `mmbiz.qpic.cn`（微信通用图片域）绝不能拦，否则公众号/小程序图片全裂。因域名带版本号 `bak-v11` 和 appid、会随素材批次轮换，故只写入服务器 user_rules（独立于订阅、不受自动更新冲掉），未加入 FORCE_BLOCK。重启 AdGuard 加载后实测：广告 COS 域返回 0.0.0.0、命中新规则，`mmbiz.qpic.cn`/`servicewechat.com` 等正常域仍为真实 IP，其他广告照拦 |
 
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
