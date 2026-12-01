@@ -280,6 +280,10 @@ BLOCK_OVERBLOCK_ROOTS = {
     # DeepSeek 官方服务被 ||deepseek.com^ 整域误拦：chat.deepseek.com（主 API）、
     # hif-*.deepseek.com（推理域）全部打不开、App 对话加载失败。主域下无广告子域，整域放行安全。
     "deepseek.com",
+    # 七牛 CDN 通用调度域 allcdn.lv2.qnydns.com 被整域误拦，导致 CNAME 到七牛的正常图片域
+    # （如 image.xiaobaoming.com，微信小程序影视资源）连坐解析成 0.0.0.0、提示"网络不稳定"。
+    # 该规则近期日志只命中这一张图片域、未拦到任何广告，属低效+误伤规则，整域剔除。
+    "allcdn.lv2.qnydns.com",
     # 百度 boxer.baidu.com CNAME 到 mbd.n.shifen.com，该百度 CDN 子域被整域误拦导致打不开。
     # (shifen 家族具体广告/追踪子域如 hm.e.shifen.com / collector.n.shifen.com 不受影响)
     "mbd.n.shifen.com",

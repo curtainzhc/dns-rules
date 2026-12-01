@@ -73,4 +73,10 @@
 |---|---|---|
 | 01:36 | 重大修复 | 修复 DeepSeek App「对话加载失败」：`||deepseek.com^` 整域规则把 `chat.deepseek.com`（主 API）及 `hif-leim`/`hif-dliq.deepseek.com`（推理域）全部拦成 0.0.0.0。日志显示 01:34:43–52 这三个域被连续查询并拦截，正是对话加载失败时刻。加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除（主域下无广告子域，整域放行安全），服务器三个文件各精确删除这 1 行——保留 985 条 `ai-deepseek.com`/`chat-deepseek.com` 等仿冒钓鱼域继续拦截。热刷新仍需重启，重启 AdGuard（PID 82441→84213）加载干净规则。实测 `chat.deepseek.com`→116.205.40.113/114 真实 IP、`hif-*` 三域不再被拦，而 `ai-deepseek.com`→0.0.0.0、`pgdt.gtimg.cn`→0.0.0.0 照拦，规则数 7499996，ECS 保持开启 |
 
+## 2026-12-01
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 17:49 | 重大修复 | 修复微信小程序「pd企画观影」提示「当前网络不稳定」：其图片域 `image.xiaobaoming.com` CNAME 到七牛 CDN 调度域 `allcdn.lv2.qnydns.com`，而该域被规则 `||allcdn.lv2.qnydns.com^` 整域拦成 0.0.0.0（CNAME 连坐误伤，check_host 因不追踪 CNAME 链显示未拦，须以 querylog + 实测为准）。该规则近期日志只命中这一张图片域、未拦到任何广告，属低效+误伤规则。加入云端 `BLOCK_OVERBLOCK_ROOTS` 源头排除，服务器三个文件（站点/黄金备份/1795611427）各精确删除这 1 行。重启 AdGuard（PID 84218→94965）加载干净规则。实测 `image.xiaobaoming.com`→122.228.207.51 等真实 IP、`file.xiaobaoming.com`→真实 IP，而 `pgdt.gtimg.cn`→0.0.0.0 照拦，`chat.deepseek.com`/`arena.ai` 上轮修复保持，规则数 7500000（已自动补满），ECS 保持开启 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
