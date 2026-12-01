@@ -1,11 +1,11 @@
 {
-  "time": "2026-11-30 17:02",
+  "time": "2026-12-01 09:56",
   "event": "定时",
   "first": false,
   "total": {
-    "new": 11726066,
-    "old": 11726065,
-    "delta": 1
+    "new": 11710168,
+    "old": 11726066,
+    "delta": -15898
   },
   "lite": {
     "new": 7500000,
@@ -19,10 +19,220 @@
   },
   "src_changed": [
     {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 8583949,
+      "new": 8757873,
+      "delta": 173924
+    },
+    {
+      "num": "21",
+      "name": "hagezi-tif",
+      "old": 1021487,
+      "new": 851915,
+      "delta": -169572
+    },
+    {
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 633049,
+      "new": 613727,
+      "delta": -19322
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 469291,
+      "new": 474615,
+      "delta": 5324
+    },
+    {
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 50040,
+      "new": 45212,
+      "delta": -4828
+    },
+    {
+      "num": "80",
+      "name": "hagezi-Ultimate",
+      "old": 18625,
+      "new": 14223,
+      "delta": -4402
+    },
+    {
+      "num": "19",
+      "name": "AdRules-plus",
+      "old": 3510,
+      "new": 7670,
+      "delta": 4160
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 41645,
+      "new": 40904,
+      "delta": -741
+    },
+    {
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 61923,
+      "new": 61323,
+      "delta": -600
+    },
+    {
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 2403,
+      "new": 2183,
+      "delta": -220
+    },
+    {
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589951,
+      "new": 590118,
+      "delta": 167
+    },
+    {
+      "num": "35",
+      "name": "hagezi-DoH绕过",
+      "old": 526,
+      "new": 604,
+      "delta": 78
+    },
+    {
+      "num": "67",
+      "name": "Phishing-PhishTank",
+      "old": 88,
+      "new": 154,
+      "delta": 66
+    },
+    {
+      "num": "70",
+      "name": "hagezi-Normal",
+      "old": 698,
+      "new": 758,
+      "delta": 60
+    },
+    {
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 386,
+      "new": 427,
+      "delta": 41
+    },
+    {
+      "num": "88",
+      "name": "ShadowWhisperer-Tracking",
+      "old": 4405,
+      "new": 4364,
+      "delta": -41
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 17038,
+      "new": 17073,
+      "delta": 35
+    },
+    {
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 54,
+      "new": 74,
+      "delta": 20
+    },
+    {
+      "num": "77",
+      "name": "ShadowWhisperer-Malware",
+      "old": 3008,
+      "new": 2996,
+      "delta": -12
+    },
+    {
+      "num": "64",
+      "name": "1Hosts-Lite",
+      "old": 868,
+      "new": 874,
+      "delta": 6
+    },
+    {
+      "num": "87",
+      "name": "hagezi-URLShortener",
+      "old": 7250,
+      "new": 7254,
+      "delta": 4
+    },
+    {
+      "num": "50",
+      "name": "HackedMalware",
+      "old": 642,
+      "new": 645,
+      "delta": 3
+    },
+    {
+      "num": "53",
+      "name": "Dandelion-AntiMalware",
+      "old": 625,
+      "new": 627,
+      "delta": 2
+    },
+    {
+      "num": "40",
+      "name": "hagezi-Hoster",
+      "old": 78,
+      "new": 79,
+      "delta": 1
+    },
+    {
+      "num": "45",
+      "name": "DanPollock",
+      "old": 14,
+      "new": 15,
+      "delta": 1
+    },
+    {
+      "num": "22",
+      "name": "hagezi-dyndns",
+      "old": 1938,
+      "new": 1939,
+      "delta": 1
+    },
+    {
+      "num": "78",
+      "name": "EasyList-Hebrew",
+      "old": 3,
+      "new": 4,
+      "delta": 1
+    },
+    {
+      "num": "10",
+      "name": "EasyPrivacy",
+      "old": 9870,
+      "new": 9871,
+      "delta": 1
+    },
+    {
       "num": "42",
       "name": "EasyList-China",
-      "old": 0,
-      "new": 1,
+      "old": 1,
+      "new": 0,
+      "delta": -1
+    },
+    {
+      "num": "57",
+      "name": "ABPVN",
+      "old": 55,
+      "new": 54,
+      "delta": -1
+    },
+    {
+      "num": "66",
+      "name": "AdRules-DNS",
+      "old": 5,
+      "new": 6,
       "delta": 1
     }
   ]
