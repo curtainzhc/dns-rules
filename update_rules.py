@@ -284,6 +284,16 @@ BLOCK_OVERBLOCK_ROOTS = {
     # （如 image.xiaobaoming.com，微信小程序影视资源）连坐解析成 0.0.0.0、提示"网络不稳定"。
     # 该规则近期日志只命中这一张图片域、未拦到任何广告，属低效+误伤规则，整域剔除。
     "allcdn.lv2.qnydns.com",
+    # 小米 FDS 图片/文件 CDN api.xiaomi.com 被 ||api.xiaomi.com^ 整域误拦：
+    # cnbj1.fds.api.xiaomi.com / cdn.fds.api.xiaomi.com 是米家 App 设备照片/图标 CDN，
+    # 被连坐解析成 0.0.0.0，设备照片加载不出全是灰色占位图。
+    # 该规则近期日志只命中 api.xiaomi.com 本身与照片 CDN、未拦到任何广告，属低效+误伤，整域剔除。
+    # (小米具体广告/追踪子域如 sdkconfig.ad.xiaomi.com / sentry.d.xiaomi.net 不受影响)
+    "api.xiaomi.com",
+    # 小米 FDS 图片/文件 CDN 的独立子域规则，同为米家设备照片/缩略图来源，均未拦到广告。
+    "cdn.fds.api.xiaomi.com",
+    "cdn-thumb.fds.api.xiaomi.com",
+    "awssgp0-files.fds.api.xiaomi.com",
     # 百度 boxer.baidu.com CNAME 到 mbd.n.shifen.com，该百度 CDN 子域被整域误拦导致打不开。
     # (shifen 家族具体广告/追踪子域如 hm.e.shifen.com / collector.n.shifen.com 不受影响)
     "mbd.n.shifen.com",
