@@ -1,7 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""GitHub Actions 专用：拉取原项目 -> 合并去重 -> 裁剪50万 -> 写入 data/。
-GitHub runner 在境外，raw.githubusercontent.com 直连即可，无需代理。"""
+"""GitHub Actions 专用：拉取原项目 -> 合并去重 -> 按价值精简 -> 写入 data/。
+GitHub runner 在境外，raw.githubusercontent.com 直连即可，无需代理。
+
+==================== 维护铁律（每次更新必须遵守，不得违反）====================
+1. 保证拦截能力：精简版必须保留全部高价值拦截（LITE_MUST 置顶 + 价值 1/2/3 分级）。
+   - 修误伤只能从源头 BLOCK_OVERBLOCK_ROOTS 精确剔除误伤域，且必须先确认该域近期
+     日志未拦到真实广告、旗下具体广告/追踪子域不受影响；
+   - 同一服务可能有多条规则（整域 + 独立子域），删误伤须 grep 同源全部规则一次性
+     剔除，否则残留规则复拦（2026-12-01 米家 FDS 三条规则教训）；
+   - 每轮生成后核对规则总数与 FORCE_BLOCK/LITE_MUST 必保项，拦截能力不得下降。
+2. 补满规则不得硬截断：LITE_TOTAL 恒为 7500000，按价值分桶递补，不是砍母集前 N 行。
+   - 误伤规则从源头删除后，空位由价值队列后面的规则自然顺延递补；
+   - FORCE_BLOCK 强制注入采用「置顶加入 + 尾部等量移除」，总数恒定；
+   - 严禁改成对母集做硬切片来凑数——那会打乱价值排序、丢掉高价值拦截。
+=============================================================================
 import os, re, json, time, gc, urllib.request, concurrent.futures
 
 BASE = os.path.dirname(os.path.abspath(__file__))
