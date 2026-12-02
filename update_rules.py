@@ -72,6 +72,15 @@ LITE_EXCLUDE = set()  # 无硬性排除；所有规则一律按价值过滤
 #   与活动页域名（jcc/game.gtimg.cn → cloud.tc.qq.com）路径不同，拦截不影响活动页。
 FORCE_BLOCK = {
     "||pgdt.gtimg.cn^",
+    # 2026-12-02：腾讯手机管家开屏广告（麦当劳/美团券/杨枝甘露等）下发通道。
+    # 广点通核心域名(api.e.qq.com/sdk.e.qq.com/ad.qq.com/pgdt.gtimg.cn/rdelivery.qq.com 等)
+    # 已拦，但该广告改走 mdt.qq.com 系列下发/上报，实测 18:24 截图时刻设备正在查
+    # oth.eve.mdt.qq.com(54条)/oth.str.mdt.qq.com(33条)/sq.bls.mdt.qq.com(4条)。
+    # 这三个 CNAME 到 ias.tencent-cloud.net，是纯后台上报/投放通道，非用户可见功能，
+    # 拦截不影响微信/QQ 正常功能（mp.weixin/wxapp.tc.qq.com/支付等仍放行）。
+    "||oth.eve.mdt.qq.com^",
+    "||oth.str.mdt.qq.com^",
+    "||sq.bls.mdt.qq.com^",
 }
 
 # 白名单里的广告/统计类顶级父域必须剔除：
