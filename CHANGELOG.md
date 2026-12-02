@@ -83,4 +83,10 @@
 
 | 21:42 | 维护铁律固化 | 按用户要求，将两条铁律写入 `update_rules.py` 顶部注释，整条自动更新链路锁定：**① 保证拦截能力**——精简版保留全部高价值拦截（LITE_MUST 置顶 + 价值 1/2/3 分级），修误伤只从源头精确剔除误伤域、须确认未拦到真实广告且旗下广告子域不受影响，同一服务的多条规则（整域+独立子域）必须一次性 grep 全部剔除防复拦，每轮核对规则数与 FORCE_BLOCK/LITE_MUST 必保项；**② 补满不硬截断**——LITE_TOTAL 恒为 7500000，按价值分桶递补（误伤删除后空位由价值队列后面的规则自然顺延），FORCE_BLOCK 采用置顶加入+尾部等量移除保持总数恒定，严禁对母集硬切片凑数。同时修正脚本顶部过时的「裁剪50万」描述为「按价值精简」 |
 
+## 2026-12-02
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 12:37 | 功能新增 | iOS 描述文件下载页（`:8080` `index.html`）新增「IPv4 / IPv6 解析检测」卡片：同时查询双栈域名的 A（IPv4）与 AAAA（IPv6）记录，分别展示解析结果/耗时/是否被拦，并显示访问者出口 IP 类型（IPv4/IPv6）。后端 `server.py` 扩展 `dns_query` 支持 qtype 1/28、新增 `fmt_ipv6` 格式化、新增 `/api/dnscheck` 接口（一次返回 v4+v6+出口 IP）；前端加检测卡片，默认域名 www.qq.com，快捷键腾讯/淘宝/Cloudflare，智能判定「双栈正常 / 仅 IPv4（IPv6 未支持属正常）/ 仅 IPv6 / 都异常」。AGH 配置 `aaaa_disabled:false` 确认支持 AAAA，实测 www.qq.com/www.taobao.com/www.cloudflare.com 均双栈正常；无 AAAA 域名（如 baidu.com 裸域）返回空数组、显示为「无 AAAA」不误报。原 `/api/dnstest`、`/api/verify` 未受影响。部署：备份后上传两文件、`systemctl restart luckdns-site`（PID 67646→107043），本地与服务器 MD5 一致，接口实测通过 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
