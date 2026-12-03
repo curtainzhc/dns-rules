@@ -94,4 +94,10 @@
 
 | 21:40 | 误伤修复·广告补拦 | 排查「腾讯手机管家开屏广告（麦当劳/美团券/杨枝甘露）每次关后台重开都有」，用户质疑「别家规则更少却能拦」。深挖 AGH 真实日志：广点通核心域名 `api.e.qq.com`/`sdk.e.qq.com`/`ad.qq.com`/`pgdt.gtimg.cn`/`rdelivery.qq.com`/`trace`/`report`/`beacon.qq.com` 均已拦，但截图时刻（18:24–18:26）设备正在查 `oth.eve.mdt.qq.com`(54条)/`oth.str.mdt.qq.com`(33条)/`sq.bls.mdt.qq.com`(4条)——**该广告改走 mdt.qq.com 系列下发/上报**（CNAME 到 `ias.tencent-cloud.net`，纯后台通道，非用户可见功能）。核实 `ad.gtimg.com`/`www.qqad.com`/`simage.gtimg.cn` 近 24h 查询量为 0（不走这些，未纳入避免误伤）；`fclouddns.net`（腾讯全系 HTTPDNS，736 条）拦截会拖慢微信/QQ，**不动**。`update_rules.py` 的 `FORCE_BLOCK` 新增三条 mdt 精确子域，沿用「置顶加入 + 尾部等量移除」保持 750 万恒定、不硬截断；生产三文件（`rules-lite.txt`/`gold-750w.txt`/`1795611427.txt`）备份后用脚本在 `||pgdt.gtimg.cn^` 锚点后插入三条、尾部等量删 3 条 zzzzz 低价值规则，插入前后行数完全一致。重启 AGH（pid 111105）后 check_host 实测三条 `FilteredBlackList`、dig 返回 0.0.0.0；微信/QQ/苹果正常域（`mp.weixin.qq.com`/`wxapp.tc.qq.com`/`www.qq.com`/`www.apple.com`）全部 NotFilteredNotFound 放行，无误伤。遵守两条铁律：拦截能力不下降、补满不硬截断 |
 
+## 2026-12-03
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 18:20 | 重大修复 | 修复自动更新链路停摆：`update_rules.py` 第 3 行模块 docstring 在 12-02 补拦 mdt 规则（commit `dbc89365`）时被塞入「维护铁律」注释、**漏了收尾的 `"""`**，导致第 145 行 `"""尝试单个 URL，成功返回 bytes，失败返回 None。"""` 被 parser 当成 docstring 结束符、后面中文变裸代码，触发 `SyntaxError: invalid character '，' (U+FF0C)`。结果 12-02、12-03 共 6 次 Actions（自动更新 + 看门狗）全部卡在「拉取原项目并合并去重」步骤、重试 3 次仍失败，日志断更在 12-01 11:13、规则未拉取新源。本次在第 17 行 `====` 后补上闭合 `"""`，本地 `py_compile` 通过；本地补跑一次验证：全量 11,864,581、精简版精确 7,500,000，FORCE_BLOCK 四条（`pgdt.gtimg.cn` + mdt 三条）全部置顶命中，9 个历史误伤域（`a.shifen.com`/`jcc.qq.com`/`deepseek.com`/`arena.ai`/`allcdn.lv2.qnydns.com`/小米 FDS 三条等）源头排除全部为 0。提交修复（commit `546d92e4`）后手动触发 Actions 补跑，由境外 runner 拉全 89 源生成最新规则并自动推送服务器 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
