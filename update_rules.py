@@ -15,6 +15,7 @@ GitHub runner 在境外，raw.githubusercontent.com 直连即可，无需代理�
    - FORCE_BLOCK 强制注入采用「置顶加入 + 尾部等量移除」，总数恒定；
    - 严禁改成对母集做硬切片来凑数——那会打乱价值排序、丢掉高价值拦截。
 =============================================================================
+"""
 import os, re, json, time, gc, urllib.request, concurrent.futures
 
 BASE = os.path.dirname(os.path.abspath(__file__))
