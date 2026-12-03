@@ -1,5 +1,5 @@
 ! 放行白名单 | 全量版可选导入，优先级最高
-! 纯域名 11460 + 通配符 557
+! 纯域名 11462 + 通配符 557
 ============================================================
 
 @@||000714.xyz^
@@ -9911,6 +9911,7 @@
 @@||totalvene.fi^
 @@||totheglory.im^
 @@||touhoudougamatome.blog.fc2.com^
+@@||tourism.visitorlando.com^
 @@||tous-sports.fr^
 @@||tous-sports.tv^
 @@||tousu.sina.cn^
@@ -10707,6 +10708,7 @@
 @@||wbilvnmool.com^
 @@||wbox.sinaimg.cn^
 @@||wbshop.com^
+@@||wcdnga.com^
 @@||wcfcourier.com^
 @@||wco.tv^
 @@||wcoanimedub.tv^
