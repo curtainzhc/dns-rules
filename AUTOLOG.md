@@ -58,3 +58,4 @@ GitHub Actions 每 6 小时自动拉取、清洗、去重合并规则，逐条�
 | 12-01 11:13 | 11,710,158 -0万 | 7,500,000 | PhishingArmy ±0；Phishing-PhishTank ±0 |
 | 12-02 ~ 12-03 | —（断更） | — | `update_rules.py` docstring 缺闭合引号致 SyntaxError，6 次 Actions 全部失败，未更新；服务器 12-02 手动推送的 mdt 规则仍生效 |
 | 12-03 18:24 补跑 | 11,864,581 | 7,500,000 | 修复脚本后手动触发，境外 runner 拉全 89 源；全量 11,864,581，精简版精确 750 万，FORCE_BLOCK 四条全命中、误伤域源头全排除，已推送服务器（三文件统一 7500001 行、AGH 实时 7500001、ECS 保持开启）。详见 [CHANGELOG.md](CHANGELOG.md) 12-03 条 |
+| 12-04 14:52 | 11,952,147 +9万 | 7,500,000 | hagezi-tif +15万；trli-Pro -6万 |
