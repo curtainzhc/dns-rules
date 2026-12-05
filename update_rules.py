@@ -82,6 +82,16 @@ FORCE_BLOCK = {
     "||oth.eve.mdt.qq.com^",
     "||oth.str.mdt.qq.com^",
     "||sq.bls.mdt.qq.com^",
+    # 2026-12-05：优酷开屏广告（美团投放）下发通道。实测 querylog 中广告主域
+    # yk-ssp.ad.youku.com / adx-core.youku.com / adx-open-service.youku.com
+    # (优酷广告 SSP/交易平台) 及 dspadlogger.waimai.meituan.com(美团广告投放日志)
+    # 均为 NotFilteredNotFound(漏拦)，被拦的只是事后上报域(agoo-report/umeng)。
+    # 这四条源里本有 ||domain^ 规则，但价值排序在 750 万之后被裁掉，故置顶强制注入。
+    # 注意：ykimg.alicdn.com 是优酷正常视频封面 CDN，绝不可拦(拦了整站图片全裂)。
+    "||yk-ssp.ad.youku.com^",
+    "||adx-core.youku.com^",
+    "||adx-open-service.youku.com^",
+    "||dspadlogger.waimai.meituan.com^",
 }
 
 # 白名单里的广告/统计类顶级父域必须剔除：
