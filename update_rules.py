@@ -351,6 +351,13 @@ SKIP_DOM = {"localhost","localhost.localdomain","broadcasthost","ip6-localhost",
 #  2) 国民级 App/服务主域：高德/大众点评/网易邮箱/谷歌/字节等主域，整域拦会让整个 App 不可用
 # 仅剔除「整域」规则(如 ||amap.com^)，旗下具体的广告子域(如 ||adashx.ut.amap.com^)仍保留。
 BLOCK_OVERBLOCK_ROOTS = {
+    # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
+    # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
+    # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
+    # 威胁情报源把 3.169.5.57 收进 ||IP^ 黑名单，导致该节点被解析成 0.0.0.0，
+    # 音频间歇性连不上、Apple 播客卡在"正在载入"。该 IP 为 AWS 共享 CDN 节点，
+    # 精确剔除单条（同段 81/93/102 本就未被收录，无需处理）。
+    "3.169.5.57",
     # CDN / 云服务商
     "akadns.net","akadns6.net","akamaized.net","akamai.net","akamaiedge.net",
     "edgekey.net","edgesuite.net","cloudflare.net","cloudfront.net",

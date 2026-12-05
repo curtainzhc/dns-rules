@@ -118,4 +118,10 @@
 |---|---|---|
 | 17:08 | HttpDNS补全 | 用户追问清单来源，查证到几份清单同出 VirgilClyne/GetSomeFries 的 `HTTPDNS.Block` 源头(被 blackmatrix7/ios_rule_script 等引用)。用源头全集52域名对比当前规则，发现上一轮29条漏掉17条：`dig.zjurl.cn`/`dig-ec.bdurl.net`/`dns.wechat.com`/`doh.ptqy.gitv.tv`/`dotserver.douyucdn.cn`/`httpdns-browser.platform.dbankcloud.cn`/`httpdns-sdk.n.netease.com`/`httpdns.bcelive.com`/`httpdns.cctv.com`/`httpdns.kg.qq.com`/`httpdns.platform.dbankcloud.cn`/`httpdns.platform.dbankcloud.com`/`httpdns.zybang.com`/`httpdns1.cc.cdnhwc5.com`/`httpdnsvip.meituan.com`/`loacalhttpdns.caiyunapp.com`/`lofter.httpdns.c.163.com`。补齐后 FORCE_BLOCK 共54条(8广告+29HttpDNS+17补漏)。本地补跑验证：54条全部命中、精简版精确7,500,000、正常域零误伤。服务器三文件 `.bak-httpdns2-20261205-170847` 备份，提交(commit `4181b9dc`)后触发境外 Actions 补跑推送，重启AGH后验证54条返回0.0.0.0、正常功能域放行、规则数750万、ECS开启。注：此补全仍挡不住已缓存的开屏广告(本地缓存不走DNS)，只为覆盖业界完整HttpDNS清单 |
 
+## 2026-12-05（四）
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 21:18 | 误伤修复 | 用户反馈 Apple 播客总是卡顿、底部卡在"正在载入"。只读诊断：Apple 播客自身域(`podcasts.apple.com`/`amp-api.podcasts.apple.com` 等)全部未拦；真正音频链路为 `file.cdn.firstory.me`(Firstory Hosting 托管) → CNAME `media.cdn.firstory.me` → `d3mww1g1pfq2pt.nrt57-p6.cloudfront.net`(AWS 东京节点) → A 记录 `3.169.5.57/81/93/102`。其中 **`3.169.5.57` 命中威胁情报源的 `\|\|3.169.5.57^` IP 黑名单**，AdGuard 把该次解析整体改成 0.0.0.0，音频间歇性连不上、客户端重试换节点才恢复——日志实证 `file.cdn.firstory.me` 共 64 次查询中 61 次正常、3 次被此 IP 规则拦(20:54:54 集中触发)，正好解释"不是完全听不了而是总卡一下"。同段 81/93/102 本就未被收录，无需处理。按方案 A 在 `BLOCK_OVERBLOCK_ROOTS` 精确剔除单条 `3.169.5.57`(源头剔除、价值队列自动递补、总数恒定不硬截断)。本地重生成验证：精简版精确 7,500,000(文件 7,500,001 行含头)、`3.169.5.57` 命中 0、同段 22/7/90 保留。推送后触发 Actions 补跑回传服务器，dig 验证 `file.cdn.firstory.me` 不再返回 0.0.0.0、`3.169.5.57` 放行、规则数 750 万、ECS 保持开启。`open.firstory.me`(节目简介跳转链接)仍被拦但不影响收听 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
