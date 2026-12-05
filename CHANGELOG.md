@@ -106,4 +106,10 @@
 |---|---|---|
 | 12:10 | 补拦广告 | 补拦优酷开屏广告（美团投放）：实测 querylog 中广告下发主域 `yk-ssp.ad.youku.com`(优酷广告 SSP)、`adx-core.youku.com`/`adx-open-service.youku.com`(优酷广告交易平台)、`dspadlogger.waimai.meituan.com`(美团广告投放日志) 均为 `NotFilteredNotFound` 漏拦——被拦的只是 `agoo-report.m.taobao.com`/`utoken.umeng.com` 等事后上报域，不影响广告显示。这四条源里本有 `||domain^` 规则，但价值排序落在 750 万之后被裁掉，故加入 `FORCE_BLOCK` 置顶强制注入。保留 `ykimg.alicdn.com`(优酷正常视频封面 CDN) 不拦，避免整站图片全裂。本地补跑验证：精简版精确 7,500,000，8 条 FORCE_BLOCK（pgdt+mdt三条+本次四条）全部命中，历史误伤域全部排除、不硬截断。服务器三文件先做 `.bak-ads-20261205-121122` 备份，提交（commit `c0672ed7`）后触发境外 Actions 拉全源补跑并推送，dig 验证四条返回 0.0.0.0、`ykimg.alicdn.com` 及误伤域放行、规则数 750 万、ECS 保持开启 |
 
+## 2026-12-05（二）
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 15:48 | HttpDNS反劫持 | 补拦优酷开屏广告后用户反馈"还是有"——复查发现三条广告下发域(`yk-ssp`/`adx-core`/`adx-open-service`)已全部命中 `FilteredBlackList`、dig 返回 0.0.0.0，广告却照常显示。根因：App 用 **HttpDNS** 拿真实 IP 直连，绕过 DNS 层。日志实证 `httpdns.alicdn.com`(18次)/`amdc.m.youku.com`(6次)/`ipv6-amdc.base.youku.com`(5次) 走 AGH 解析；而 `*.gds.alibabadns.com`/`*.danuoyi.*` 32个是 HttpDNS 返回的 CNAME 结果(拦之无效)。按用户"不止阿里系、其他也全拦都走系统DNS"要求，在 FORCE_BLOCK 置顶注入 **29 条 HttpDNS 入口**：来源=querylog实证3条 + 业界公认清单(HttpDNS.Block/Control D/PCDNFilter 三处交叉验证)26条，覆盖阿里/腾讯微信/百度/字节火山/美团京东/B站爱奇艺网易快手华为金山云YY。剔除：8条源库已收录的不重复加、`httpdns.bytedance.com`(bytedance.com 白名单父域冲突加了无效)、全部 IP-CIDR(语法不支持)、Apple `doh.dns.apple.com`(影响Apple ID/iCloud)。代价：所有App的CDN调度退化为普通DNS、个别视频/图片可能略慢；可删此块回退。本地补跑验证：精简版精确 7,500,000，FORCE_BLOCK 37条(8广告+29HttpDNS)全部命中，微信/淘宝/抖音/百度/优酷封面等正常域全部不误伤。服务器三文件先做 `.bak-httpdns-20261205-155054` 备份，提交(commit `d11a387e`)后触发境外 Actions 拉全源补跑推送，最终 dig 验证 29条HttpDNS返回 0.0.0.0、正常功能域放行、规则数750万、ECS保持开启 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
