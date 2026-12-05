@@ -1,5 +1,5 @@
 ! 放行白名单 | 全量版可选导入，优先级最高
-! 纯域名 11462 + 通配符 557
+! 纯域名 11463 + 通配符 557
 ============================================================
 
 @@||000714.xyz^
@@ -6479,6 +6479,7 @@
 @@||mifirmware.com^
 @@||migdalor-news.co.il^
 @@||migrate.driveapi.micloud.xiaomi.net^
+@@||miguvideo.com^
 @@||mijn.kpn.com^
 @@||mijn.ou.nl^
 @@||mil.by^
