@@ -100,4 +100,10 @@
 |---|---|---|
 | 18:20 | 重大修复 | 修复自动更新链路停摆：`update_rules.py` 第 3 行模块 docstring 在 12-02 补拦 mdt 规则（commit `dbc89365`）时被塞入「维护铁律」注释、**漏了收尾的 `"""`**，导致第 145 行 `"""尝试单个 URL，成功返回 bytes，失败返回 None。"""` 被 parser 当成 docstring 结束符、后面中文变裸代码，触发 `SyntaxError: invalid character '，' (U+FF0C)`。结果 12-02、12-03 共 6 次 Actions（自动更新 + 看门狗）全部卡在「拉取原项目并合并去重」步骤、重试 3 次仍失败，日志断更在 12-01 11:13、规则未拉取新源。本次在第 17 行 `====` 后补上闭合 `"""`，本地 `py_compile` 通过；本地补跑一次验证：全量 11,864,581、精简版精确 7,500,000，FORCE_BLOCK 四条（`pgdt.gtimg.cn` + mdt 三条）全部置顶命中，9 个历史误伤域（`a.shifen.com`/`jcc.qq.com`/`deepseek.com`/`arena.ai`/`allcdn.lv2.qnydns.com`/小米 FDS 三条等）源头排除全部为 0。提交修复（commit `546d92e4`）后手动触发 Actions 补跑，由境外 runner 拉全 89 源生成最新规则并自动推送服务器 |
 
+## 2026-12-05
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 12:10 | 补拦广告 | 补拦优酷开屏广告（美团投放）：实测 querylog 中广告下发主域 `yk-ssp.ad.youku.com`(优酷广告 SSP)、`adx-core.youku.com`/`adx-open-service.youku.com`(优酷广告交易平台)、`dspadlogger.waimai.meituan.com`(美团广告投放日志) 均为 `NotFilteredNotFound` 漏拦——被拦的只是 `agoo-report.m.taobao.com`/`utoken.umeng.com` 等事后上报域，不影响广告显示。这四条源里本有 `||domain^` 规则，但价值排序落在 750 万之后被裁掉，故加入 `FORCE_BLOCK` 置顶强制注入。保留 `ykimg.alicdn.com`(优酷正常视频封面 CDN) 不拦，避免整站图片全裂。本地补跑验证：精简版精确 7,500,000，8 条 FORCE_BLOCK（pgdt+mdt三条+本次四条）全部命中，历史误伤域全部排除、不硬截断。服务器三文件先做 `.bak-ads-20261205-121122` 备份，提交（commit `c0672ed7`）后触发境外 Actions 拉全源补跑并推送，dig 验证四条返回 0.0.0.0、`ykimg.alicdn.com` 及误伤域放行、规则数 750 万、ECS 保持开启 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
