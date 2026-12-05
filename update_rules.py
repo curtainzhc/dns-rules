@@ -92,6 +92,47 @@ FORCE_BLOCK = {
     "||adx-core.youku.com^",
     "||adx-open-service.youku.com^",
     "||dspadlogger.waimai.meituan.com^",
+    # 2026-12-05：HttpDNS 反劫持——强制 App 回退系统 DNS(走 AGH)，
+    # 否则 App 用 HttpDNS 拿真实 IP 直连，绕过 DNS 层导致开屏广告拦不掉。
+    # 清单来源：querylog 实证(阿里系3条) + 业界公认(HttpDNS.Block/ControlD/PCDNFilter 交叉验证)。
+    # 只收录域名入口；IP-CIDR(语法不支持)与 Apple doh.dns.apple.com(影响Apple ID)已剔除。
+    # 已在源库收录的8条不重复加；bytedance.com 因白名单父域冲突加了无效故跳过。
+    # 代价：所有 App 的 CDN 调度退化为普通 DNS，个别视频/图片可能略慢；可随时删此块回退。
+    # --- 阿里系(querylog实证) ---
+    "||httpdns.alicdn.com^",
+    "||amdc.m.youku.com^",
+    "||ipv6-amdc.base.youku.com^",
+    "||amdc.m.taobao.com^",
+    "||httpdns-api.aliyuncs.com^",
+    "||httpdns-sc.aliyuncs.com^",
+    "||httpdns.danuoyi.tbcache.com^",
+    # --- 腾讯/微信/微博 ---
+    "||httpdns.m.qq.com^",
+    "||httpdns.weixin.qq.com^",
+    "||dns.weixin.qq.com^",
+    "||dns.weixin.qq.com.cn^",
+    "||dns.weibo.cn^",
+    # --- 百度 ---
+    "||httpdns.baidu.com^",
+    "||httpsdns.baidu.com^",
+    "||httpdns.n.shifen.com^",
+    # --- 字节/火山 ---
+    "||httpdns.volcengineapi.com^",
+    # --- 美团/京东 ---
+    "||httpdns.meituan.com^",
+    # --- B站/爱奇艺/网易/快手/华为/金山云/YY ---
+    "||httpdns.bilivideo.com^",
+    "||dns.iqiyi.com^",
+    "||doh.iqiyi.com^",
+    "||dns.qiyipic.iqiyi.com^",
+    "||httpdns.music.163.com^",
+    "||music.httpdns.c.163.com^",
+    "||httpdns.n.netease.com^",
+    "||httpdns.push.oppomobile.com^",
+    "||hdns.ksyun.com^",
+    "||httpdns.huaweicloud.com^",
+    "||httpdns.gslb.yy.com^",
+    "||httpdns.kwd.inkuai.com^",
 }
 
 # 白名单里的广告/统计类顶级父域必须剔除：
