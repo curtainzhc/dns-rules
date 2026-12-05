@@ -133,6 +133,25 @@ FORCE_BLOCK = {
     "||httpdns.huaweicloud.com^",
     "||httpdns.gslb.yy.com^",
     "||httpdns.kwd.inkuai.com^",
+    # 2026-12-05 补全：对比 VirgilClyne/GetSomeFries 的 HTTPDNS.Block 源头全集(52域名)，
+    # 上一轮29条漏掉以下17条，补齐以覆盖业界完整清单。同样只收域名入口、剔除IP-CIDR。
+    "||dig.zjurl.cn^",
+    "||dig-ec.bdurl.net^",
+    "||dns.wechat.com^",
+    "||doh.ptqy.gitv.tv^",
+    "||dotserver.douyucdn.cn^",
+    "||httpdns-browser.platform.dbankcloud.cn^",
+    "||httpdns-sdk.n.netease.com^",
+    "||httpdns.bcelive.com^",
+    "||httpdns.cctv.com^",
+    "||httpdns.kg.qq.com^",
+    "||httpdns.platform.dbankcloud.cn^",
+    "||httpdns.platform.dbankcloud.com^",
+    "||httpdns.zybang.com^",
+    "||httpdns1.cc.cdnhwc5.com^",
+    "||httpdnsvip.meituan.com^",
+    "||loacalhttpdns.caiyunapp.com^",
+    "||lofter.httpdns.c.163.com^",
 }
 
 # 白名单里的广告/统计类顶级父域必须剔除：
