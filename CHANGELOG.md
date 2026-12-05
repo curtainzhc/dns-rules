@@ -112,4 +112,10 @@
 |---|---|---|
 | 15:48 | HttpDNS反劫持 | 补拦优酷开屏广告后用户反馈"还是有"——复查发现三条广告下发域(`yk-ssp`/`adx-core`/`adx-open-service`)已全部命中 `FilteredBlackList`、dig 返回 0.0.0.0，广告却照常显示。根因：App 用 **HttpDNS** 拿真实 IP 直连，绕过 DNS 层。日志实证 `httpdns.alicdn.com`(18次)/`amdc.m.youku.com`(6次)/`ipv6-amdc.base.youku.com`(5次) 走 AGH 解析；而 `*.gds.alibabadns.com`/`*.danuoyi.*` 32个是 HttpDNS 返回的 CNAME 结果(拦之无效)。按用户"不止阿里系、其他也全拦都走系统DNS"要求，在 FORCE_BLOCK 置顶注入 **29 条 HttpDNS 入口**：来源=querylog实证3条 + 业界公认清单(HttpDNS.Block/Control D/PCDNFilter 三处交叉验证)26条，覆盖阿里/腾讯微信/百度/字节火山/美团京东/B站爱奇艺网易快手华为金山云YY。剔除：8条源库已收录的不重复加、`httpdns.bytedance.com`(bytedance.com 白名单父域冲突加了无效)、全部 IP-CIDR(语法不支持)、Apple `doh.dns.apple.com`(影响Apple ID/iCloud)。代价：所有App的CDN调度退化为普通DNS、个别视频/图片可能略慢；可删此块回退。本地补跑验证：精简版精确 7,500,000，FORCE_BLOCK 37条(8广告+29HttpDNS)全部命中，微信/淘宝/抖音/百度/优酷封面等正常域全部不误伤。服务器三文件先做 `.bak-httpdns-20261205-155054` 备份，提交(commit `d11a387e`)后触发境外 Actions 拉全源补跑推送，最终 dig 验证 29条HttpDNS返回 0.0.0.0、正常功能域放行、规则数750万、ECS保持开启 |
 
+## 2026-12-05（三）
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 17:08 | HttpDNS补全 | 用户追问清单来源，查证到几份清单同出 VirgilClyne/GetSomeFries 的 `HTTPDNS.Block` 源头(被 blackmatrix7/ios_rule_script 等引用)。用源头全集52域名对比当前规则，发现上一轮29条漏掉17条：`dig.zjurl.cn`/`dig-ec.bdurl.net`/`dns.wechat.com`/`doh.ptqy.gitv.tv`/`dotserver.douyucdn.cn`/`httpdns-browser.platform.dbankcloud.cn`/`httpdns-sdk.n.netease.com`/`httpdns.bcelive.com`/`httpdns.cctv.com`/`httpdns.kg.qq.com`/`httpdns.platform.dbankcloud.cn`/`httpdns.platform.dbankcloud.com`/`httpdns.zybang.com`/`httpdns1.cc.cdnhwc5.com`/`httpdnsvip.meituan.com`/`loacalhttpdns.caiyunapp.com`/`lofter.httpdns.c.163.com`。补齐后 FORCE_BLOCK 共54条(8广告+29HttpDNS+17补漏)。本地补跑验证：54条全部命中、精简版精确7,500,000、正常域零误伤。服务器三文件 `.bak-httpdns2-20261205-170847` 备份，提交(commit `4181b9dc`)后触发境外 Actions 补跑推送，重启AGH后验证54条返回0.0.0.0、正常功能域放行、规则数750万、ECS开启。注：此补全仍挡不住已缓存的开屏广告(本地缓存不走DNS)，只为覆盖业界完整HttpDNS清单 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
