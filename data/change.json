@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-05 17:22",
+  "time": "2026-12-05 21:57",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 11905817,
-    "old": 11896534,
-    "delta": 9283
+    "new": 11907786,
+    "old": 11905817,
+    "delta": 1969
   },
   "lite": {
     "new": 7500000,
@@ -19,101 +19,129 @@
   },
   "src_changed": [
     {
+      "num": "21",
+      "name": "hagezi-tif",
+      "old": 856748,
+      "new": 858832,
+      "delta": 2084
+    },
+    {
       "num": "23",
       "name": "hagezi-gambling",
-      "old": 673478,
-      "new": 681703,
-      "delta": 8225
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 42441,
-      "new": 46526,
-      "delta": 4085
-    },
-    {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 8877500,
-      "new": 8875211,
-      "delta": -2289
-    },
-    {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 476236,
-      "new": 474957,
-      "delta": -1279
-    },
-    {
-      "num": "79",
-      "name": "hagezi-AntiPiracy",
-      "old": 60340,
-      "new": 60647,
-      "delta": 307
-    },
-    {
-      "num": "80",
-      "name": "hagezi-Ultimate",
-      "old": 14109,
-      "new": 14290,
-      "delta": 181
-    },
-    {
-      "num": "70",
-      "name": "hagezi-Normal",
-      "old": 226,
-      "new": 299,
-      "delta": 73
-    },
-    {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 184,
-      "new": 201,
-      "delta": 17
-    },
-    {
-      "num": "88",
-      "name": "ShadowWhisperer-Tracking",
-      "old": 4243,
-      "new": 4230,
-      "delta": -13
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 50,
-      "new": 39,
-      "delta": -11
-    },
-    {
-      "num": "35",
-      "name": "hagezi-DoH绕过",
-      "old": 170,
-      "new": 180,
-      "delta": 10
-    },
-    {
-      "num": "89",
-      "name": "1Hosts-Xtra",
-      "old": 589016,
-      "new": 589007,
-      "delta": -9
-    },
-    {
-      "num": "87",
-      "name": "hagezi-URLShortener",
-      "old": 7103,
-      "new": 7100,
-      "delta": -3
+      "old": 681703,
+      "new": 681428,
+      "delta": -275
     },
     {
       "num": "59",
       "name": "PhishingArmy",
-      "old": 1479,
-      "new": 1478,
+      "old": 1478,
+      "new": 1744,
+      "delta": 266
+    },
+    {
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 60647,
+      "new": 60798,
+      "delta": 151
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 17397,
+      "new": 17445,
+      "delta": 48
+    },
+    {
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 46526,
+      "new": 46559,
+      "delta": 33
+    },
+    {
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 201,
+      "new": 230,
+      "delta": 29
+    },
+    {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 8875211,
+      "new": 8875191,
+      "delta": -20
+    },
+    {
+      "num": "67",
+      "name": "Phishing-PhishTank",
+      "old": 57,
+      "new": 76,
+      "delta": 19
+    },
+    {
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 39,
+      "new": 55,
+      "delta": 16
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 48675,
+      "new": 48661,
+      "delta": -14
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 474957,
+      "new": 474947,
+      "delta": -10
+    },
+    {
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589007,
+      "new": 588998,
+      "delta": -9
+    },
+    {
+      "num": "55",
+      "name": "Polish-Pihole",
+      "old": 1019,
+      "new": 1024,
+      "delta": 5
+    },
+    {
+      "num": "80",
+      "name": "hagezi-Ultimate",
+      "old": 14290,
+      "new": 14288,
+      "delta": -2
+    },
+    {
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 2,
+      "new": 1,
+      "delta": -1
+    },
+    {
+      "num": "70",
+      "name": "hagezi-Normal",
+      "old": 299,
+      "new": 300,
+      "delta": 1
+    },
+    {
+      "num": "14",
+      "name": "HG",
+      "old": 11952,
+      "new": 11951,
       "delta": -1
     }
   ]
