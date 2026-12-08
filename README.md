@@ -29,9 +29,9 @@ https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main
 
 **轻量版（纯拦截 500,000 条，约 11MB — 低配设备/只想拦主流广告）：**
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/rules-lite-500k.txt
+https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules-lite-500k.txt
 ```
-> 站点备用地址：`http://8.134.182.253:8080/rules-lite-500k.txt`。轻量版含价值队列前 50 万条 + 54 条强制拦截（广告/HttpDNS），不含白名单。
+> 站点备用地址：`http://8.134.182.253:8080/rules-lite-500k.txt`。轻量版含价值队列前 50 万条 + 54 条强制拦截（广告/HttpDNS），不含白名单。50 万文件走 Release（不入库），故订阅链接用 Release 直链 + gh-proxy 加速。
 
 **全量版（约 1159 万条，约 258MB — 仅供 AdGuard Home）：**
 ```
