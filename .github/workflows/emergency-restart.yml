@@ -12,6 +12,7 @@ jobs:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          AGH_PASS: ${{ secrets.AGH_PASS }}
         run: |
           mkdir -p ~/.ssh
           echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
@@ -37,7 +38,7 @@ jobs:
 
           echo "=== 验证服务与控制面 ==="
           $SSH 'systemctl is-active adguardhome'
-          $SSH 'curl -s -m 15 -u admin:Admin123456 http://127.0.0.1:3000/control/filtering/status | head -c 400'
+          $SSH "curl -s -m 15 -u 'admin:${AGH_PASS}' http://127.0.0.1:3000/control/filtering/status | head -c 400"
 
           echo ""
           echo "=== 验证高德放行 ==="

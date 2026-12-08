@@ -1,7 +1,11 @@
 #!/bin/bash
-# LuckDNS 规则自动同步：与 GitHub 项目统一，从 Release 拉精简版 750万，直接替换 AdGuard 缓存
+# LuckDNS 规则自动同步（备用 pull 链路，热刷新零中断版）：从 Release 拉精简版 750万，
+# 替换本地订阅源 + 调用 refresh 热刷新，不重启 AdGuard，DNS 零中断。
 # 每6小时检查；先读小 meta.json 判断是否有更新，有更新才下 163MB，失败自动回滚
 set -u
+# AGH 后台凭据：从环境变量/本机密钥文件读取，公开仓库不存明文密码。
+AGH_PASS="${AGH_PASS:-$(cat /opt/luckdns-site/.agh_pass 2>/dev/null)}"
+AGH_AUTH="admin:${AGH_PASS:-}"
 LOG=/var/log/luckdns-sync.log
 BASE=/opt/luckdns-site
 CACHE=/opt/adguardhome/work/data/filters/1795611427.txt
@@ -28,7 +32,7 @@ fetch_url(){
 
 # 查询规则数（失败回退0）
 get_count(){
-  curl -s -u admin:Admin123456 http://127.0.0.1:3000/control/filtering/status 2>/dev/null \
+  curl -s -u "$AGH_AUTH" http://127.0.0.1:3000/control/filtering/status 2>/dev/null \
     | python3 -c "import sys,json
 try:
     d=json.load(sys.stdin); f=d.get('filters') or []
@@ -75,17 +79,21 @@ SIZE=$(stat -c%s "$TMP/rules-lite.txt" 2>/dev/null || echo 0)
 if [ "$SIZE" -lt 150000000 ]; then log "文件大小异常 $SIZE 字节(<150MB)，疑似截断，跳过"; exit 1; fi
 log "下载完成 $LINES 条 $SIZE 字节（赌博按价值3正常参与，不做类别剔除）"
 
-# 3) 备份→替换→重启→轮询验证（750万加载需60-90秒，固定sleep会误判，改轮询最多等180秒）
-CUR=$(grep -vcE '^\s*$|^!' "$CACHE" 2>/dev/null || echo 0)
+# 3) 备份→替换订阅源→热刷新→轮询验证（不重启，DNS 零中断）
+SITE=$BASE/rules-lite.txt
 GOLD=/opt/adguardhome/work/data/filters/gold-750w.txt
-# 黄金备份：仅当不存在或当前缓存确为750万时更新，永不被坏文件覆盖
-if [ ! -f "$GOLD" ] || [ "$CUR" -ge 7490000 ]; then cp "$CACHE" "$GOLD"; fi
-cp "$CACHE" "$CACHE.baksync"
-cp "$TMP/rules-lite.txt" "$CACHE"
-systemctl restart adguardhome
+CUR=$(grep -vcE '^\s*$|^!' "$SITE" 2>/dev/null || echo 0)
+# 黄金备份：仅当不存在或当前订阅源确为750万时更新，永不被坏文件覆盖
+if [ ! -f "$GOLD" ] || [ "$CUR" -ge 7490000 ]; then cp "$SITE" "$GOLD"; fi
+cp "$SITE" "$SITE.baksync"
+cp "$TMP/rules-lite.txt" "$SITE"
+# 强制热刷新：AdGuard 从本地订阅源拉取并原子替换内存规则，全程不重启
+curl -s -u "$AGH_AUTH" -X POST http://127.0.0.1:3000/control/filtering/refresh \
+  -H "Content-Type: application/json" -d '{"force":true}' --max-time 180 >/dev/null 2>&1 \
+  || log "refresh 请求超时，继续轮询验证"
 CNT=0; DNS=FAIL; ALIVE=inactive
-for i in $(seq 1 36); do
-  sleep 5
+for i in $(seq 1 60); do
+  sleep 3
   CNT=$(get_count); DNS=$(get_dns); ALIVE=$(systemctl is-active adguardhome)
   CNT=${CNT:-0}
   if [ "$CNT" -ge 7400000 ] && [ "$ALIVE" = "active" ]; then
@@ -97,11 +105,12 @@ log "验证: 规则=$CNT DNS=$DNS 服务=$ALIVE"
 
 if [ "$CNT" -ge 7400000 ] && [ "$ALIVE" = "active" ]; then
   echo "$TS" > "$LAST"
-  rm -f "$CACHE.baksync"
-  log "=== 同步成功，与项目一致 (ts=$TS) ==="
+  rm -f "$SITE.baksync"
+  log "=== 同步成功，与项目一致 (ts=$TS, 热刷新零中断) ==="
 else
-  if [ -f "$GOLD" ]; then cp "$GOLD" "$CACHE"; else cp "$CACHE.baksync" "$CACHE"; fi
-  systemctl restart adguardhome
-  log "=== 验证失败，已从黄金备份回滚 ==="
+  if [ -f "$GOLD" ]; then cp "$GOLD" "$SITE"; else cp "$SITE.baksync" "$SITE"; fi
+  curl -s -u "$AGH_AUTH" -X POST http://127.0.0.1:3000/control/filtering/refresh \
+    -H "Content-Type: application/json" -d '{"force":true}' --max-time 180 >/dev/null 2>&1
+  log "=== 验证失败，已从黄金备份回滚并热刷新恢复 ==="
   exit 1
 fi
