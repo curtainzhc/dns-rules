@@ -130,4 +130,10 @@
 |---|---|---|
 | 12:10 | 新增档位 | 项目新增**轻量版 50 万条**订阅档位（750 万主版保持不变、仍是默认订阅）。用户选定「生成一个订阅链接即可 + 保留 54 条强制拦截」。实现：`update_rules.py` 新增 `LITE_500K_TOTAL=500000`，`build()` 复用同一价值队列取前 50 万 + FORCE_BLOCK 54 条置顶 + 尾部等量移除，输出 `data/rules-lite-500k.txt`（500000 条、约 11MB、不含白名单），meta 增 `lite_500k_total`。本地重生成验证：50 万版精确 500000、FORCE_BLOCK 54 条全命中、误伤域(3.169.5.57/arena/jcc)为 0、主流广告域(doubleclick 99 条/pgdt/优酷/HttpDNS)覆盖正常、与 750 万版交集正好 500000(高价值子集)；750 万主版行数不变 7500001、全量/白名单不变。发布：Actions 上传 Release 增 `rules-lite-500k.txt`、推送段 scp 到服务器站点目录 `/opt/luckdns-site/`(不参与 AGH 主规则替换/热刷新)。订阅地址：`https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/rules-lite-500k.txt`，站点备用 `http://[生产服务器IP]:8080/rules-lite-500k.txt`。README 同步更新 |
 
+## 2026-12-08（二）
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 20:49 | 改名 | 项目显示名改为 **Luck规则聚合**（README 标题与简介）。仅改文档显示名，GitHub 仓库名 `dns-rules` 与所有订阅链接均不变，设备无需重装 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。
