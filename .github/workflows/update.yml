@@ -109,3 +109,8 @@ jobs:
             ios/LuckDNS-DoH.mobileconfig ios/LuckDNS-DoT.mobileconfig \
             ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/
           echo "=== 描述文件同步完成 ==="
+
+          echo "=== 同步站点页面（已脱敏，不含服务器IP）==="
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
+            site/index.html ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/index.html
+          echo "=== 站点页面同步完成 ==="
