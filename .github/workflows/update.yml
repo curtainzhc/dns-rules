@@ -63,13 +63,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: full-rules
-          name: 规则全集（全量1159万 + 精简版750万）
+          name: 规则全集（全量1159万 + 精简版750万 + 轻量版50万）
           body: |
-            全量 rules.txt（1159万条）与精简版 rules-lite.txt（750万条）均超 Git 100MB 单文件限制，故走 Release。
-            项目与服务器统一使用精简版 750 万条，订阅地址见 README。
+            全量 rules.txt（1159万条）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）均超 Git 单文件限制，故走 Release。
+            项目与服务器默认使用精简版 750 万条；轻量版 50 万条供低配设备/只想拦主流广告的场景订阅，订阅地址见 README。
           files: |
             data/rules.txt
             data/rules-lite.txt
+            data/rules-lite-500k.txt
           keep_standard: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -94,6 +95,9 @@ jobs:
             data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
             data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:/tmp/push_rules-lite.txt
+          # 轻量版50万：只送站点目录供订阅，不参与AGH主规则替换/热刷新
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
+            data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/rules-lite-500k.txt
           echo "文件已推送 (ts=$TS)"
 
           echo "=== 触发服务器接收脚本（校验+替换订阅源+热刷新验证+回滚，零中断不重启） ==="

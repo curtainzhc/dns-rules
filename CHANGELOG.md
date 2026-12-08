@@ -124,4 +124,10 @@
 |---|---|---|
 | 21:18 | 误伤修复 | 用户反馈 Apple 播客总是卡顿、底部卡在"正在载入"。只读诊断：Apple 播客自身域(`podcasts.apple.com`/`amp-api.podcasts.apple.com` 等)全部未拦；真正音频链路为 `file.cdn.firstory.me`(Firstory Hosting 托管) → CNAME `media.cdn.firstory.me` → `d3mww1g1pfq2pt.nrt57-p6.cloudfront.net`(AWS 东京节点) → A 记录 `3.169.5.57/81/93/102`。其中 **`3.169.5.57` 命中威胁情报源的 `\|\|3.169.5.57^` IP 黑名单**，AdGuard 把该次解析整体改成 0.0.0.0，音频间歇性连不上、客户端重试换节点才恢复——日志实证 `file.cdn.firstory.me` 共 64 次查询中 61 次正常、3 次被此 IP 规则拦(20:54:54 集中触发)，正好解释"不是完全听不了而是总卡一下"。同段 81/93/102 本就未被收录，无需处理。按方案 A 在 `BLOCK_OVERBLOCK_ROOTS` 精确剔除单条 `3.169.5.57`(源头剔除、价值队列自动递补、总数恒定不硬截断)。本地重生成验证：精简版精确 7,500,000(文件 7,500,001 行含头)、`3.169.5.57` 命中 0、同段 22/7/90 保留。推送后触发 Actions 补跑回传服务器，dig 验证 `file.cdn.firstory.me` 不再返回 0.0.0.0、`3.169.5.57` 放行、规则数 750 万、ECS 保持开启。`open.firstory.me`(节目简介跳转链接)仍被拦但不影响收听 |
 
+## 2026-12-08
+
+| 时间 | 类型 | 更新内容 |
+|---|---|---|
+| 12:10 | 新增档位 | 项目新增**轻量版 50 万条**订阅档位（750 万主版保持不变、仍是默认订阅）。用户选定「生成一个订阅链接即可 + 保留 54 条强制拦截」。实现：`update_rules.py` 新增 `LITE_500K_TOTAL=500000`，`build()` 复用同一价值队列取前 50 万 + FORCE_BLOCK 54 条置顶 + 尾部等量移除，输出 `data/rules-lite-500k.txt`（500000 条、约 11MB、不含白名单），meta 增 `lite_500k_total`。本地重生成验证：50 万版精确 500000、FORCE_BLOCK 54 条全命中、误伤域(3.169.5.57/arena/jcc)为 0、主流广告域(doubleclick 99 条/pgdt/优酷/HttpDNS)覆盖正常、与 750 万版交集正好 500000(高价值子集)；750 万主版行数不变 7500001、全量/白名单不变。发布：Actions 上传 Release 增 `rules-lite-500k.txt`、推送段 scp 到服务器站点目录 `/opt/luckdns-site/`(不参与 AGH 主规则替换/热刷新)。订阅地址：`https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/rules-lite-500k.txt`，站点备用 `http://8.134.182.253:8080/rules-lite-500k.txt`。README 同步更新 |
+
 > 每次 `fix:` / `chore:` / `docs:` 提交后，GitHub Actions 都会自动重建规则产物并提交一条「自动更新规则」记录，确保线上订阅始终为最新合并结果。

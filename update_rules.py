@@ -24,6 +24,7 @@ DATA = os.path.join(BASE, "data")
 TARGET = None          # None = 不裁剪，输出全部去重规则
 BUILD_TO = None
 LITE_TOTAL = 7500000   # 精简版纯拦截条数（项目与服务器统一档：750 万，压测为稳定上限）
+LITE_500K_TOTAL = 500000  # 轻量档：50 万条，供低配设备/只想拦主流广告的场景订阅（价值队列前 50 万）
 SKIP_NUMS = {"15"}       # gitcode WAF 拦截页
 SPECIAL_NUMS = {"18"}    # 斜杠分隔聚合格式
 
@@ -646,6 +647,14 @@ def build():
     for d, (v, c) in lite_items:
         lite_cat[c] = lite_cat.get(c, 0) + 1
 
+    # 轻量档 50 万：复用同一价值队列的前 50 万条（价值最高），
+    # 同样把 FORCE_BLOCK 54 条置顶并尾部等量移除，总数恒定 50 万。
+    # lite_items 已按价值分级排序，取前 50 万即高价值优先；不含白名单。
+    items_500k = lite_items[:LITE_500K_TOTAL]
+    base_500k = sorted(v for d, (v, _) in items_500k if v not in force_set)
+    lite_500k_rules = force_list + base_500k
+    lite_500k_rules = lite_500k_rules[:LITE_500K_TOTAL]
+
     ts = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
     rule_text = (f"! 自动更新订阅规则 | 更新于 {ts}\n"
                  f"! 共 {len(final_rules):,} 条 | 源项目合并去重裁剪\n"
@@ -658,12 +667,17 @@ def build():
     lite_text = (f"! 精简版订阅规则 | 更新于 {ts}\n"
                  f"! 纯拦截 {len(lite_rules):,} 条 | 不含白名单 | 高价值优先\n"
                  + "=" * 60 + "\n\n" + "\n".join(lite_rules) + "\n")
+    lite_500k_text = (f"! 轻量版订阅规则（50万）| 更新于 {ts}\n"
+                 f"! 纯拦截 {len(lite_500k_rules):,} 条 | 不含白名单 | 价值队列前50万+强制拦截\n"
+                 + "=" * 60 + "\n\n" + "\n".join(lite_500k_rules) + "\n")
     atomic_write(os.path.join(DATA, "rules.txt"), rule_text)
     atomic_write(os.path.join(DATA, "rules-lite.txt"), lite_text)
+    atomic_write(os.path.join(DATA, "rules-lite-500k.txt"), lite_500k_text)
     atomic_write(os.path.join(DATA, "allow.txt"), allow_text)
     meta = {"updated_at": ts, "updated_ts": int(time.time()), "total": len(final_rules),
             "lite_total": len(lite_rules), "lite_allow": 0,
             "lite_sum": len(lite_rules), "lite_cat": lite_cat,
+            "lite_500k_total": len(lite_500k_rules),
             "allow": len(allow_set) + len(allow_wild), "removed_sub": removed,
             "cat": cat_count, "per_src": per_src}
     atomic_write(os.path.join(DATA, "meta.json"), json.dumps(meta, ensure_ascii=False, indent=2))

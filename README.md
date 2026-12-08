@@ -27,6 +27,12 @@
 https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/rules-lite.txt
 ```
 
+**轻量版（纯拦截 500,000 条，约 11MB — 低配设备/只想拦主流广告）：**
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/rules-lite-500k.txt
+```
+> 站点备用地址：`http://8.134.182.253:8080/rules-lite-500k.txt`。轻量版含价值队列前 50 万条 + 54 条强制拦截（广告/HttpDNS），不含白名单。
+
 **全量版（约 1159 万条，约 258MB — 仅供 AdGuard Home）：**
 ```
 https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules.txt
@@ -49,6 +55,7 @@ https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main
 | `urls.txt` | 规则源清单，每行 `编号\|名称\|URL`；新增源自动纳入，无需改脚本 |
 | `data/rules.txt` | 全量拦截规则（产物，约 258MB，上传到 Release 不入库） |
 | `data/rules-lite.txt` | 精简版纯拦截 750 万条（产物，不含白名单） |
+| `data/rules-lite-500k.txt` | 轻量版纯拦截 50 万条（产物，价值队列前 50 万 + 强制拦截） |
 | `data/allow.txt` | 放行白名单（产物，仅全量版可选） |
 | `data/meta.json` | 更新时间、条数、各源贡献、类别分布 |
 
