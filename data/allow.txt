@@ -1,5 +1,5 @@
 ! 放行白名单 | 全量版可选导入，优先级最高
-! 纯域名 11463 + 通配符 557
+! 纯域名 11461 + 通配符 557
 ============================================================
 
 @@||000714.xyz^
@@ -9391,7 +9391,6 @@
 @@||suconfig.apple.com^
 @@||sudupan.com^
 @@||sug.browser.miui.com^
-@@||sug.so.360.cn^
 @@||sugar.zhihu.com^
 @@||suggestion.baidu.com^
 @@||suggestions.dadata.ru^
@@ -10709,7 +10708,6 @@
 @@||wbilvnmool.com^
 @@||wbox.sinaimg.cn^
 @@||wbshop.com^
-@@||wcdnga.com^
 @@||wcfcourier.com^
 @@||wco.tv^
 @@||wcoanimedub.tv^
