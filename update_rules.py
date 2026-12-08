@@ -352,6 +352,13 @@ SKIP_DOM = {"localhost","localhost.localdomain","broadcasthost","ip6-localhost",
 #  2) 国民级 App/服务主域：高德/大众点评/网易邮箱/谷歌/字节等主域，整域拦会让整个 App 不可用
 # 仅剔除「整域」规则(如 ||amap.com^)，旗下具体的广告子域(如 ||adashx.ut.amap.com^)仍保留。
 BLOCK_OVERBLOCK_ROOTS = {
+    # 腾讯云验证码/安全验证域误伤（2026-12-08 实测）：
+    # 中国联通App安全验证页报"系统或网络异常，请稍后重试"，根因是
+    # turing.captcha.qcloud.com（腾讯云验证码服务）被 hagezi/1Hosts-Xtra 广告源收进
+    # ||turing.captcha.qcloud.com^，导致验证码拿不到、验证失败。
+    # 日志实证：23:05:48/23:03:58 该域被拦，与用户截图时刻吻合、客户端为其手机。
+    # 该域是安全验证功能非广告，精确剔除单条。
+    "turing.captcha.qcloud.com",
     # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
     # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
     # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
