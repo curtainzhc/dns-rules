@@ -12,8 +12,8 @@ GOLD=/opt/adguardhome/work/data/filters/gold-750w.txt
 LAST=/opt/luckdns-site/last_sync_ts
 AGH="http://127.0.0.1:3000"
 # AGH 后台凭据：从环境变量/本机密钥文件读取，公开仓库不存明文密码。
-# 环境变量 AGH_PASS 或 /opt/luckdns-site/.agh_pass（权限 600）。
-AGH_PASS="${AGH_PASS:-$(cat /opt/luckdns-site/.agh_pass 2>/dev/null)}"
+# 环境变量 AGH_PASS 或 /etc/luckdns/agh_pass（权限 600）。
+AGH_PASS="${AGH_PASS:-$(cat /etc/luckdns/agh_pass 2>/dev/null)}"
 AUTH="admin:${AGH_PASS:-}"
 UP="$1"
 log(){ echo "[$(date '+%F %T')] $*" | tee -a "$LOG"; }
