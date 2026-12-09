@@ -505,7 +505,7 @@ AD_FORCE = {
     "oth.eve.mdt.qq.com", "oth.str.mdt.qq.com", "sq.bls.mdt.qq.com",
     "yk-ssp.ad.youku.com", "adx-core.youku.com",
 }
-FORCE_BLOCK = AD_FORCE
+FORCE_BLOCK = {f"||{d}^" for d in AD_FORCE}
 BLOCK_OVERBLOCK_ROOTS = set()
 ALLOW_BAD_ROOTS = set()
 LITE_MUST = set()
@@ -545,7 +545,7 @@ def build():
 
     # 剔除广告/统计类顶级父域的放行，避免旗下广告子域被整片放过
     allow_set -= ALLOW_BAD_ROOTS
-    allow_set -= FORCE_BLOCK  # 广告强制域不得被源白名单放过
+    allow_set -= AD_FORCE  # 广告强制域不得被源白名单放过
 
     def has_allowed_parent(d):
         parts = d.split(".")
@@ -652,7 +652,7 @@ def build():
                 del cand[d]; removed += 1; break
 
     _have = set(cand)
-    for _d in sorted(FORCE_BLOCK):
+    for _d in sorted(AD_FORCE):
         if _d not in _have:
             cand[_d] = (f"||{_d}^", "广告")
     final_items = list(cand.items())
