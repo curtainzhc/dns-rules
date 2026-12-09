@@ -699,12 +699,12 @@ def build():
     lite_500k_rules = lite_500k_rules[:LITE_500K_TOTAL]
 
     ts = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
-    allow_lines = [f"@@||{d}^" for d in sorted(allow_set)] + sorted(allow_wild)
-    rule_text = (f"! 自动更新订阅规则 | 更新于 {ts}\n"
-                 f"! 拦截 {len(final_rules):,} 条 + 内置白名单 {len(allow_lines):,} 条 | 源项目合并去重裁剪\n"
-                 + "! " + "=" * 58 + "\n\n" + "\n".join(final_rules)
-                 + "\n\n! ===== 放行白名单（内置） =====\n" + "\n".join(allow_lines) + "\n")
-    allow_text = (f"! 放行白名单 | 全量版可选导入，优先级最高\n"
+    # 全量版纯拦截：不再内置白名单，白名单由独立的 allow.txt 提供，
+    # 订阅时需与 rules.txt 同时导入（AGH 中 allow.txt 优先级最高）。
+    rule_text = (f"! 全量订阅规则 | 更新于 {ts}\n"
+                 f"! 纯拦截 {len(final_rules):,} 条 | 不含白名单，请同时订阅 allow.txt\n"
+                 + "! " + "=" * 58 + "\n\n" + "\n".join(final_rules) + "\n")
+    allow_text = (f"! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高\n"
                   f"! 纯域名 {len(allow_set)} + 通配符 {len(allow_wild)}\n"
                   + "! " + "=" * 58 + "\n\n"
                   + "\n".join(f"@@||{d}^" for d in sorted(allow_set)) + "\n"

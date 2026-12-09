@@ -63,7 +63,7 @@ jobs:
           tag_name: full-rules
           name: 规则全集（全量1188万 + 精简版750万 + 轻量版50万）
           body: |
-            全量 rules.txt（约1187万条，内置白名单）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）、独立白名单 allow.txt 均走 Release。
+            全量 rules.txt（约1187万条，纯拦截，须配合 allow.txt）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）、独立白名单 allow.txt 均走 Release。
             项目与服务器默认使用精简版 750 万条；轻量版 50 万条供低配设备/只想拦主流广告的场景订阅，订阅地址见 README。
           files: |
             data/rules.txt
