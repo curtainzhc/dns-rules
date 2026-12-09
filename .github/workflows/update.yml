@@ -91,12 +91,12 @@ jobs:
 
           echo "=== 推送 meta 与规则文件（直连 scp） ==="
           TS=$(python3 -c "import json;print(json.load(open('data/meta.json'))['updated_ts'])")
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
+          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
             data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
+          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
             data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:/tmp/push_rules-lite.txt
           # 轻量版50万：只送站点目录供订阅，不参与AGH主规则替换/热刷新
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
+          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
             data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/rules-lite-500k.txt
           echo "文件已推送 (ts=$TS)"
 
