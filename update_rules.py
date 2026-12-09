@@ -399,6 +399,13 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 日志实证：17:44:26 appleid.cdn-apple.com 被此规则拦，同期 account.apple.com/gsa.apple.com 均放行。
     # 精确剔除单条；其他形如 *.w.kunluncan.com 的具体广告/追踪子域规则全部保留。
     "com.w.kunluncan.com",
+    # Apple 设备初始化/激活链路误伤（2026-12-09 19:38 实测）：
+    # init-kt.apple.com 被 hosts 式规则 0.0.0.0 init-kt.apple.com 整域拦截，
+    # 与 App 更新验证失败 + Apple ID 双重认证「验证失败·连接服务器时出现问题」截图时刻完全吻合。
+    # 该域属于 Apple init/激活配置服务（同源 init-kt-prod.ess.apple.com 为设备初始化配置入口），
+    # 同期 gsa-gpk / gateway.icloud / bag.itunes / configuration.ls 等均正常放行，仅此一条被拦。
+    # 精确剔除单条，iadsdk/api-adservices 等 Apple 广告域保持拦截。
+    "init-kt.apple.com",
     # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
     # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
     # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
