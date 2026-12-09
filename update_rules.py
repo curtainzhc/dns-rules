@@ -498,7 +498,14 @@ def write_change(meta, old_meta, items):
 #   ALLOW_BAD_ROOTS        原人工"防止源白名单整片放过广告父域"的修正
 #   LITE_MUST              原人工必保清单
 # 保留：LITE_VALUE 价值分级、源自带 @@ 白名单、格式归一/去重/价值排序逻辑。
-FORCE_BLOCK = set()
+# 主流广告域：源白名单会放过这些根域，强制置顶注入全量与两档精简。
+AD_FORCE = {
+    "doubleclick.net", "googleadservices.com", "googlesyndication.com",
+    "pgdt.gtimg.cn", "iadsdk.apple.com", "api-adservices.apple.com",
+    "oth.eve.mdt.qq.com", "oth.str.mdt.qq.com", "sq.bls.mdt.qq.com",
+    "yk-ssp.ad.youku.com", "adx-core.youku.com",
+}
+FORCE_BLOCK = AD_FORCE
 BLOCK_OVERBLOCK_ROOTS = set()
 ALLOW_BAD_ROOTS = set()
 LITE_MUST = set()
@@ -538,6 +545,7 @@ def build():
 
     # 剔除广告/统计类顶级父域的放行，避免旗下广告子域被整片放过
     allow_set -= ALLOW_BAD_ROOTS
+    allow_set -= FORCE_BLOCK  # 广告强制域不得被源白名单放过
 
     def has_allowed_parent(d):
         parts = d.split(".")
@@ -643,6 +651,10 @@ def build():
             if ".".join(parts[i:]) in net_domains:
                 del cand[d]; removed += 1; break
 
+    _have = {d for d, _ in cand}
+    for _d in sorted(FORCE_BLOCK):
+        if _d not in _have:
+            cand[_d] = (f"||{_d}^", "广告")
     final_items = list(cand.items())
     final_rules = sorted(v for d, (v, _) in final_items)
     cat_count = {}
@@ -687,9 +699,11 @@ def build():
     lite_500k_rules = lite_500k_rules[:LITE_500K_TOTAL]
 
     ts = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+    allow_lines = [f"@@||{d}^" for d in sorted(allow_set)] + sorted(allow_wild)
     rule_text = (f"! 自动更新订阅规则 | 更新于 {ts}\n"
-                 f"! 共 {len(final_rules):,} 条 | 源项目合并去重裁剪\n"
-                 + "! " + "=" * 58 + "\n\n" + "\n".join(final_rules) + "\n")
+                 f"! 拦截 {len(final_rules):,} 条 + 内置白名单 {len(allow_lines):,} 条 | 源项目合并去重裁剪\n"
+                 + "! " + "=" * 58 + "\n\n" + "\n".join(final_rules)
+                 + "\n\n! ===== 放行白名单（内置） =====\n" + "\n".join(allow_lines) + "\n")
     allow_text = (f"! 放行白名单 | 全量版可选导入，优先级最高\n"
                   f"! 纯域名 {len(allow_set)} + 通配符 {len(allow_wild)}\n"
                   + "! " + "=" * 58 + "\n\n"
