@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-09 23:34",
+  "time": "2026-12-10 00:15",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 11875963,
-    "old": 11874566,
-    "delta": 1397
+    "new": 11875395,
+    "old": 11875963,
+    "delta": -568
   },
   "lite": {
     "new": 7500000,
@@ -21,79 +21,128 @@
     {
       "num": "21",
       "name": "hagezi-tif",
-      "old": 716643,
-      "new": 718305,
-      "delta": 1662
+      "old": 718305,
+      "new": 716643,
+      "delta": -1662
     },
     {
       "num": "59",
       "name": "PhishingArmy",
-      "old": 2406,
-      "new": 1800,
-      "delta": -606
+      "old": 1800,
+      "new": 2270,
+      "delta": 470
     },
     {
       "num": "41",
       "name": "trli-Pro",
-      "old": 8865998,
-      "new": 8866347,
-      "delta": 349
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 13750,
-      "new": 13812,
-      "delta": 62
+      "old": 8866347,
+      "new": 8865988,
+      "delta": -359
     },
     {
       "num": "23",
       "name": "hagezi-gambling",
-      "old": 684596,
-      "new": 684564,
-      "delta": -32
+      "old": 684564,
+      "new": 684887,
+      "delta": 323
     },
     {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 69,
-      "new": 43,
-      "delta": -26
+      "num": "70",
+      "name": "hagezi-Normal",
+      "old": 452,
+      "new": 773,
+      "delta": 321
     },
     {
-      "num": "89",
-      "name": "1Hosts-Xtra",
-      "old": 589054,
-      "new": 589050,
-      "delta": -4
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 13812,
+      "new": 13949,
+      "delta": 137
     },
     {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 17564,
-      "new": 17560,
-      "delta": -4
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 58909,
+      "new": 59039,
+      "delta": 130
     },
     {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 470630,
-      "new": 470627,
-      "delta": -3
-    },
-    {
-      "num": "04",
-      "name": "217heidai",
-      "old": 12333,
-      "new": 12335,
-      "delta": 2
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 11,
+      "new": 81,
+      "delta": 70
     },
     {
       "num": "80",
       "name": "hagezi-Ultimate",
-      "old": 12185,
-      "new": 12184,
+      "old": 12184,
+      "new": 12154,
+      "delta": -30
+    },
+    {
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 43,
+      "new": 60,
+      "delta": 17
+    },
+    {
+      "num": "35",
+      "name": "hagezi-DoH绕过",
+      "old": 280,
+      "new": 296,
+      "delta": 16
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 17560,
+      "new": 17564,
+      "delta": 4
+    },
+    {
+      "num": "88",
+      "name": "ShadowWhisperer-Tracking",
+      "old": 4302,
+      "new": 4298,
+      "delta": -4
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 12335,
+      "new": 12333,
+      "delta": -2
+    },
+    {
+      "num": "87",
+      "name": "hagezi-URLShortener",
+      "old": 6987,
+      "new": 6989,
+      "delta": 2
+    },
+    {
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589050,
+      "new": 589048,
+      "delta": -2
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 470627,
+      "new": 470626,
       "delta": -1
+    },
+    {
+      "num": "44",
+      "name": "PeterLowe",
+      "old": 1,
+      "new": 2,
+      "delta": 1
     }
   ]
 }
