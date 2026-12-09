@@ -359,6 +359,14 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 日志实证：23:05:48/23:03:58 该域被拦，与用户截图时刻吻合、客户端为其手机。
     # 该域是安全验证功能非广告，精确剔除单条。
     "turing.captcha.qcloud.com",
+    # 腾讯云验证码实例后端 CNAME 域误伤（2026-12-09 实测，同一故障的深层原因）：
+    # 只删 turing.captcha.qcloud.com 不够——该域 CNAME 到 ins-<实例>.ias.tencent-cloud.net，
+    # 广告源同时收录了这些 CNAME 目标，AGH 按 CNAME 目标命中黑名单，验证码链仍被拦成 0.0.0.0。
+    # 日志实证：11:24:09 turing.captcha.qcloud.com 被 ||ins-taraok4w.ias.tencent-cloud.net^ 拦截，
+    # 与联通 App 安全验证失败时刻完全吻合。IAS 为验证码实例动态分配域，整族剔除；
+    # 腾讯后台上报(mdt.qq.com 系列)已在入口域 FORCE_BLOCK，不依赖 CNAME 目标拦截。
+    "ins-taraok4w.ias.tencent-cloud.net",
+    "ins-0xt2bis9.ias.tencent-cloud.net",
     # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
     # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
     # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
@@ -539,7 +547,7 @@ def build():
         src_mask[d] = src_mask.get(d, 0) | m
         # 整域误伤保护：剔除 CDN 根域 + 国民级App主域的粗暴整域拦截
         # (旗下具体广告子域不受影响，仍正常收录)
-        if d in BLOCK_OVERBLOCK_ROOTS:
+        if d in BLOCK_OVERBLOCK_ROOTS or d.endswith(".ias.tencent-cloud.net"):
             return False
         if d in cand or d in allow_set or has_allowed_parent(d):
             return False
