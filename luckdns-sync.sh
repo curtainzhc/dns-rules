@@ -4,7 +4,7 @@
 # 每6小时检查；先读小 meta.json 判断是否有更新，有更新才下 163MB，失败自动回滚
 set -u
 # AGH 后台凭据：从环境变量/本机密钥文件读取，公开仓库不存明文密码。
-AGH_PASS="${AGH_PASS:-$(cat /opt/luckdns-site/.agh_pass 2>/dev/null)}"
+AGH_PASS="${AGH_PASS:-$(cat /etc/luckdns/agh_pass 2>/dev/null)}"
 AGH_AUTH="admin:${AGH_PASS:-}"
 LOG=/var/log/luckdns-sync.log
 BASE=/opt/luckdns-site
