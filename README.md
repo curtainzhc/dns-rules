@@ -13,7 +13,7 @@
 | 特点 | 说明 |
 |---|---|
 | 全自动 | GitHub Actions 每 6 小时无人值守更新，不依赖任何本地设备，源站更新后自动同步 |
-| 双版本 | 全量版（约 1159 万条，给 AdGuard Home）+ 精简版（750 万条，给手机 DNS App / 本机服务器） |
+| 双版本 | 全量版（约 1188 万条，给 AdGuard Home）+ 精简版（750 万条，给手机 DNS App / 本机服务器） |
 | 持续合并 | 89 个源去重合成一个池；新增源只需改 `urls.txt`，无需动脚本 |
 | 价值精选 | 精简版每次从全量按价值重切，高价值优先进，类别只作标注 |
 | 透明可查 | 每次更新的条数增减、各源变化都记录在 [AUTOLOG.md](AUTOLOG.md) |
@@ -33,18 +33,18 @@ https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/f
 ```
 > 轻量版含价值队列前 50 万条 + 54 条强制拦截（广告/HttpDNS），不含白名单。50 万文件走 Release（不入库），故订阅链接用 Release 直链 + gh-proxy 加速。
 
-**全量版（约 1159 万条，约 258MB — 仅供 AdGuard Home）：**
+**全量版（约 1188 万条，约 263MB — 仅供 AdGuard Home）：**
 ```
 https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules.txt
 ```
-> 全量文件约 258MB，超过 GitHub 单文件 100MB 限制，故不放仓库、改由 Actions 自动上传到 `full-rules` Release。
+> 全量文件约 263MB，超过 GitHub 单文件 100MB 限制，故不放仓库、改由 Actions 自动上传到 `full-rules` Release。
 
 **放行白名单（仅全量版可选订阅；精简版为纯拦截、无需白名单）：**
 ```
 https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/allow.txt
 ```
 
-> 全量文件约 258MB 较大，AdGuard Home 加载需一定内存与时间；手机 DNS App 装不下全量，请用精简版。
+> 全量文件约 263MB 较大，AdGuard Home 加载需一定内存与时间；手机 DNS App 装不下全量，请用精简版。
 
 ## 规则来源与致谢
 
