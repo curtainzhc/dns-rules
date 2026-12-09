@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-09 17:15",
+  "time": "2026-12-09 17:36",
   "event": "手动",
   "first": false,
   "total": {
     "new": 11886157,
-    "old": 11886135,
-    "delta": 22
+    "old": 11886157,
+    "delta": 0
   },
   "lite": {
     "new": 7500000,
@@ -17,48 +17,5 @@
     "old": 12043,
     "delta": 0
   },
-  "src_changed": [
-    {
-      "num": "19",
-      "name": "AdRules-plus",
-      "old": 4456,
-      "new": 4498,
-      "delta": 42
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 14202,
-      "new": 14160,
-      "delta": -42
-    },
-    {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 12,
-      "new": 27,
-      "delta": 15
-    },
-    {
-      "num": "66",
-      "name": "AdRules-DNS",
-      "old": 4,
-      "new": 17,
-      "delta": 13
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 48,
-      "new": 43,
-      "delta": -5
-    },
-    {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 8894453,
-      "new": 8894452,
-      "delta": -1
-    }
-  ]
+  "src_changed": []
 }
