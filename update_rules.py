@@ -464,41 +464,6 @@ def write_change(meta, old_meta, items):
     atomic_write(os.path.join(DATA, "change.json"), json.dumps(change, ensure_ascii=False, indent=2))
 
 
-def append_autolog():
-    """把本次变更追加一行到 AUTOLOG.md；仅在 workflow 环境（WRITE_AUTOLOG=1）执行。"""
-    if os.environ.get("WRITE_AUTOLOG") != "1":
-        return
-    cp = os.path.join(DATA, "change.json")
-    if not os.path.exists(cp):
-        return
-    c = json.load(open(cp, encoding="utf-8"))
-    fm = lambda x: f"{x:,}"
-    dl = lambda x: "±0" if x == 0 else f"{x:+,}"
-    dm = lambda x: f"{x/10000:+.0f}万"
-    if c.get("first"):
-        detail = "首次构建"
-    elif c["total"]["delta"] == 0 and c["lite"]["delta"] == 0 and not c["src_changed"]:
-        detail = "规则无实质变化"
-    else:
-        parts = [f"{s['name'][:14]} {dm(s['delta'])}" for s in c["src_changed"][:2]]
-        detail = "；".join(parts) if parts else "条数微调"
-    wm = lambda x: "" if x == 0 else f" {'+' if x > 0 else '-'}{abs(x)/10000:.0f}万"
-    t = c['time'][5:] if len(c['time']) >= 16 else c['time']
-    ev = "" if c['event'] == "定时" else " " + c['event']
-    row = (f"| {t}{ev} | {fm(c['total']['new'])}{wm(c['total']['delta'])} | "
-           f"{fm(c['lite']['new'])}{wm(c['lite']['delta'])} | {detail} |")
-    logp = os.path.join(BASE, "AUTOLOG.md")
-    if os.path.exists(logp):
-        old = open(logp, encoding="utf-8").read().rstrip("\n")
-    else:
-        old = ("# 自动更新日志\n\n"
-               "GitHub Actions 每 6 小时自动拉取、清洗、去重合并规则，本表逐条记录每次更新的实质变化。\n"
-               "人工功能里程碑见 [CHANGELOG.md](CHANGELOG.md)。\n\n"
-               "| 时间(北京) | 全量 | 精简版 | 本次变化 |\n"
-               "|---|---|---|---|")
-    open(logp, "w", encoding="utf-8").write(old + "\n" + row + "\n")
-
-
 def build():
     items = load_urls()
     old_meta = None
@@ -719,5 +684,4 @@ if __name__ == "__main__":
         name = items.get(num, (str(num),))[0]
         print(f"  [{num}] {name} 转换 {convert_special(num, name)} 条", flush=True)
     meta = build()
-    append_autolog()
     print(f"更新完成: 源 {ok}/{len(fetch_res)} 成功, 规则 {meta['total']:,}, 耗时 {time.time()-t0:.0f}s", flush=True)
