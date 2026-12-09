@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-09 17:54",
+  "time": "2026-12-09 18:52",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 11886157,
+    "new": 11886185,
     "old": 11886157,
-    "delta": 0
+    "delta": 28
   },
   "lite": {
     "new": 7500000,
@@ -19,11 +19,18 @@
   },
   "src_changed": [
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 8894452,
-      "new": 8894451,
-      "delta": -1
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 43,
+      "new": 70,
+      "delta": 27
+    },
+    {
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 0,
+      "new": 1,
+      "delta": 1
     }
   ]
 }
