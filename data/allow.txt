@@ -1,5 +1,5 @@
 ! 放行白名单 | 全量版可选导入，优先级最高
-! 纯域名 11461 + 通配符 557
+! 纯域名 11486 + 通配符 557
 ============================================================
 
 @@||000714.xyz^
@@ -1773,7 +1773,14 @@
 @@||bscfsdf.azzureedge.xyz^
 @@||bsp.needrom.com^
 @@||bstlar.com^
+@@||bsync3-normal-hl.zijieapi.com^
+@@||bsync3-normal-lf.zijieapi.com^
+@@||bsync3-normal-lq.zijieapi.com^
 @@||bsync3-normal.zijieapi.com^
+@@||bsync5-normal-hl.zijieapi.com^
+@@||bsync5-normal-lf.zijieapi.com^
+@@||bsync5-normal-lq.zijieapi.com^
+@@||bsync5-normal.zijieapi.com^
 @@||bt.com^
 @@||bt.dk^
 @@||btc.sldc.pl^
@@ -4235,6 +4242,14 @@
 @@||gdr-online.com^
 @@||gecko.snssdk.com^
 @@||gecko.zijieapi.com^
+@@||gecko3-hl.zijieapi.com^
+@@||gecko3-lf.zijieapi.com^
+@@||gecko3-lq.zijieapi.com^
+@@||gecko3.zijieapi.com^
+@@||gecko5-hl.zijieapi.com^
+@@||gecko5-lf.zijieapi.com^
+@@||gecko5-lq.zijieapi.com^
+@@||gecko5.zijieapi.com^
 @@||gedizperakende.com.tr^
 @@||geekbang.org^
 @@||geekering.com^
@@ -5004,6 +5019,7 @@
 @@||images2.imgbox.com^
 @@||images4u.cc^
 @@||imagex.bytedanceapi.com^
+@@||imapi5-oth-lq.zijieapi.com^
 @@||imasdk.googleapis.com^
 @@||imbc.com^
 @@||ime-igw.doubao.com^
@@ -5445,6 +5461,7 @@
 @@||js.vpro.nl^
 @@||js.wpadmngr.com^
 @@||jsapi.amap.com^
+@@||jsb.zijieapi.com^
 @@||jsc.adskeeper.co.uk^
 @@||jsc.adskeeper.com^
 @@||jsc.idealmedia.io^
@@ -5791,6 +5808,7 @@
 @@||libero.it^
 @@||libgen.li^
 @@||libs.baidu.com^
+@@||life-service-open.zijieapi.com^
 @@||life.cup.com.cn^
 @@||lifeblogid.com^
 @@||lifemakeovermysg.archosaur.com^
@@ -6127,6 +6145,8 @@
 @@||ma-x.org^
 @@||ma.zijieapi.com^
 @@||ma135-r.analytics.edgekey.net^
+@@||ma3-normal-lf.zijieapi.com^
+@@||ma5-normal-lq.zijieapi.com^
 @@||mabanque.fortuneo.fr^
 @@||mac.bmcx.com^
 @@||mac.xunlei.com^
@@ -6506,6 +6526,8 @@
 @@||minigame.aeriagames.jp^
 @@||minigame.gtimg.cn^
 @@||minigame.zijieapi.com^
+@@||minigame3-normal.zijieapi.com^
+@@||minigame5-normal.zijieapi.com^
 @@||minigiants.io^
 @@||miningblocks.club^
 @@||minioppai.org^
@@ -8287,6 +8309,7 @@
 @@||resetoff.pl^
 @@||resfile.lixincsb.com^
 @@||resmedi.lixincsb.com^
+@@||resolver.dingtalk.com^
 @@||resolver.gslb.mi-idc.com^
 @@||resolver.msg.xiaomi.net^
 @@||resources.blogblog.com^
@@ -8526,6 +8549,8 @@
 @@||saucenao.com^
 @@||savegame.pro^
 @@||saveu.zijieapi.com^
+@@||saveu5-normal-lf.zijieapi.com^
+@@||saveu5-normal-lq.zijieapi.com^
 @@||sax.sina.com.cn^
 @@||sazwe.com^
 @@||sb.scorecardresearch.com^
