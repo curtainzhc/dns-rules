@@ -685,18 +685,18 @@ def build():
     ts = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
     rule_text = (f"! 自动更新订阅规则 | 更新于 {ts}\n"
                  f"! 共 {len(final_rules):,} 条 | 源项目合并去重裁剪\n"
-                 + "=" * 60 + "\n\n" + "\n".join(final_rules) + "\n")
+                 + "! " + "=" * 58 + "\n\n" + "\n".join(final_rules) + "\n")
     allow_text = (f"! 放行白名单 | 全量版可选导入，优先级最高\n"
                   f"! 纯域名 {len(allow_set)} + 通配符 {len(allow_wild)}\n"
-                  + "=" * 60 + "\n\n"
+                  + "! " + "=" * 58 + "\n\n"
                   + "\n".join(f"@@||{d}^" for d in sorted(allow_set)) + "\n"
                   + "\n".join(sorted(allow_wild)) + "\n")
     lite_text = (f"! 精简版订阅规则 | 更新于 {ts}\n"
                  f"! 纯拦截 {len(lite_rules):,} 条 | 不含白名单 | 高价值优先\n"
-                 + "=" * 60 + "\n\n" + "\n".join(lite_rules) + "\n")
+                 + "! " + "=" * 58 + "\n\n" + "\n".join(lite_rules) + "\n")
     lite_500k_text = (f"! 轻量版订阅规则（50万）| 更新于 {ts}\n"
                  f"! 纯拦截 {len(lite_500k_rules):,} 条 | 不含白名单 | 价值队列前50万+强制拦截\n"
-                 + "=" * 60 + "\n\n" + "\n".join(lite_500k_rules) + "\n")
+                 + "! " + "=" * 58 + "\n\n" + "\n".join(lite_500k_rules) + "\n")
     atomic_write(os.path.join(DATA, "rules.txt"), rule_text)
     atomic_write(os.path.join(DATA, "rules-lite.txt"), lite_text)
     atomic_write(os.path.join(DATA, "rules-lite-500k.txt"), lite_500k_text)
