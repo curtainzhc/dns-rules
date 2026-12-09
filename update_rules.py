@@ -386,6 +386,12 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 规则源 issue #4209 亦确认拦此域会导致 Apple 诊断卡在采集中间无法完成。
     # 精确剔除单条，不影响 iadsdk/api-adservices 等真广告域。
     "odin-signals.apple.com",
+    # 中国联通 App 重置密码/登录失败（9999 系统或网络异常，2026-12-09 16:51 实测）：
+    # msv6.wosms.cn 是联通「一键登录/本机号码认证」服务（网易易盾文档亦列为联通认证协议地址），
+    # 被广告源收进 ||msv6.wosms.cn^，点"下一步"时本机号码校验拿不到 → 报 9999。
+    # 日志实证：16:50:23/16:50:45 该域被拦，与截图时刻吻合；同期 loginxx/loginxhm/loginhl.10010.com 均放行。
+    # 精确剔除单条，wosms.cn 主域与其他子域规则保持不变。
+    "msv6.wosms.cn",
     # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
     # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
     # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
