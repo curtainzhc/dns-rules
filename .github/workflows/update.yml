@@ -73,33 +73,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 推送750万规则到服务器（直连，绕开代理）
-        if: success()
-        env:
-          SERVER_IP: ${{ secrets.SERVER_IP }}
-          SERVER_USER: ${{ secrets.SERVER_USER }}
-          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+      - name: 服务器同步说明
         run: |
-          echo "=== 准备 SSH 密钥 ==="
-          mkdir -p ~/.ssh
-          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
-          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-
-          echo "=== 推送 meta 与规则文件（直连 scp） ==="
-          TS=$(python3 -c "import json;print(json.load(open('data/meta.json'))['updated_ts'])")
-          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
-            data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
-          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
-            data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:/tmp/push_rules-lite.txt
-          # 轻量版50万：只送站点目录供订阅，不参与AGH主规则替换/热刷新
-          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
-            data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/rules-lite-500k.txt
-          echo "文件已推送 (ts=$TS)"
-
-          echo "=== 触发服务器接收脚本（校验+替换订阅源+热刷新验证+回滚，零中断不重启） ==="
-          $SSH 'sudo /opt/luckdns-site/push-receive.sh /tmp/push_rules-lite.txt'
-          echo "=== 服务器同步完成 ==="
-          # 注：DoH/DoT 描述文件与站点页面已移出公开仓库（避免暴露服务域名），
-          # 由服务器本地维护，Actions 不再从仓库同步。
+          echo "规则已上传 Release；生产服务器每 5 分钟自动检查 meta 并从 Release 拉取最新规则（pull-release.sh），无需 Actions 直推，避免跨境传 166MB 超时。"
+          echo "服务器地址与凭据均不在公开仓库，仅存于 GitHub Secrets 与服务器本地。"
