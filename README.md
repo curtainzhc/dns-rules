@@ -30,17 +30,17 @@ https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/f
 ```
 https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules-lite-500k.txt
 ```
-> 轻量版含价值队列前 50 万条 + 54 条强制拦截（广告/HttpDNS），不含白名单。50 万文件走 Release（不入库），故订阅链接用 Release 直链 + gh-proxy 加速。
+> 轻量版含价值队列前 50 万条 + 11 条主流广告强制拦截，不含白名单。50 万文件走 Release（不入库），故订阅链接用 Release 直链 + gh-proxy 加速。
 
-**全量版（约 1188 万条，约 263MB — 仅供 AdGuard Home）：**
+**全量版（约 1187 万条，约 263MB，已内置白名单 — 仅供 AdGuard Home）：**
 ```
 https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules.txt
 ```
 > 全量文件约 263MB，超过 GitHub 单文件 100MB 限制，故不放仓库、改由 Actions 自动上传到 `full-rules` Release。
 
-**放行白名单（仅全量版可选订阅；精简版为纯拦截、无需白名单）：**
+**独立白名单（全量已内置；订阅精简版且需要放行时再单独加）：**
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/allow.txt
+https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/full-rules/allow.txt
 ```
 
 > 全量文件约 263MB 较大，AdGuard Home 加载需一定内存与时间；手机 DNS App 装不下全量，请用精简版。
