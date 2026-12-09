@@ -367,6 +367,18 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 腾讯后台上报(mdt.qq.com 系列)已在入口域 FORCE_BLOCK，不依赖 CNAME 目标拦截。
     "ins-taraok4w.ias.tencent-cloud.net",
     "ins-0xt2bis9.ias.tencent-cloud.net",
+    # 其余实测误伤（2026-12-09 全量体检，查询日志按 CNAME 目标被拦）：
+    # configuration-lb.ls-apple.com.akadns.net：iOS 定位服务配置下发，被拦 26 次/半小时，
+    #   会导致定位/查找类功能异常；init-p01md-lb.push-apple.com.akadns.net：Apple 推送初始化。
+    # jtrn.is.autonavi.com.gds.alibabadns.com：Apple 地图（国内高德）瓦片/定位 CDN。
+    # newloc.map.n.shifen.com：百度地图定位接口，被拦会导致依赖百度定位的 App 定位失败。
+    # douyincdn.com.230b2a2545cfa773.queniubg.com：抖音直播/视频拉流 CDN（pull-tsl-*），
+    #   被拦会直接导致抖音视频/直播加载失败；同族 ad.oceanengine 等广告 CNAME 仍保留。
+    "configuration-lb.ls-apple.com.akadns.net",
+    "init-p01md-lb.push-apple.com.akadns.net",
+    "jtrn.is.autonavi.com.gds.alibabadns.com",
+    "newloc.map.n.shifen.com",
+    "douyincdn.com.230b2a2545cfa773.queniubg.com",
     # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
     # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
     # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
