@@ -491,6 +491,18 @@ def write_change(meta, old_meta, items):
     atomic_write(os.path.join(DATA, "change.json"), json.dumps(change, ensure_ascii=False, indent=2))
 
 
+# ===== 2026-12-09 全量还原（按用户要求关闭全部人工干预）=====
+# 下面四个集合全部清空：
+#   FORCE_BLOCK            原 54 条置顶强制拦截（8 广告 + 46 HttpDNS）
+#   BLOCK_OVERBLOCK_ROOTS  原 45 条整域误伤放行 + *.ias.tencent-cloud.net 后缀族
+#   ALLOW_BAD_ROOTS        原人工"防止源白名单整片放过广告父域"的修正
+#   LITE_MUST              原人工必保清单
+# 保留：LITE_VALUE 价值分级、源自带 @@ 白名单、格式归一/去重/价值排序逻辑。
+FORCE_BLOCK = set()
+BLOCK_OVERBLOCK_ROOTS = set()
+ALLOW_BAD_ROOTS = set()
+LITE_MUST = set()
+
 def build():
     items = load_urls()
     old_meta = None
@@ -551,7 +563,7 @@ def build():
         src_mask[d] = src_mask.get(d, 0) | m
         # 整域误伤保护：剔除 CDN 根域 + 国民级App主域的粗暴整域拦截
         # (旗下具体广告子域不受影响，仍正常收录)
-        if d in BLOCK_OVERBLOCK_ROOTS or d.endswith(".ias.tencent-cloud.net"):
+        if d in BLOCK_OVERBLOCK_ROOTS:
             return False
         if d in cand or d in allow_set or has_allowed_parent(d):
             return False
