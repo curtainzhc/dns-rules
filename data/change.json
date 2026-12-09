@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-09 17:36",
+  "time": "2026-12-09 17:54",
   "event": "手动",
   "first": false,
   "total": {
@@ -17,5 +17,13 @@
     "old": 12043,
     "delta": 0
   },
-  "src_changed": []
+  "src_changed": [
+    {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 8894452,
+      "new": 8894451,
+      "delta": -1
+    }
+  ]
 }
