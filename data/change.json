@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-09 12:16",
+  "time": "2026-12-09 12:54",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 11877730,
-    "old": 11877715,
-    "delta": 15
+    "new": 11877724,
+    "old": 11877730,
+    "delta": -6
   },
   "lite": {
     "new": 7500000,
@@ -19,39 +19,32 @@
   },
   "src_changed": [
     {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 43,
-      "new": 64,
-      "delta": 21
-    },
-    {
       "num": "18",
       "name": "dnshosts-all",
-      "old": 472342,
-      "new": 472340,
-      "delta": -2
-    },
-    {
-      "num": "23",
-      "name": "hagezi-gambling",
-      "old": 680863,
-      "new": 680861,
-      "delta": -2
-    },
-    {
-      "num": "17",
-      "name": "666rules",
-      "old": 7688,
-      "new": 7687,
-      "delta": -1
+      "old": 472340,
+      "new": 472334,
+      "delta": -6
     },
     {
       "num": "41",
       "name": "trli-Pro",
-      "old": 8863861,
-      "new": 8863860,
-      "delta": -1
+      "old": 8863860,
+      "new": 8863857,
+      "delta": -3
+    },
+    {
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 680861,
+      "new": 680863,
+      "delta": 2
+    },
+    {
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 0,
+      "new": 1,
+      "delta": 1
     }
   ]
 }
