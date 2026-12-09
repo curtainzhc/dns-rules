@@ -651,7 +651,7 @@ def build():
             if ".".join(parts[i:]) in net_domains:
                 del cand[d]; removed += 1; break
 
-    _have = {d for d, _ in cand}
+    _have = set(cand)
     for _d in sorted(FORCE_BLOCK):
         if _d not in _have:
             cand[_d] = (f"||{_d}^", "广告")
