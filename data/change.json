@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-09 12:54",
+  "time": "2026-12-09 16:26",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 11877724,
-    "old": 11877730,
-    "delta": -6
+    "new": 11886135,
+    "old": 11877724,
+    "delta": 8411
   },
   "lite": {
     "new": 7500000,
@@ -19,32 +19,116 @@
   },
   "src_changed": [
     {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 472340,
-      "new": 472334,
-      "delta": -6
-    },
-    {
       "num": "41",
       "name": "trli-Pro",
-      "old": 8863860,
-      "new": 8863857,
-      "delta": -3
+      "old": 8863857,
+      "new": 8894453,
+      "delta": 30596
+    },
+    {
+      "num": "21",
+      "name": "hagezi-tif",
+      "old": 723030,
+      "new": 695143,
+      "delta": -27887
     },
     {
       "num": "23",
       "name": "hagezi-gambling",
-      "old": 680861,
-      "new": 680863,
-      "delta": 2
+      "old": 680863,
+      "new": 685470,
+      "delta": 4607
+    },
+    {
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 894,
+      "new": 1695,
+      "delta": 801
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 472334,
+      "new": 473064,
+      "delta": 730
+    },
+    {
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 14046,
+      "new": 14202,
+      "delta": 156
+    },
+    {
+      "num": "01",
+      "name": "天影ADS拦截",
+      "old": 313132,
+      "new": 313194,
+      "delta": 62
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 12410,
+      "new": 12434,
+      "delta": 24
+    },
+    {
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 64,
+      "new": 48,
+      "delta": -16
+    },
+    {
+      "num": "77",
+      "name": "ShadowWhisperer-Malware",
+      "old": 3443,
+      "new": 3432,
+      "delta": -11
+    },
+    {
+      "num": "80",
+      "name": "hagezi-Ultimate",
+      "old": 12445,
+      "new": 12456,
+      "delta": 11
+    },
+    {
+      "num": "51",
+      "name": "Scam-DurableNapkin",
+      "old": 4,
+      "new": 9,
+      "delta": 5
+    },
+    {
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589216,
+      "new": 589213,
+      "delta": -3
+    },
+    {
+      "num": "88",
+      "name": "ShadowWhisperer-Tracking",
+      "old": 4318,
+      "new": 4316,
+      "delta": -2
     },
     {
       "num": "42",
       "name": "EasyList-China",
-      "old": 0,
-      "new": 1,
-      "delta": 1
+      "old": 1,
+      "new": 0,
+      "delta": -1
+    },
+    {
+      "num": "26",
+      "name": "hagezi-apple",
+      "old": 88,
+      "new": 87,
+      "delta": -1
     }
   ]
 }
