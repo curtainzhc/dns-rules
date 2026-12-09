@@ -24,7 +24,7 @@
 
 **精简版（纯拦截 7,500,000 条，不含白名单；约 164MB — 推荐）：**
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main/data/rules-lite.txt
+https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules-lite.txt
 ```
 
 **轻量版（纯拦截 500,000 条，约 11MB — 低配设备/只想拦主流广告）：**
