@@ -392,6 +392,13 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 日志实证：16:50:23/16:50:45 该域被拦，与截图时刻吻合；同期 loginxx/loginxhm/loginhl.10010.com 均放行。
     # 精确剔除单条，wosms.cn 主域与其他子域规则保持不变。
     "msv6.wosms.cn",
+    # Apple ID 双重认证短信验证码提交失败（2026-12-09 17:45 实测）：
+    # appleid.cdn-apple.com CNAME 到 com.w.kunluncan.com（网宿 CDN 通用目标），
+    # 该 CNAME 目标被广告源收进 ||com.w.kunluncan.com^，AGH 按 CNAME 目标连坐拦截，
+    # 验证页资源拿不到 → "验证失败·连接服务器时出现问题"。
+    # 日志实证：17:44:26 appleid.cdn-apple.com 被此规则拦，同期 account.apple.com/gsa.apple.com 均放行。
+    # 精确剔除单条；其他形如 *.w.kunluncan.com 的具体广告/追踪子域规则全部保留。
+    "com.w.kunluncan.com",
     # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
     # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
     # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
