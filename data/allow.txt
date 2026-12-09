@@ -1,5 +1,5 @@
 ! 放行白名单 | 全量版可选导入，优先级最高
-! 纯域名 11548 + 通配符 557
+! 纯域名 11543 + 通配符 557
 ! ==========================================================
 
 @@||000714.xyz^
@@ -3312,7 +3312,6 @@
 @@||douban.com^
 @@||doubanio.com^
 @@||doubibackup.com^
-@@||doubleclick.net^
 @@||doubleclickbygoogle.com^
 @@||douyincdn.com^
 @@||douyinliving.com^
@@ -4462,11 +4461,9 @@
 @@||googleads.g.doubleclick.net^
 @@||googleads.github.io^
 @@||googleads4.g.doubleclick.net^
-@@||googleadservices.com^
 @@||googleapis.com^
 @@||googledrivelinks.com^
 @@||googleoptimize.com^
-@@||googlesyndication.com^
 @@||googletagmanager.com^
 @@||googletagservices.com^
 @@||googlevideo.com^
@@ -7357,8 +7354,6 @@
 @@||osym.gov.tr^
 @@||ot.gr^
 @@||ota.vivo.com^
-@@||oth.eve.mdt.qq.com^
-@@||oth.str.mdt.qq.com^
 @@||other-languages.com^
 @@||otheve.beacon.qq.com^
 @@||ots.webtrends-optimize.com^
