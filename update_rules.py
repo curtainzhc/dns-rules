@@ -379,6 +379,13 @@ BLOCK_OVERBLOCK_ROOTS = {
     "jtrn.is.autonavi.com.gds.alibabadns.com",
     "newloc.map.n.shifen.com",
     "douyincdn.com.230b2a2545cfa773.queniubg.com",
+    # Apple 账户恢复 / Apple 支持诊断风控信号误伤（2026-12-09 16:09 实测）：
+    # odin-signals.apple.com 被 hagezi Apple 原生追踪源收录为 ||odin-signals.apple.com^，
+    # 但它是 Apple ID 验证/账户恢复/支持诊断采集设备信号的风险评估接口。
+    # 日志实证：16:08:13/16:08:37 该域被拦，16:09 用户截图"验证失败·连接服务器时出现问题"；
+    # 规则源 issue #4209 亦确认拦此域会导致 Apple 诊断卡在采集中间无法完成。
+    # 精确剔除单条，不影响 iadsdk/api-adservices 等真广告域。
+    "odin-signals.apple.com",
     # AWS CloudFront 东京节点 IP 误伤（2026-12-05 实测）：
     # Apple 播客音频域 file.cdn.firstory.me → CNAME media.cdn.firstory.me
     # → d3mww1g1pfq2pt.nrt57-p6.cloudfront.net → 3.169.5.57/81/93/102。
