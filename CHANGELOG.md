@@ -53,3 +53,4 @@
 |---|---|---|
 | 11:30 | 重大修复 | 联通验证仍失败，深挖发现只删 `turing.captcha.qcloud.com` 不够：该域 CNAME 到 `ins-taraok4w.ias.tencent-cloud.net`，广告源同时收录了 CNAME 目标，AGH 按 CNAME 目标拦截。将 `*.ias.tencent-cloud.net`（腾讯验证码实例域）整族源头排除；腾讯后台上报仍由 `mdt.qq.com` 入口域强制拦截 |
 | 11:51 | 重大修复 | 按查询日志全量审计，再修 5 条 CNAME 目标误伤：`configuration-lb.ls-apple.com.akadns.net`（iOS 定位服务配置，半小时被拦 26 次）、`init-p01md-lb.push-apple.com.akadns.net`（Apple 推送初始化）、`jtrn.is.autonavi.com.gds.alibabadns.com`（Apple 地图/高德 CDN）、`newloc.map.n.shifen.com`（百度地图定位）、`douyincdn.com.230b2a2545cfa773.queniubg.com`（抖音直播/视频拉流 CDN）。三档规则重新生成，误伤域 0 命中 |
+| 16:20 | 重大修复 | 修复 Apple 账户恢复验证失败：截图"验证失败·连接服务器时出现问题"，日志实证 16:08:13/16:08:37 `odin-signals.apple.com` 被 `||odin-signals.apple.com^`（hagezi Apple 原生追踪源）拦截。该域实为 Apple ID 风控/设备信号上报接口，账户恢复与 Apple 支持诊断依赖它（规则源 issue #4209 亦确认拦它会卡在诊断采集中间）。精确剔除单条，iadsdk/api-adservices 等广告域保持拦截，750 万/50 万两档同步重生成 |
