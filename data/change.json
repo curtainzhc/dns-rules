@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-09 23:15",
+  "time": "2026-12-09 23:34",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 11874566,
-    "old": 11874221,
-    "delta": 345
+    "new": 11875963,
+    "old": 11874566,
+    "delta": 1397
   },
   "lite": {
     "new": 7500000,
@@ -14,79 +14,86 @@
   },
   "allow": {
     "new": 12100,
-    "old": 12105,
-    "delta": -5
+    "old": 12100,
+    "delta": 0
   },
   "src_changed": [
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 8865763,
-      "new": 8865998,
-      "delta": 235
+      "num": "21",
+      "name": "hagezi-tif",
+      "old": 716643,
+      "new": 718305,
+      "delta": 1662
     },
     {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 470524,
-      "new": 470630,
-      "delta": 106
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 2406,
+      "new": 1800,
+      "delta": -606
+    },
+    {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 8865998,
+      "new": 8866347,
+      "delta": 349
     },
     {
       "num": "20",
       "name": "hagezi-pro",
-      "old": 13654,
-      "new": 13750,
-      "delta": 96
+      "old": 13750,
+      "new": 13812,
+      "delta": 62
     },
     {
-      "num": "16",
-      "name": "SM-AdHosts",
-      "old": 2069,
-      "new": 2078,
-      "delta": 9
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 684596,
+      "new": 684564,
+      "delta": -32
     },
     {
-      "num": "08",
-      "name": "neoHosts",
-      "old": 2754,
-      "new": 2757,
-      "delta": 3
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 69,
+      "new": 43,
+      "delta": -26
     },
     {
-      "num": "05",
-      "name": "AWAvenue",
-      "old": 545,
-      "new": 547,
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589054,
+      "new": 589050,
+      "delta": -4
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 17564,
+      "new": 17560,
+      "delta": -4
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 470630,
+      "new": 470627,
+      "delta": -3
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 12333,
+      "new": 12335,
       "delta": 2
     },
     {
-      "num": "11",
-      "name": "ADgk",
-      "old": 2388,
-      "new": 2389,
-      "delta": 1
-    },
-    {
-      "num": "13",
-      "name": "jiekouAD",
-      "old": 4160,
-      "new": 4161,
-      "delta": 1
-    },
-    {
-      "num": "17",
-      "name": "666rules",
-      "old": 7500,
-      "new": 7501,
-      "delta": 1
-    },
-    {
-      "num": "10",
-      "name": "EasyPrivacy",
-      "old": 9872,
-      "new": 9873,
-      "delta": 1
+      "num": "80",
+      "name": "hagezi-Ultimate",
+      "old": 12185,
+      "new": 12184,
+      "delta": -1
     }
   ]
 }
