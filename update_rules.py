@@ -564,7 +564,30 @@ BLOCK_OVERBLOCK_ROOTS = {
     "partiality.itunes-apple.com.akadns.net",
     "radarsubmissions.apple.com.akadns.net",
     "iphonesubmissions.apple.com.akadns.net",
-    "news.iad-apple.com.akadns.net",
+    # 2026-12-10 20:05 复核：news.iad-apple 属 iAd 广告平台（iad-apple.com），
+    # 从剔除清单移除、恢复拦截；只保留上面 11 条非广告业务子域。
+    # 同日 20:05 补充（hosts 格式规则，原清单遗漏，日志实证）：
+    #   configuration.ls.apple.com 被 0.0.0.0 configuration-lb.ls-apple.com.akadns.net 拦 3 次
+    #     → Apple 定位/查找配置下发
+    #   init-p01md/p01st/s01st-lb.push-apple.com.akadns.net → Apple 推送通道初始化
+    #   pancake-cn.cdn-apple.com.akadns.net → Apple 中国区 CDN（App 下载/更新）
+    "configuration-lb.ls-apple.com.akadns.net",
+    "init-p01md-lb.push-apple.com.akadns.net",
+    "init-p01st-lb.push-apple.com.akadns.net",
+    "init-s01st-lb.push-apple.com.akadns.net",
+    "pancake-cn.cdn-apple.com.akadns.net",
+    # Apple 地图定位（国内走高德 CNAME）：gsp85-cn-ssl.ls.apple.com 被
+    # ||jtrn.is.autonavi.com.gds.alibabadns.com^ 拦 6 次，仅剔该 CNAME 目标，
+    # ||autonavi.com^ 整域与高德广告子域不受影响。
+    "jtrn.is.autonavi.com.gds.alibabadns.com",
+    # 抖音直播/视频拉流 CDN：pull-tsl-vr-l3/spe-l3.douyincdn.com 被 CNAME 目标
+    # ||douyincdn.com.230b2a2545cfa773.queniubg.com^ 拦 6 次，直接导致视频加载失败。
+    # 已确认该 CNAME 目标无父域整族规则，剔除单条有效；同族 ad.oceanengine 等仍保留。
+    "douyincdn.com.230b2a2545cfa773.queniubg.com",
+    # 注：友盟推送（aspect-upush / utoken）本次不放行。
+    # 原因是规则源存在整族规则 0.0.0.0 umeng.com.gds.alibabadns.com，
+    # 拦掉全部 *.umeng.com 的 CNAME 解析；只剔推送子域无效，
+    # 要修必须剔整族，等于放行友盟统计/日志（广告追踪），得不偿失。
 }
 ALLOW_BAD_ROOTS = set()
 LITE_MUST = set()
