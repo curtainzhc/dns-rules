@@ -588,6 +588,21 @@ BLOCK_OVERBLOCK_ROOTS = {
     # 原因是规则源存在整族规则 0.0.0.0 umeng.com.gds.alibabadns.com，
     # 拦掉全部 *.umeng.com 的 CNAME 解析；只剔推送子域无效，
     # 要修必须剔整族，等于放行友盟统计/日志（广告追踪），得不偿失。
+    # 华为智慧生活 App「无法连接服务器」（2026-12-10 22:44 实测）：
+    #   hwid.platform.hicloud.com 被拦 8 次 —— 华为账号登录/鉴权；
+    #   iothome-drcn.things.dbankcloud.cn 被拦 3 次 —— IoT 设备接入与控制；
+    #   grs.dbankcloud.{cn,com,asia,eu} / grs.platform.dbankcloud.ru 各 3 次 ——
+    #     GRS 全局路由服务，App 启动时靠它定位最近服务器，拦了直接"连不上"；
+    #   contentcenter-drcn.dbankcdn.com（父域 ||dbankcdn.com^）—— 设备图标/主题资源。
+    # 遥测类 metrics1.data.dbankcloud.cn / data.dbankcloud.cn 继续拦截。
+    "hwid.platform.hicloud.com",
+    "iothome-drcn.things.dbankcloud.cn",
+    "grs.dbankcloud.cn",
+    "grs.dbankcloud.com",
+    "grs.dbankcloud.asia",
+    "grs.dbankcloud.eu",
+    "grs.platform.dbankcloud.ru",
+    "contentcenter-drcn.dbankcdn.com",
 }
 ALLOW_BAD_ROOTS = set()
 LITE_MUST = set()
