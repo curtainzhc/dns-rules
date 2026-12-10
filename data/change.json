@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-10 18:15",
+  "time": "2026-12-10 20:10",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 11869391,
-    "old": 11869403,
-    "delta": -12
+    "new": 11871319,
+    "old": 11869391,
+    "delta": 1928
   },
   "lite": {
     "new": 7500000,
@@ -19,18 +19,88 @@
   },
   "src_changed": [
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 8847911,
-      "new": 8847904,
-      "delta": -7
+      "num": "21",
+      "name": "hagezi-tif",
+      "old": 726733,
+      "new": 728000,
+      "delta": 1267
     },
     {
-      "num": "26",
-      "name": "hagezi-apple",
-      "old": 41,
-      "new": 36,
-      "delta": -5
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 8847904,
+      "new": 8848290,
+      "delta": 386
+    },
+    {
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 59136,
+      "new": 59298,
+      "delta": 162
+    },
+    {
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 1182,
+      "new": 1303,
+      "delta": 121
+    },
+    {
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 13892,
+      "new": 13963,
+      "delta": 71
+    },
+    {
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 688259,
+      "new": 688273,
+      "delta": 14
+    },
+    {
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 50,
+      "new": 41,
+      "delta": -9
+    },
+    {
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 2,
+      "new": 0,
+      "delta": -2
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 470658,
+      "new": 470657,
+      "delta": -1
+    },
+    {
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589072,
+      "new": 589071,
+      "delta": -1
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 12600,
+      "new": 12599,
+      "delta": -1
+    },
+    {
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 14,
+      "new": 13,
+      "delta": -1
     }
   ]
 }
