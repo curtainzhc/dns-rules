@@ -547,6 +547,24 @@ BLOCK_OVERBLOCK_ROOTS = {
     "akadns.net",
     "ocsp.digicert.com",
     "ocsp.edge.digicert.com",
+    # 2026-12-10 17:39-17:47 实测：Apple 业务子域的 Akamai CNAME 目标被连坐拦截。
+    # 日志实证：
+    #   *-courier2.push.apple.com → courier-push-apple.com.akadns.net 被拦 8 次
+    #     （推送通道，被拦则 iMessage/邮件/第三方推送延迟或收不到）
+    #   lcdn-locator.apple.com → lcdn-locator-usuqo.apple.com.akadns.net 被拦
+    # 只剔业务类子域；iadsdk / ads.apple / searchads / cstat-lb 等广告类 CNAME 仍保留拦截。
+    "courier-push-apple.com.akadns.net",
+    "courier-sandbox-push-apple.com.akadns.net",
+    "lcdn-locator-usuqo.apple.com.akadns.net",
+    "diagnostics.apple.com.akadns.net",
+    "diagassets-lb.apple.com.akadns.net",
+    "idiagnostics.apple.com.akadns.net",
+    "gs-loc.ls-apple.com.akadns.net",
+    "iphone-ld.origin-apple.com.akadns.net",
+    "partiality.itunes-apple.com.akadns.net",
+    "radarsubmissions.apple.com.akadns.net",
+    "iphonesubmissions.apple.com.akadns.net",
+    "news.iad-apple.com.akadns.net",
 }
 ALLOW_BAD_ROOTS = set()
 LITE_MUST = set()
