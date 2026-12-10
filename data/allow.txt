@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 11543 + 通配符 557
+! 纯域名 11526 + 通配符 557
 ! ==========================================================
 
 @@||000714.xyz^
@@ -441,7 +441,6 @@
 @@||adrianoluis.net^
 @@||adrinolinks.in^
 @@||adroll.com^
-@@||ads-api.twitter.com^
 @@||ads-i.org^
 @@||ads-static.conde.digital^
 @@||ads-ti9ni4.blogspot.com^
@@ -488,7 +487,6 @@
 @@||ads.mxhnkn.pro^
 @@||ads.nextday.media^
 @@||ads.openai.com^
-@@||ads.pinterest.com^
 @@||ads.poshtata.online^
 @@||ads.privacy.qq.com^
 @@||ads.programattik.com^
@@ -508,14 +506,12 @@
 @@||ads.tdbank.com^
 @@||ads.temu.com^
 @@||ads.themoneytizer.com^
-@@||ads.tiktok.com^
 @@||ads.twitter.com^
 @@||ads.viralize.tv^
 @@||ads.vk.com^
 @@||ads.vk.ru^
 @@||ads.x.com^
 @@||ads.yandex.com^
-@@||ads.youtube.com^
 @@||ads.zw.pl^
 @@||ads2.banaraswap.in^
 @@||ads2.contentabc.com^
@@ -530,7 +526,6 @@
 @@||adserver.pandora.com^
 @@||adserver.rhombusads.com^
 @@||adserver.skiresort-service.com^
-@@||adservice.google.com^
 @@||adservice.google.com.tr^
 @@||adservice.google.pl^
 @@||adserving.unibet.com^
@@ -757,7 +752,6 @@
 @@||amsarkadium-a.akamaihd.net^
 @@||amtonline.com.br^
 @@||an-sm.naughtycdn.com^
-@@||an.facebook.com^
 @@||an.gr-wcon.com^
 @@||an.yandex.ru^
 @@||an1me.nl^
@@ -778,12 +772,10 @@
 @@||analytics.disneyinternational.com^
 @@||analytics.edgekey.net^
 @@||analytics.freetubeapp.io^
-@@||analytics.google.com^
 @@||analytics.itunes.apple.com^
 @@||analytics.kbjfree.com^
 @@||analytics.ladmedia.fr^
 @@||analytics.prensaiberica.es^
-@@||analytics.tiktok.com^
 @@||analytics.twitter.com^
 @@||analytics.yinxiang.com^
 @@||ananas.chaoxing.com^
@@ -4283,7 +4275,6 @@
 @@||gelbooru.com^
 @@||gemhu.adocean.pl^
 @@||gemini.google.com^
-@@||gemini.yahoo.com^
 @@||gemius.pl^
 @@||generacionretro.net^
 @@||genesyslogic.com^
@@ -4444,7 +4435,6 @@
 @@||goodreturns.in^
 @@||goodssh.com^
 @@||goodtoknow.co.uk^
-@@||google-analytics.com^
 @@||google.com^
 @@||google.com.tr^
 @@||google.de^
@@ -6481,8 +6471,6 @@
 @@||metrics.el-mundo.net^
 @@||metrics.foxnews.com^
 @@||metrics.howstuffworks.com^
-@@||metrics.icloud.com^
-@@||metrics.mzstatic.com^
 @@||metrics.nationwide.co.uk^
 @@||metrics.nissanusa.com^
 @@||metrics.target.com^
@@ -7534,7 +7522,6 @@
 @@||partner.market.yandex.ru^
 @@||partner.o2online.de^
 @@||partner.speedtestcustom.com^
-@@||partnerads.ysm.yahoo.com^
 @@||partners2.das-onlinespiel.de^
 @@||party.163.com^
 @@||parzibyte.me^
@@ -7716,7 +7703,6 @@
 @@||pix2.services.tvn.pl^
 @@||pixabay.com^
 @@||pixel.adsafeprotected.com^
-@@||pixel.facebook.com^
 @@||pixel.prime.amazon.dev^
 @@||pixel.quantserve.com^
 @@||pixel.sitescout.com^
@@ -9153,7 +9139,6 @@
 @@||ssl-images-amazon.com^
 @@||ssl-thumb2.720static.com^
 @@||ssl.geoplugin.net^
-@@||ssl.google-analytics.com^
 @@||ssl.gstatic.com^
 @@||ssl.kaptcha.com^
 @@||ssl.msdk.qq.com^
@@ -9245,7 +9230,6 @@
 @@||static.360buyimg.com^
 @@||static.91haoka.cn^
 @@||static.adman.gr^
-@@||static.ads-twitter.com^
 @@||static.adsafeprotected.com^
 @@||static.adtrue24.com^
 @@||static.airbridge.io^
@@ -9360,7 +9344,6 @@
 @@||stats.statbroadcast.com^
 @@||stats.uptimerobot.com^
 @@||stats.wnba.com^
-@@||stats.wp.com^
 @@||statsig.com^
 @@||status.deepseek.com^
 @@||statusapi.micloud.xiaomi.net^

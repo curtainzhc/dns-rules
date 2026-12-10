@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-10 11:42",
-  "event": "定时",
+  "time": "2026-12-10 14:11",
+  "event": "手动",
   "first": false,
   "total": {
-    "new": 11872088,
-    "old": 11868546,
-    "delta": 3542
+    "new": 11872176,
+    "old": 11872088,
+    "delta": 88
   },
   "lite": {
     "new": 7500000,
@@ -13,157 +13,94 @@
     "delta": 0
   },
   "allow": {
-    "new": 12100,
+    "new": 12083,
     "old": 12100,
-    "delta": 0
+    "delta": -17
   },
   "src_changed": [
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 8854402,
-      "new": 8856101,
-      "delta": 1699
-    },
-    {
-      "num": "21",
-      "name": "hagezi-tif",
-      "old": 722486,
-      "new": 724030,
-      "delta": 1544
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 13892,
-      "new": 13599,
-      "delta": -293
-    },
-    {
-      "num": "04",
-      "name": "217heidai",
-      "old": 12333,
-      "new": 12598,
-      "delta": 265
-    },
-    {
-      "num": "19",
-      "name": "AdRules-plus",
-      "old": 4452,
-      "new": 4684,
-      "delta": 232
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 1586,
+      "new": 1732,
+      "delta": 146
     },
     {
       "num": "38",
       "name": "OISD-Big",
-      "old": 125,
-      "new": 12,
-      "delta": -113
-    },
-    {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 470624,
-      "new": 470708,
-      "delta": 84
-    },
-    {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 17560,
-      "new": 17627,
-      "delta": 67
+      "old": 12,
+      "new": 82,
+      "delta": 70
     },
     {
       "num": "23",
       "name": "hagezi-gambling",
-      "old": 684736,
-      "new": 684678,
-      "delta": -58
-    },
-    {
-      "num": "17",
-      "name": "666rules",
-      "old": 7501,
-      "new": 7551,
-      "delta": 50
-    },
-    {
-      "num": "35",
-      "name": "hagezi-DoH绕过",
-      "old": 278,
-      "new": 308,
-      "delta": 30
-    },
-    {
-      "num": "67",
-      "name": "Phishing-PhishTank",
-      "old": 50,
-      "new": 71,
-      "delta": 21
+      "old": 684678,
+      "new": 684627,
+      "delta": -51
     },
     {
       "num": "36",
       "name": "AdGuard-DNS",
-      "old": 56,
-      "new": 44,
-      "delta": -12
+      "old": 44,
+      "new": 64,
+      "delta": 20
     },
     {
-      "num": "79",
-      "name": "hagezi-AntiPiracy",
-      "old": 59054,
-      "new": 59066,
-      "delta": 12
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 8856101,
+      "new": 8856118,
+      "delta": 17
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 470708,
+      "new": 470712,
+      "delta": 4
+    },
+    {
+      "num": "51",
+      "name": "Scam-DurableNapkin",
+      "old": 4,
+      "new": 6,
+      "delta": 2
+    },
+    {
+      "num": "16",
+      "name": "SM-AdHosts",
+      "old": 2078,
+      "new": 2080,
+      "delta": 2
+    },
+    {
+      "num": "46",
+      "name": "OISD-Small",
+      "old": 0,
+      "new": 1,
+      "delta": 1
     },
     {
       "num": "89",
       "name": "1Hosts-Xtra",
-      "old": 589071,
-      "new": 589064,
-      "delta": -7
-    },
-    {
-      "num": "10",
-      "name": "EasyPrivacy",
-      "old": 9873,
-      "new": 9878,
-      "delta": 5
-    },
-    {
-      "num": "80",
-      "name": "hagezi-Ultimate",
-      "old": 11934,
-      "new": 11937,
-      "delta": 3
-    },
-    {
-      "num": "06",
-      "name": "GOODBYEADS拦截",
-      "old": 41763,
-      "new": 41760,
-      "delta": -3
-    },
-    {
-      "num": "77",
-      "name": "ShadowWhisperer-Malware",
-      "old": 3436,
-      "new": 3435,
+      "old": 589064,
+      "new": 589063,
       "delta": -1
     },
     {
-      "num": "01",
-      "name": "天影ADS拦截",
-      "old": 312481,
-      "new": 312480,
-      "delta": -1
+      "num": "17",
+      "name": "666rules",
+      "old": 7551,
+      "new": 7552,
+      "delta": 1
     },
     {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 1587,
-      "new": 1586,
-      "delta": -1
+      "num": "05",
+      "name": "AWAvenue",
+      "old": 547,
+      "new": 548,
+      "delta": 1
     }
   ]
 }
