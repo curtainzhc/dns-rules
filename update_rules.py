@@ -534,7 +534,20 @@ AD_FORCE = {
     "smetrics.samsung.com", "nmetrics.samsung.com", "samsung-com.112.2o7.net",
 }
 FORCE_BLOCK = {f"||{d}^" for d in AD_FORCE}
-BLOCK_OVERBLOCK_ROOTS = set()
+# 2026-12-10 17:48 实测误伤（本轮唯一人工剔除项，其余仍全部清空）：
+#   akadns.net —— Akamai CDN 调度根域，广告源收录为 ||akadns.net^。
+#     Apple 大量域名（bag/fpinit/play/init/librarydaap.itunes.apple.com、
+#     s.mzstatic.com、amp-api.music.apple.com 等）CNAME 到 *.akadns.net，
+#     AGH 按 CNAME 目标命中黑名单 → 90 分钟内连带拦截 Apple 域名 536 次，
+#     表现为 Apple Music、播客「一直转圈、加载不出来、不报错」。
+#     只剔整域规则，旗下 ad 类 CNAME 子域仍保留。
+#   ocsp.digicert.com / ocsp.edge.digicert.com —— DigiCert 证书吊销检查（OCSP），
+#     被拦后 iOS TLS 握手卡在证书校验，同样表现为请求挂起。
+BLOCK_OVERBLOCK_ROOTS = {
+    "akadns.net",
+    "ocsp.digicert.com",
+    "ocsp.edge.digicert.com",
+}
 ALLOW_BAD_ROOTS = set()
 LITE_MUST = set()
 
