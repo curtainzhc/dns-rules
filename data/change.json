@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-10 20:10",
-  "event": "手动",
+  "time": "2026-12-10 22:24",
+  "event": "定时",
   "first": false,
   "total": {
-    "new": 11871319,
-    "old": 11869391,
-    "delta": 1928
+    "new": 11871927,
+    "old": 11871319,
+    "delta": 608
   },
   "lite": {
     "new": 7500000,
@@ -19,88 +19,74 @@
   },
   "src_changed": [
     {
-      "num": "21",
-      "name": "hagezi-tif",
-      "old": 726733,
-      "new": 728000,
-      "delta": 1267
-    },
-    {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 8847904,
-      "new": 8848290,
-      "delta": 386
-    },
-    {
-      "num": "79",
-      "name": "hagezi-AntiPiracy",
-      "old": 59136,
-      "new": 59298,
-      "delta": 162
-    },
-    {
       "num": "59",
       "name": "PhishingArmy",
-      "old": 1182,
-      "new": 1303,
-      "delta": 121
+      "old": 1303,
+      "new": 1835,
+      "delta": 532
     },
     {
       "num": "20",
       "name": "hagezi-pro",
-      "old": 13892,
-      "new": 13963,
-      "delta": 71
-    },
-    {
-      "num": "23",
-      "name": "hagezi-gambling",
-      "old": 688259,
-      "new": 688273,
-      "delta": 14
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 50,
-      "new": 41,
-      "delta": -9
-    },
-    {
-      "num": "42",
-      "name": "EasyList-China",
-      "old": 2,
-      "new": 0,
-      "delta": -2
-    },
-    {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 470658,
-      "new": 470657,
-      "delta": -1
-    },
-    {
-      "num": "89",
-      "name": "1Hosts-Xtra",
-      "old": 589072,
-      "new": 589071,
-      "delta": -1
+      "old": 13963,
+      "new": 13578,
+      "delta": -385
     },
     {
       "num": "04",
       "name": "217heidai",
-      "old": 12600,
-      "new": 12599,
-      "delta": -1
+      "old": 12599,
+      "new": 12957,
+      "delta": 358
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 17607,
+      "new": 17683,
+      "delta": 76
+    },
+    {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 8848290,
+      "new": 8848314,
+      "delta": 24
+    },
+    {
+      "num": "67",
+      "name": "Phishing-PhishTank",
+      "old": 49,
+      "new": 70,
+      "delta": 21
+    },
+    {
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 41,
+      "new": 50,
+      "delta": 9
     },
     {
       "num": "38",
       "name": "OISD-Big",
-      "old": 14,
-      "new": 13,
-      "delta": -1
+      "old": 13,
+      "new": 19,
+      "delta": 6
+    },
+    {
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 688273,
+      "new": 688279,
+      "delta": 6
+    },
+    {
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 59298,
+      "new": 59299,
+      "delta": 1
     }
   ]
 }
