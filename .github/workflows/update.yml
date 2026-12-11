@@ -100,17 +100,22 @@ jobs:
 
           echo "=== 推送 meta 与规则文件（直连 scp） ==="
           TS=$(python3 -c "import json;print(json.load(open('data/meta.json'))['updated_ts'])")
+          # 临时文件名必须带 run_id 唯一化：服务器 pull-release.sh 每分钟也会调
+          # push-receive.sh，两边共用 /tmp/push_rules-lite.txt 时，先完成的一方
+          # rm -f 会删掉对方正在用的文件 → 后到者校验到 0 字节 → 假失败。
+          UP="/tmp/push_rules-lite.${GITHUB_RUN_ID}.txt"
           scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
             data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
           scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
-            data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:/tmp/push_rules-lite.txt
+            data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:${UP}
           # 轻量版50万：只送站点目录供订阅，不参与AGH主规则替换/热刷新
           scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
             data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/rules-lite-500k.txt
-          echo "文件已推送 (ts=$TS)"
+          echo "文件已推送 (ts=$TS, up=$UP)"
 
           echo "=== 触发服务器接收脚本（校验+替换订阅源+热刷新验证+回滚，零中断不重启） ==="
-          $SSH 'sudo /opt/luckdns-site/push-receive.sh /tmp/push_rules-lite.txt'
+          # flock 串行：万一同刻还有一次推送，排队执行而不是并发替换规则文件
+          $SSH "sudo flock /var/lock/rules-push.lock /opt/luckdns-site/push-receive.sh $UP"
           echo "=== 服务器同步完成 ==="
           # 注：DoH/DoT 描述文件与站点页面已移出公开仓库（避免暴露服务域名），
           # 由服务器本地维护，Actions 不再从仓库同步。
