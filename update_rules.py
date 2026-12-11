@@ -3191,6 +3191,11 @@ def build():
             break
     del lite_buckets; gc.collect()
     lite_items = lite_items[:LITE_TOTAL]
+    # 递补说明（不可破坏此顺序）：
+    #   USER_ALLOW（误杀放行）在 add() 阶段就已排除，不在 final_items 里，
+    #   因此这里按价值取满 LITE_TOTAL 时会自动向后递补——放行 N 条就补 N 条，
+    #   总数恒定 750 万，不会因为放行而缩水。50 万档同理。
+    #   严禁改成"先取满 LITE_TOTAL 再删放行域"，那样总数必然变少。
     # 强制补充拦截：置顶加入，尾部等量移除，总数保持 LITE_TOTAL 不变
     force_list = sorted(FORCE_BLOCK)
     force_set = set(force_list)
