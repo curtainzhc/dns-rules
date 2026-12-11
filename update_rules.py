@@ -241,22 +241,46 @@ def _try_url(u, timeout=40):
     except Exception:
         return None
 
+def _head_meta(url, timeout=25):
+    """HEAD 取 Content-Length / Last-Modified，失败返回 (None, None)。
+
+    存在的意义：大源站每次发布都会改文件体积，任何把 total 写死在代码里的做法
+    都会在源站一更新后永久下载失败（2026-12-05 → 12-11 的 41 源事故就是这么来的：
+    total 写死 258925616，源站实际 250778148，最后一片永远超界，6 天没更新）。
+    """
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            cl = resp.headers.get("Content-Length")
+            lm = resp.headers.get("Last-Modified") or ""
+            return (int(cl) if cl and str(cl).isdigit() else None), lm
+    except Exception:
+        return None, None
+
 def fetch_large_range(url, out, total, parts=24, workers=12, timeout=120):
-    """大文件用 HTTP Range 并行分片下载（gh-proxy 支持 206），避免慢速流整体超时。"""
-    import urllib.error
-    with open(out, "wb") as f:
-        f.truncate(total)
+    """大文件 Range 并行分片下载：先写 .part，全片成功才原子替换。
+
+    关键约束（勿改）：绝不能先 open(out,'wb') 清空再下。
+    一旦某片失败，旧缓存会被留成半截零字节文件，下轮"沿用旧缓存"就把垃圾当规则用。
+    改为临时文件 + os.replace，失败等于什么都没发生。
+    """
+    tmp = out + ".part"
+    try:
+        with open(tmp, "wb") as f:
+            f.truncate(total)
+    except Exception:
+        return False
     size = total // parts
     def get(i):
         s = i * size
         e = total - 1 if i == parts - 1 else (i + 1) * size - 1
-        for _ in range(4):
+        for _ in range(3):
             try:
                 req = urllib.request.Request(url, headers={"Range": f"bytes={s}-{e}", "User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     buf = resp.read()
                 if len(buf) == e - s + 1:
-                    with open(out, "r+b") as f:
+                    with open(tmp, "r+b") as f:
                         f.seek(s); f.write(buf)
                     return True
             except Exception:
@@ -264,16 +288,41 @@ def fetch_large_range(url, out, total, parts=24, workers=12, timeout=120):
         return False
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
         ok = sum(1 for r in ex.map(get, range(parts)) if r)
-    return ok == parts
+    if ok == parts and os.path.getsize(tmp) == total:
+        os.replace(tmp, out)          # 原子替换，到这一刻旧缓存才被覆盖
+        return True
+    try:
+        os.remove(tmp)
+    except OSError:
+        pass
+    return False
 
 def fetch_one(num, name, url):
     """拉取单源：直连与代理候选并行竞速，谁先成功用谁；全失败则沿用旧缓存。"""
     out = os.path.join(RAW, f"{num}_{name}.txt")
-    # 41 trli-Pro 是 247MB 超大文件，走 Range 分片下载
+    # 41 trli-Pro 是 240MB+ 超大文件，走 Range 分片下载
     if num == "41":
-        proxy = "https://gh-proxy.com/" + url
-        total = 258925616
-        if fetch_large_range(proxy, out, total) and os.path.getsize(out) == total:
+        # 体积与时间戳必须现取，不许写死（写死=源站一更新就永久失败）
+        total, lastmod, src = None, "", ""
+        for cand in (url, "https://gh-proxy.com/" + url, "https://ghfast.top/" + url):
+            t, lm = _head_meta(cand)
+            if t and t > 10_000_000:
+                total, lastmod, src = t, lm, cand
+                break
+        if not total:
+            if os.path.exists(out) and os.path.getsize(out) > 0:
+                return num, False, -os.path.getsize(out)
+            return num, False, 0
+        # 版本戳一致就直接跳过：缓存恢复后，源站没更新时这里 2 秒结束，不再重下 240MB
+        stamp = f"{total}|{lastmod}"
+        meta_p = os.path.join(RAW, "41.version")
+        if (os.path.exists(out) and os.path.getsize(out) == total
+                and os.path.exists(meta_p)
+                and open(meta_p, encoding="utf-8").read().strip() == stamp):
+            return num, True, total
+        if fetch_large_range(src, out, total):
+            with open(meta_p, "w", encoding="utf-8") as f:
+                f.write(stamp)
             return num, True, total
         if os.path.exists(out) and os.path.getsize(out) > 0:
             return num, False, -os.path.getsize(out)
