@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9188 + 通配符 557 | 其中用户误杀放行 0 个
+! 纯域名 9191 + 通配符 557 | 其中用户误杀放行 3 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -6631,7 +6631,9 @@
 @@||resources.blogblog.com^
 @@||resources.jetbrains.com.cn^
 @@||rest.edit.site^
+@@||restapi.amap.com^
 @@||restorbio.com^
+@@||restsdk.amap.com^
 @@||retail.taobao.com^
 @@||retailmenot.com^
 @@||retronetwork.net^
@@ -7435,6 +7437,7 @@
 @@||store.cdn.queniuqe.com^
 @@||store.fastly.steamstatic.com^
 @@||store.heytapimage.com^
+@@||store.is.autonavi.com^
 @@||store.meizu.com^
 @@||store.mktpl.minecraft-services.net^
 @@||store.oppo.com^
