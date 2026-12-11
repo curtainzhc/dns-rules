@@ -583,6 +583,13 @@ BLOCK_OVERBLOCK_ROOTS = {
     #   整域只剔这一条；optimus-ads / logs / adashx / adiu / cgicol 等广告统计子域继续拦截。
     #   注：本集合在「全量还原」时被清空重定义，此处恢复 amap.com（原始设计本就包含）。
     "amap.com",
+    # 2026-12-11 高德/Apple 地图 CDN 误伤（store.is.autonavi.com 仍解析为 0.0.0.0）：
+    #   store.is.autonavi.com → CNAME 到 jtrn.is.autonavi.com.gds.alibabadns.com，
+    #   该 CNAME 目标被规则 ||jtrn.is.autonavi.com.gds.alibabadns.com^ 拦截。
+    #   12-09 已修过一次（见 CHANGELOG），「全量还原」时被清掉，此处补回。
+    #   该域是 Apple 地图 / 高德共用的 CDN 调度目标，拦截会导致地图类 App 数据加载异常。
+    #   同类广告/统计子域（optimus-ads / logs / adashx 等）不受影响，继续拦截。
+    "jtrn.is.autonavi.com.gds.alibabadns.com",
     # 2026-12-10 17:39-17:47 实测：Apple 业务子域的 Akamai CNAME 目标被连坐拦截。
     # 日志实证：
     #   *-courier2.push.apple.com → courier-push-apple.com.akadns.net 被拦 8 次
