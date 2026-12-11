@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9212 + 通配符 557
+! 纯域名 9188 + 通配符 557
 ! ==========================================================
 
 @@||000714.xyz^
@@ -31,7 +31,6 @@
 @@||126.net^
 @@||127.0.0.1^
 @@||159i.com^
-@@||163.com^
 @@||16668tu.com^
 @@||173.249.49.204^
 @@||177mh.com^
@@ -499,7 +498,6 @@
 @@||amazon.sa^
 @@||amazon.se^
 @@||amazon.sg^
-@@||amazonaws.com^
 @@||amc-widgets.crowdtwist.com^
 @@||amebame.com^
 @@||amemv.com^
@@ -869,7 +867,6 @@
 @@||apple-relay.apple.com^
 @@||apple-relay.cloudflare.com^
 @@||apple-relay.fastly-edge.com^
-@@||apple.com^
 @@||appledaily.com^
 @@||appledaily.com.hk^
 @@||appledaily.com.tw^
@@ -1085,7 +1082,6 @@
 @@||bagi.co.in^
 @@||bahn.de^
 @@||baidu-ide.bj.bcebos.com^
-@@||baidu.com^
 @@||baidupcs.com^
 @@||baijiahao.baidu.com^
 @@||baike.baidu.com^
@@ -1390,7 +1386,6 @@
 @@||bysejikuar.com^
 @@||byselapuix.com^
 @@||bytecdntp.com^
-@@||bytedance.com^
 @@||bytefcdn.com^
 @@||bytegecko.com^
 @@||bytegoofy.com^
@@ -2893,7 +2888,6 @@
 @@||faas-fe-prd-ext.prd.aws-cb.nl^
 @@||faberlic.com^
 @@||face.t.sinajs.cn^
-@@||facebook.com^
 @@||facepic.qidian.com^
 @@||facetoshi.live^
 @@||faculty.uml.edu^
@@ -3804,7 +3798,6 @@
 @@||ichberlin.com^
 @@||icloud-content.com^
 @@||icloud.apple.com^
-@@||icloud.com^
 @@||ico.es^
 @@||iconmonstr.com^
 @@||icons.axm-usercontent-apple.com^
@@ -4181,7 +4174,6 @@
 @@||jbprogramnotes.com^
 @@||jccsmart.com^
 @@||jcrew.com^
-@@||jd.com^
 @@||jeevansathi.com^
 @@||jeniusplay.com^
 @@||jesusninoc.com^
@@ -4586,7 +4578,6 @@
 @@||link.theplatform.com^
 @@||link.zhihu.com^
 @@||linka.page^
-@@||linkedin.com^
 @@||linkjust.com^
 @@||linkneverdie.com^
 @@||linkpoi.me^
@@ -5166,7 +5157,6 @@
 @@||mitaku.net^
 @@||mitsubishiclub.cz^
 @@||mitti.se^
-@@||miui.com^
 @@||miuipro.ru^
 @@||mivideo.cdn.pandora.xiaomi.com^
 @@||mivo.com^
@@ -5408,7 +5398,6 @@
 @@||mywrestling.com.pl^
 @@||myxclip.com^
 @@||myyouporn.org^
-@@||mzstatic.com^
 @@||n.163.com^
 @@||n.sinaimg.cn^
 @@||n0va-static.mihoyo.com^
@@ -6113,7 +6102,6 @@
 @@||pingan.com^
 @@||pingan.com.cn^
 @@||pinsystem.co.uk^
-@@||pinterest.com^
 @@||pip-player.zum.com^
 @@||pipocas.tv^
 @@||pisupisu.pl^
@@ -6448,7 +6436,6 @@
 @@||qpic.y.qq.com^
 @@||qq-web.cdn-go.cn^
 @@||qq.baggerspaces.com^
-@@||qq.com^
 @@||qqadapt.qpic.cn^
 @@||qqlogin.huanleapp.huanle.qq.com^
 @@||qqvip-web.cdn-go.cn^
@@ -6570,7 +6557,6 @@
 @@||redbull.com^
 @@||redcdn.pl^
 @@||reddit.app.link^
-@@||reddit.com^
 @@||redditenhancementsuite.com^
 @@||reddithelp.com^
 @@||redditinc.com^
@@ -6760,7 +6746,6 @@
 @@||s2.hdslb.com^
 @@||s2.ssl.qhres2.com^
 @@||s3-us-east-1.ossfiles.com^
-@@||s3.amazonaws.com^
 @@||s3.ap-southeast-1.qiniucs.com^
 @@||s3.ap-southeast-2.qiniucs.com^
 @@||s3.ap-southeast-3.qiniucs.com^
@@ -6800,7 +6785,6 @@
 @@||samnaprawiam.com^
 @@||samplette.io^
 @@||samsclub.com^
-@@||samsung.com^
 @@||samsunhaber.com^
 @@||sandbox.cryptpad.info^
 @@||sankakucomplex.com^
@@ -7161,9 +7145,7 @@
 @@||software-on.com^
 @@||software.seek.intel.com^
 @@||softwarebrother.com^
-@@||sogou.com^
 @@||sohotheatre.com^
-@@||sohu.com^
 @@||soisk-me.pl^
 @@||sol.dk^
 @@||solnechnyj-kitaj.ru^
@@ -7618,7 +7600,6 @@
 @@||tangsanbooks.com^
 @@||tanstack.com^
 @@||tansuo.cntv.cn^
-@@||taobao.com^
 @@||tap.az^
 @@||tapewithadblock.org^
 @@||tapi.telstra.com^
@@ -7822,7 +7803,6 @@
 @@||tidal.com^
 @@||tienganhedu.com^
 @@||tiengnhatpro.net^
-@@||tiktok.com^
 @@||tiktokcdn.com^
 @@||tiktokv.com^
 @@||tildacdn.com^
@@ -8088,7 +8068,6 @@
 @@||twitch.tv^
 @@||twitchadvertising.tv^
 @@||twitchcdn.net^
-@@||twitter.com^
 @@||twittrend.jp^
 @@||two.re^
 @@||twowheeler.policybazaar.com^
@@ -8623,7 +8602,6 @@
 @@||weiming.info^
 @@||weishi.360.cn^
 @@||weithenn.org^
-@@||weixin.qq.com^
 @@||weiyun001.com^
 @@||wendgames.com^
 @@||wenxue.iqiyi.com^
@@ -8717,7 +8695,6 @@
 @@||worthitorwoke.com^
 @@||wouterplanet.com^
 @@||wowclassicbis.com^
-@@||wp.com^
 @@||wp.pl^
 @@||wp.youtube-anime.com^
 @@||wpb.shueisha.co.jp^
@@ -9069,7 +9046,6 @@
 @@||yahoo.adclixx.net^
 @@||yahoo.adtrackers.net^
 @@||yahoo.bannertrack.net^
-@@||yahoo.com^
 @@||yalla-shoot-tv.io^
 @@||yams.akamaized.net^
 @@||yande.re^
