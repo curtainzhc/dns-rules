@@ -544,7 +544,16 @@ AD_FORCE = {
     "tracking.rus.miui.com",
     "smetrics.samsung.com", "nmetrics.samsung.com", "samsung-com.112.2o7.net",
 }
-FORCE_BLOCK = {f"||{d}^" for d in AD_FORCE}
+# ===== 用户反馈「误杀」专用放行清单（最高优先级）=====
+# 误杀 = 正常网站被误拦 → 往这里加域名，规则生成时强制放行。
+# 与 AD_FORCE（漏拦 → 强制拦截）方向相反，千万别加反。
+# 加入这里的域：
+#   1) 不进入任何拦截输出（全量 / 750万 / 50万）
+#   2) 写入 allow.txt，全量+白名单订阅者同样放行
+#   3) 若同时出现在 AD_FORCE 中，以此清单为准（放行优先）
+USER_ALLOW = set()
+# 例：USER_ALLOW = {"example.com", "static.example.com"}
+FORCE_BLOCK = {f"||{d}^" for d in AD_FORCE - USER_ALLOW}
 # 2026-12-10 17:48 实测误伤（本轮唯一人工剔除项，其余仍全部清空）：
 #   akadns.net —— Akamai CDN 调度根域，广告源收录为 ||akadns.net^。
 #     Apple 大量域名（bag/fpinit/play/init/librarydaap.itunes.apple.com、
@@ -3044,6 +3053,9 @@ def build():
     # 剔除广告/统计类顶级父域的放行，避免旗下广告子域被整片放过
     allow_set -= ALLOW_BAD_ROOTS
     allow_set -= AD_FORCE  # 广告强制域不得被源白名单放过
+    # 用户反馈「误杀」：最高优先级强制放行，必须放在上面所有剔除之后，
+    # 否则会被 ALLOW_BAD_ROOTS / AD_FORCE 反向覆盖。
+    allow_set |= USER_ALLOW
 
     def has_allowed_parent(d):
         parts = d.split(".")
@@ -3150,7 +3162,8 @@ def build():
                 del cand[d]; removed += 1; break
 
     _have = set(cand)
-    for _d in sorted(AD_FORCE):
+    # 顶置注入强制拦截域：排除用户已反馈误杀（USER_ALLOW）的域，放行优先
+    for _d in sorted(AD_FORCE - USER_ALLOW):
         if _d not in _have:
             cand[_d] = (f"||{_d}^", "广告")
     final_items = list(cand.items())
@@ -3203,7 +3216,7 @@ def build():
                  f"! 纯拦截 {len(final_rules):,} 条 | 不含白名单，请同时订阅 allow.txt\n"
                  + "! " + "=" * 58 + "\n\n" + "\n".join(final_rules) + "\n")
     allow_text = (f"! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高\n"
-                  f"! 纯域名 {len(allow_set)} + 通配符 {len(allow_wild)}\n"
+                  f"! 纯域名 {len(allow_set)} + 通配符 {len(allow_wild)} | 其中用户误杀放行 {len(USER_ALLOW)} 个\n"
                   + "! " + "=" * 58 + "\n\n"
                   + "\n".join(f"@@||{d}^" for d in sorted(allow_set)) + "\n"
                   + "\n".join(sorted(allow_wild)) + "\n")
