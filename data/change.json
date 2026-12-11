@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-11 21:23",
+  "time": "2026-12-11 22:07",
   "event": "手动",
   "first": false,
   "total": {
     "new": 12150345,
-    "old": 12150325,
-    "delta": 20
+    "old": 12150345,
+    "delta": 0
   },
   "lite": {
     "new": 7500000,
@@ -17,69 +17,5 @@
     "old": 9748,
     "delta": 0
   },
-  "src_changed": [
-    {
-      "num": "19",
-      "name": "AdRules-plus",
-      "old": 3842,
-      "new": 3889,
-      "delta": 47
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 44687,
-      "new": 44656,
-      "delta": -31
-    },
-    {
-      "num": "66",
-      "name": "AdRules-DNS",
-      "old": 4,
-      "new": 26,
-      "delta": 22
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 58,
-      "new": 44,
-      "delta": -14
-    },
-    {
-      "num": "04",
-      "name": "217heidai",
-      "old": 37911,
-      "new": 37906,
-      "delta": -5
-    },
-    {
-      "num": "37",
-      "name": "AdGuard-钓鱼",
-      "old": 5,
-      "new": 0,
-      "delta": -5
-    },
-    {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 39,
-      "new": 43,
-      "delta": 4
-    },
-    {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 9087506,
-      "new": 9087505,
-      "delta": -1
-    },
-    {
-      "num": "80",
-      "name": "hagezi-Ultimate",
-      "old": 12429,
-      "new": 12428,
-      "delta": -1
-    }
-  ]
+  "src_changed": []
 }
