@@ -1,47 +1,84 @@
-name: 应急修复 - 重启AdGuard强制加载新规则
+name: 应急修复 - 强制同步最新规则并重启AdGuard
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  restart:
+  sync-restart:
     runs-on: ubuntu-latest
     steps:
-      - name: 重启AdGuard并强制加载新规则
+      - name: 从Release取最新规则并强制覆盖服务器
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
           AGH_PASS: ${{ secrets.AGH_PASS }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -uo pipefail
           mkdir -p ~/.ssh
           echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
-          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 -o ServerAliveInterval=30 ${SERVER_USER}@${SERVER_IP}"
 
-          echo "=== 重启前状态 ==="
-          $SSH 'systemctl is-active adguardhome; echo CACHE:; sudo wc -l /opt/adguardhome/work/data/filters/1795611427.txt; echo SITE:; sudo wc -l /opt/luckdns-site/rules-lite.txt'
+          echo "=== [1/8] 取最新 Release 的 rules-lite 下载地址 ==="
+          URL=$(curl -s --max-time 60 -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/latest" \
+            | python3 -c "import sys,json;d=json.load(sys.stdin);print([a['browser_download_url'] for a in d['assets'] if a['name']=='rules-lite.txt'][0])")
+          if [ -z "$URL" ]; then echo "!! 未取到下载地址"; exit 1; fi
+          echo "URL ok"
 
-          echo "=== 停止AdGuard ==="
-          $SSH 'sudo systemctl stop adguardhome'
-          sleep 3
+          echo "=== [2/8] runner 侧下载最新规则 ==="
+          curl -sL --max-time 900 "$URL" -o /tmp/rules-lite.new.txt
+          NEW_MD5=$(md5sum /tmp/rules-lite.new.txt | awk '{print $1}')
+          NEW_LINES=$(wc -l < /tmp/rules-lite.new.txt)
+          echo "新规则 md5=$NEW_MD5 lines=$NEW_LINES size=$(stat -c%s /tmp/rules-lite.new.txt)"
 
-          echo "=== 用站点新规则覆盖AdGuard缓存 ==="
-          $SSH 'sudo cp /opt/luckdns-site/rules-lite.txt /opt/adguardhome/work/data/filters/1795611427.txt; sudo wc -l /opt/adguardhome/work/data/filters/1795611427.txt'
+          echo "=== [3/8] 诊断服务器当前状态 ==="
+          $SSH 'echo "--- 站点文件 ---"; sudo ls -l --time-style=full-iso /opt/luckdns-site/rules-lite.txt 2>/dev/null; sudo md5sum /opt/luckdns-site/rules-lite.txt 2>/dev/null; echo "--- AGH filters 目录 ---"; sudo ls -l --time-style=full-iso /opt/adguardhome/work/data/filters/ 2>/dev/null | head -10; echo "--- pull-release.sh ---"; ls -l /opt/luckdns-site/pull-release.sh 2>/dev/null || echo "no pull-release.sh"; echo "--- crontab ---"; sudo crontab -l 2>/dev/null | grep -v "^#" | head -10; echo "--- adguard ---"; systemctl is-active adguardhome'
 
-          echo "=== 启动AdGuard ==="
-          $SSH 'sudo systemctl start adguardhome'
+          echo "=== [4/8] 传输新规则到服务器 ==="
+          OK=0
+          if timeout 900 scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=30 \
+              /tmp/rules-lite.new.txt ${SERVER_USER}@${SERVER_IP}:/tmp/rules-lite.new.txt; then
+            echo "scp 完成"
+            OK=1
+          else
+            echo "scp 失败/超时，改为服务器端直接下载"
+            $SSH "curl -sL --max-time 900 '$URL' -o /tmp/rules-lite.new.txt" && OK=1 || OK=0
+          fi
+          if [ "$OK" != "1" ]; then echo "!! 两条传输路径均失败"; exit 1; fi
+          REMOTE_MD5=$($SSH 'md5sum /tmp/rules-lite.new.txt | cut -d" " -f1')
+          echo "服务器侧 md5=$REMOTE_MD5"
+          if [ "$REMOTE_MD5" != "$NEW_MD5" ]; then echo "!! md5 不一致，中止（不覆盖）"; exit 1; fi
+          echo "md5 校验通过"
 
-          echo "=== 等待加载750万规则(90秒) ==="
+          echo "=== [5/8] 备份并替换站点文件 + AGH 缓存 ==="
+          $SSH 'set -e
+            TS=$(date +%Y%m%d-%H%M%S)
+            sudo cp -f /opt/luckdns-site/rules-lite.txt /opt/luckdns-site/rules-lite.txt.bak.$TS
+            sudo cp -f /tmp/rules-lite.new.txt /opt/luckdns-site/rules-lite.txt
+            F=/opt/adguardhome/work/data/filters/1795611427.txt
+            if ! sudo test -f "$F"; then F=$(sudo ls -S /opt/adguardhome/work/data/filters/*.txt 2>/dev/null | head -1); fi
+            echo "cache file=$F"
+            sudo cp -f /tmp/rules-lite.new.txt "$F"
+            sudo wc -l "$F"
+            sudo md5sum /opt/luckdns-site/rules-lite.txt'
+
+          echo "=== [6/8] 重启 AdGuard 并等待加载 ==="
+          $SSH 'sudo systemctl stop adguardhome; sleep 3; sudo systemctl start adguardhome'
           sleep 90
 
-          echo "=== 验证服务与控制面 ==="
+          echo "=== [7/8] 服务与控制面 ==="
           $SSH 'systemctl is-active adguardhome'
-          $SSH "curl -s -m 15 -u 'admin:${AGH_PASS}' http://127.0.0.1:3000/control/filtering/status | head -c 400"
+          $SSH "curl -s -m 20 -u 'admin:${AGH_PASS}' http://127.0.0.1:3000/control/filtering/status | head -c 500"
 
           echo ""
-          echo "=== 验证高德放行 ==="
-          $SSH 'curl -s -m 15 "http://127.0.0.1:8080/api/dnstest?domain=www.amap.com"'
-          echo ""
-          $SSH 'curl -s -m 15 "http://127.0.0.1:8080/api/dnstest?domain=doubleclick.net"'
+          echo "=== [8/8] 域名验证（服务器本地 127.0.0.1） ==="
+          for d in tracking.miui.com adv.sec.miui.com snowflake.qq.com rmonitor.qq.com googleads.g.doubleclick.net log.snssdk.com v.gdt.qq.com baidu.com www.amap.com mp.weixin.qq.com myaccount.google.com paydns.wechatpay.cn; do
+            echo -n "  $d -> "
+            $SSH "curl -s -m 25 'http://127.0.0.1:8080/api/dnstest?domain=$d'"
+            echo ""
+          done
+          echo "=== 全部完成 ==="
