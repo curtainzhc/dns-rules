@@ -3089,7 +3089,8 @@ BAD_ALLOW_CONFLICT = set(_CONFLICT_TXT.split())
 ALLOW_BAD_ROOTS |= BAD_ALLOW_CONFLICT
 LITE_MUST = set()
 
-def build():
+def build(fetch_res=None):
+    """构建全部产物。fetch_res 为 fetch_all() 的返回，用于写入源健康度。"""
     items = load_urls()
     old_meta = None
     _mp = os.path.join(DATA, "meta.json")
@@ -3313,6 +3314,35 @@ def build():
             "lite_500k_total": len(lite_500k_rules),
             "allow": len(allow_set) + len(allow_wild), "removed_sub": removed,
             "cat": cat_count, "per_src": per_src}
+
+    # === 源健康度 ===
+    # 记录每个源本轮是「新下载」还是「沿用旧缓存」，并跨轮累计连续失败次数。
+    # 动机：41 号源曾因体积写死连续 6 天拉取失败，但每轮都"成功结束"，
+    # 没有任何地方能看出它已经 6 天没更新。stale_rounds >= 3 必须显式告警。
+    if fetch_res:
+        prev_src = (old_meta or {}).get("sources", {}) if isinstance(old_meta, dict) else {}
+        src_health = {}
+        for num, ok, size in fetch_res:
+            nm = items.get(num, (str(num),))[0]
+            pv = prev_src.get(num) or {}
+            stale = 0 if ok else int(pv.get("stale_rounds") or 0) + 1
+            src_health[num] = {
+                "name": nm,
+                "ok": bool(ok),
+                "bytes": abs(int(size)),
+                "stale_rounds": stale,
+            }
+        meta["sources"] = src_health
+        stale_list = sorted(
+            ((v["stale_rounds"], n, v["name"]) for n, v in src_health.items() if v["stale_rounds"] >= 3),
+            reverse=True)
+        if stale_list:
+            print("", flush=True)
+            for c, n, nm in stale_list:
+                print(f"::warning::源 [{n}] {nm} 已连续 {c} 轮未成功更新，正在使用旧缓存", flush=True)
+        else:
+            print("源健康度: 全部正常（无连续失败）", flush=True)
+
     atomic_write(os.path.join(DATA, "meta.json"), json.dumps(meta, ensure_ascii=False, indent=2))
     write_change(meta, old_meta, items)
     return meta
@@ -3324,5 +3354,5 @@ if __name__ == "__main__":
     for num in SPECIAL_NUMS:
         name = items.get(num, (str(num),))[0]
         print(f"  [{num}] {name} 转换 {convert_special(num, name)} 条", flush=True)
-    meta = build()
+    meta = build(fetch_res)
     print(f"更新完成: 源 {ok}/{len(fetch_res)} 成功, 规则 {meta['total']:,}, 耗时 {time.time()-t0:.0f}s", flush=True)
