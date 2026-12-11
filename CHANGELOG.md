@@ -53,7 +53,11 @@
 |---|---|---|
 | 11:30 | 重大修复 | 联通验证仍失败，深挖发现只删 `turing.captcha.qcloud.com` 不够：该域 CNAME 到 `ins-taraok4w.ias.tencent-cloud.net`，广告源同时收录了 CNAME 目标，AGH 按 CNAME 目标拦截。将 `*.ias.tencent-cloud.net`（腾讯验证码实例域）整族源头排除；腾讯后台上报仍由 `mdt.qq.com` 入口域强制拦截 |
 | 11:51 | 重大修复 | 按查询日志全量审计，再修 5 条 CNAME 目标误伤：`configuration-lb.ls-apple.com.akadns.net`（iOS 定位服务配置，半小时被拦 26 次）、`init-p01md-lb.push-apple.com.akadns.net`（Apple 推送初始化）、`jtrn.is.autonavi.com.gds.alibabadns.com`（Apple 地图/高德 CDN）、`newloc.map.n.shifen.com`（百度地图定位）、`douyincdn.com.230b2a2545cfa773.queniubg.com`（抖音直播/视频拉流 CDN）。三档规则重新生成，误伤域 0 命中 |
-| 16:20 | 重大修复 | 修复 Apple 账户恢复验证失败：截图"验证失败·连接服务器时出现问题"，日志实证 16:08:13/16:08:37 `odin-signals.apple.com` 被 `||odin-signals.apple.com^`（hagezi Apple 原生追踪源）拦截。该域实为 Apple ID 风控/设备信号上报接口，账户恢复与 Apple 支持诊断依赖它（规则源 issue #4209 亦确认拦它会卡在诊断采集中间）。精确剔除单条，iadsdk/api-adservices 等广告域保持拦截，750 万/50 万两档同步重生成 |
-| 16:58 | 重大修复 | 修复中国联通 App 重置密码报「系统或网络异常【9999】」：日志实证 16:50:23/16:50:45 `msv6.wosms.cn` 被 `||msv6.wosms.cn^` 拦截，与点"下一步"时刻吻合。该域为联通一键登录/本机号码认证服务，重置密码需用它校验本机号；同期 loginxx/loginxhm/loginhl.10010.com 等主域均正常放行。精确剔除单条，wosms.cn 主域及其他子域规则不动，750 万/50 万两档同步重生成 |
-| 17:45 | 重大修复 | 修复 Apple 双重认证短信验证码提交报「验证失败·连接服务器时出现问题」：日志实证 17:44:26 `appleid.cdn-apple.com` 被 `||com.w.kunluncan.com^` 按 CNAME 目标连坐拦截（网宿 CDN 通用目标），同期 account.apple.com/gsa.apple.com 均放行。精确剔除单条 CNAME 目标，其他 `*.w.kunluncan.com` 广告子域规则全部保留，750 万/50 万同步重生成 |
-| 19:38 | 重大修复 | 修复 App 更新 + Apple 双重认证连续报「验证失败」：日志实证 19:38:33 `init-kt.apple.com` 被 `0.0.0.0 init-kt.apple.com`（hosts 式整域规则）拦截，与两张截图时刻吻合。该域属 Apple 设备初始化/激活链路（同源 init-kt-prod.ess.apple.com 为初始化配置入口），同期 gsa-gpk/gateway.icloud/bag.itunes/configuration.ls 均放行、仅此一条被拦。精确剔除单条，Apple 广告域 iadsdk/api-adservices 保持拦截，750 万/50 万同步重生成 |
+
+## 2026-12-11
+
+| 时间 | 类型 | 修复内容 |
+|---|---|---|
+| 17:30 | 重大修复 | 酷安/微信广告漏拦根因修复：源 02（天影ADS白名单）把 `rmonitor.qq.com`、`snowflake.qq.com`、`tracking.miui.com` 等广告上报域写成 `@@` 放行，合并算法「白名单优先」把它们从 20+ 个黑名单源中整体剔除，750 万档一条不剩。新增 `BAD_ALLOW_CONFLICT`（2338 域）从白名单剔除，并恢复被「全量还原」清空的 41 个父域剔除项；支付/登录/实名认证等 20 个核心功能域保持放行 |
+| 21:20 | 重大修复 | 高德地图误杀（App 报「设备网络不畅」「没有合适的方案」）：`restapi.amap.com`（路线规划/POI 核心 API）、`restsdk.amap.com`（SDK 接口）、`store.is.autonavi.com`（应用分发）被自动扫描误判为「白名单污染」补进拦截清单。新增 `USER_ALLOW` 误杀放行机制（最高优先级），只放行这 3 个精确域，`optimus-ads.amap.com`、`logs.amap.com`、`adashx.ut.amap.com` 等广告统计子域继续拦截 |
+| 22:10 | 重大修复 | 41 号源（trli-Pro，240MB）连续 6 天未更新：`fetch_one` 把文件体积硬编码为 `258925616`，源站已变为 `250778148`，Range 分片最后一片永远超界 → 每轮判定失败并沿用旧缓存，规则停留在 `20261205-5`（源站已 `20261211-2`，少 46,902 条）。同时 `fetch_large_range` 先 `open(out,'wb')` 清空再下载，失败会留下半截零字节文件。改为：① HEAD 动态取 `Content-Length`/`Last-Modified`，永不写死；② 下载写 `.part`，全片校验通过才 `os.replace` 原子替换；③ 版本戳一致直接跳过，避免重下 240MB；④ Actions 增加 `data/raw` 缓存，增量拉取 |
