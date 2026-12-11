@@ -76,7 +76,7 @@ jobs:
 
           echo ""
           echo "=== [8/8] 域名验证（服务器本地 127.0.0.1） ==="
-          for d in tracking.miui.com adv.sec.miui.com snowflake.qq.com rmonitor.qq.com googleads.g.doubleclick.net log.snssdk.com v.gdt.qq.com baidu.com www.amap.com mp.weixin.qq.com myaccount.google.com paydns.wechatpay.cn; do
+          for d in tracking.miui.com adv.sec.miui.com snowflake.qq.com rmonitor.qq.com googleads.g.doubleclick.net log.snssdk.com v.gdt.qq.com restapi.amap.com restsdk.amap.com store.is.autonavi.com www.amap.com m5.amap.com optimus-ads.amap.com logs.amap.com baidu.com www.amap.com mp.weixin.qq.com myaccount.google.com paydns.wechatpay.cn; do
             echo -n "  $d -> "
             $SSH "curl -s -m 25 'http://127.0.0.1:8080/api/dnstest?domain=$d'"
             echo ""
