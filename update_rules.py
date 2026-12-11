@@ -199,6 +199,12 @@ ALLOW_BAD_ROOTS |= {
     # 旗下具体业务子域白名单仍保留，避免误杀正常功能。
     "qq.com","weixin.qq.com","baidu.com","jd.com","taobao.com",
     "bytedance.com","sogou.com","163.com","sohu.com",
+    # 2026-12-11 日志实证+trli对照：源02(天影ADS白名单)把这三个广告上报域写成@@放行，
+    # 合并算法"白名单优先"把它们从20+黑名单源中整体剔除，导致750w一条不剩、广告漏拦。
+    # 加入白名单剔除清单(ALLOW_BAD_ROOTS)后，allow_set -= ALLOW_BAD_ROOTS 会把它们
+    # 从白名单集合移除，使黑名单源收录正常进入规则。仅修纯上报域；qzonestyle.gtimg.cn
+    # (QQ空间静态资源)暂不处理，避免误伤。置顶注入+尾部等量移除机制保持总数恒定。
+    "rmonitor.qq.com","snowflake.qq.com",
 }
 
 os.makedirs(RAW, exist_ok=True)
