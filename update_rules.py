@@ -551,8 +551,16 @@ AD_FORCE = {
 #   1) 不进入任何拦截输出（全量 / 750万 / 50万）
 #   2) 写入 allow.txt，全量+白名单订阅者同样放行
 #   3) 若同时出现在 AD_FORCE 中，以此清单为准（放行优先）
-USER_ALLOW = set()
 # 例：USER_ALLOW = {"example.com", "static.example.com"}
+# 2026-12-11 用户反馈高德地图误杀（App 报「设备网络不畅」「没有合适的方案」）：
+#   restapi.amap.com   高德路线规划/POI 核心 API
+#   restsdk.amap.com   高德 SDK 接口
+#   store.is.autonavi.com  应用分发
+# 这 3 个被源02/17 明确按业务域 @@ 放行，但被自动扫描误判为「白名单污染」
+# 补进了拦截清单（BAD_ALLOW_CONFLICT），导致路线规划全废。
+# 仅放行这 3 个精确域，绝不放 amap.com 父域：
+#   optimus-ads / logs / adashx / adiu 等广告统计子域继续拦截。
+USER_ALLOW = {"restapi.amap.com", "restsdk.amap.com", "store.is.autonavi.com"}
 FORCE_BLOCK = {f"||{d}^" for d in AD_FORCE - USER_ALLOW}
 # 2026-12-10 17:48 实测误伤（本轮唯一人工剔除项，其余仍全部清空）：
 #   akadns.net —— Akamai CDN 调度根域，广告源收录为 ||akadns.net^。
