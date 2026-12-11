@@ -1,12 +1,12 @@
 name: 自动更新规则
 
-# 每 6 小时两次触发机会（UTC 第 13/43 分，错开整点防 GitHub 高负载丢弃）
+# 每 4 小时两次触发机会（UTC 第 13/43 分，错开整点防 GitHub 高负载丢弃）
 # 另有 watchdog.yml 每 2 小时看门，超时未更新会自动补跑
 # 也支持在 Actions 页面手动点 Run workflow 立即更新
 on:
   schedule:
-    - cron: '13 */6 * * *'
-    - cron: '43 */6 * * *'
+    - cron: '13 */4 * * *'
+    - cron: '43 */4 * * *'
   workflow_dispatch:
 
 permissions:
