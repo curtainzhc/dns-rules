@@ -592,6 +592,10 @@ AD_FORCE = {
     "notes-analytics-events.apple.com",
     "tracking.rus.miui.com",
     "smetrics.samsung.com", "nmetrics.samsung.com", "samsung-com.112.2o7.net",
+    # 2026-12-11 实测漏拦：拼多多广告投放域。父域 pinduoduo.com 在源白名单里，
+    # 子域 ads.pinduoduo.com 被父域连带放行（服务器实测返回 121.5.84.15）。
+    # 只加这一条精确子域：拼多多购物/支付/物流主域全部照常放行，不受影响。
+    "ads.pinduoduo.com",
 }
 # ===== 用户反馈「误杀」专用放行清单（最高优先级）=====
 # 误杀 = 正常网站被误拦 → 往这里加域名，规则生成时强制放行。
