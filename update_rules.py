@@ -529,6 +529,11 @@ AD_FORCE = {
     "appmetrica.yandex.ru", "adfstat.yandex.ru", "metrika.yandex.ru", "adfox.yandex.ru",
     "metrics.icloud.com", "metrics.mzstatic.com",
     "books-analytics-events.apple.com", "weather-analytics-events.apple.com",
+    # 2026-12-11 日志实证漏拦：酷安信息流/开屏广告走腾讯优量汇(GDT)。
+    # 该批域来自综合hosts(价值3)，按价值取750万时被挤出导致漏拦。
+    # 置顶强制注入，尾部等量移除最低价值域，总数恒定、拦截能力不下降。
+    # 均为纯广告投放/上报域，不含 QQ/微信业务(mp.weixin/wxapp/支付等均不在其中)。
+    "gdt.qq.com", "e.qq.com", "ad.qq.com", "adnet.qq.com", "rdelivery.qq.com",
     "notes-analytics-events.apple.com",
     "tracking.rus.miui.com",
     "smetrics.samsung.com", "nmetrics.samsung.com", "samsung-com.112.2o7.net",
