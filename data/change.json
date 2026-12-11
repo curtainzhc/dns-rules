@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-11 17:15",
-  "event": "定时",
+  "time": "2026-12-11 19:11",
+  "event": "手动",
   "first": false,
   "total": {
-    "new": 12149496,
+    "new": 12149726,
     "old": 12149496,
-    "delta": 0
+    "delta": 230
   },
   "lite": {
     "new": 7500000,
@@ -17,5 +17,90 @@
     "old": 9745,
     "delta": 0
   },
-  "src_changed": []
+  "src_changed": [
+    {
+      "num": "03",
+      "name": "anti-AD",
+      "old": 85533,
+      "new": 86604,
+      "delta": 1071
+    },
+    {
+      "num": "01",
+      "name": "天影ADS拦截",
+      "old": 248424,
+      "new": 247516,
+      "delta": -908
+    },
+    {
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 1718,
+      "new": 1890,
+      "delta": 172
+    },
+    {
+      "num": "06",
+      "name": "GOODBYEADS拦截",
+      "old": 42045,
+      "new": 41931,
+      "delta": -114
+    },
+    {
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 48,
+      "new": 67,
+      "delta": 19
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 37912,
+      "new": 37897,
+      "delta": -15
+    },
+    {
+      "num": "10",
+      "name": "EasyPrivacy",
+      "old": 9928,
+      "new": 9917,
+      "delta": -11
+    },
+    {
+      "num": "19",
+      "name": "AdRules-plus",
+      "old": 3846,
+      "new": 3842,
+      "delta": -4
+    },
+    {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 9086372,
+      "new": 9086369,
+      "delta": -3
+    },
+    {
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 0,
+      "new": 2,
+      "delta": 2
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 17733,
+      "new": 17732,
+      "delta": -1
+    },
+    {
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 4,
+      "new": 3,
+      "delta": -1
+    }
+  ]
 }
