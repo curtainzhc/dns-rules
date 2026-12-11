@@ -30,6 +30,17 @@ jobs:
         with:
           python-version: '3.11'
 
+      # 缓存 90 个源的原始文件（约 405MB）。命中后只需增量拉变化的源，
+      # 41 号源（240MB+）在自己没更新时从 6~16 分钟降到 2 秒。
+      # key 带 run_id 保证每轮都能写入新缓存；restore-keys 前缀匹配最近一份。
+      - name: 缓存规则源文件
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: rules-raw-v1-${{ github.run_id }}
+          restore-keys: |
+            rules-raw-v1-
+
       - name: 拉取原项目并合并去重（失败自动重试2次）
         run: |
           for i in 1 2 3; do
@@ -63,18 +74,43 @@ jobs:
           tag_name: full-rules
           name: 规则全集（全量1188万 + 精简版750万 + 轻量版50万）
           body: |
-            全量 rules.txt（约1187万条，纯拦截，须配合 allow.txt）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）、独立白名单 allow.txt 均走 Release。
+            全量 rules.txt（1188万条）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）均超 Git 单文件限制，故走 Release。
             项目与服务器默认使用精简版 750 万条；轻量版 50 万条供低配设备/只想拦主流广告的场景订阅，订阅地址见 README。
           files: |
             data/rules.txt
             data/rules-lite.txt
             data/rules-lite-500k.txt
-            data/allow.txt
           keep_standard: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 服务器同步说明
+      - name: 推送750万规则到服务器（直连，绕开代理）
+        if: success()
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
-          echo "规则已上传 Release；生产服务器每 5 分钟自动检查 meta 并从 Release 拉取最新规则（pull-release.sh），无需 Actions 直推，避免跨境传 166MB 超时。"
-          echo "服务器地址与凭据均不在公开仓库，仅存于 GitHub Secrets 与服务器本地。"
+          echo "=== 准备 SSH 密钥 ==="
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+
+          echo "=== 推送 meta 与规则文件（直连 scp） ==="
+          TS=$(python3 -c "import json;print(json.load(open('data/meta.json'))['updated_ts'])")
+          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
+            data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
+          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
+            data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:/tmp/push_rules-lite.txt
+          # 轻量版50万：只送站点目录供订阅，不参与AGH主规则替换/热刷新
+          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
+            data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/rules-lite-500k.txt
+          echo "文件已推送 (ts=$TS)"
+
+          echo "=== 触发服务器接收脚本（校验+替换订阅源+热刷新验证+回滚，零中断不重启） ==="
+          $SSH 'sudo /opt/luckdns-site/push-receive.sh /tmp/push_rules-lite.txt'
+          echo "=== 服务器同步完成 ==="
+          # 注：DoH/DoT 描述文件与站点页面已移出公开仓库（避免暴露服务域名），
+          # 由服务器本地维护，Actions 不再从仓库同步。
