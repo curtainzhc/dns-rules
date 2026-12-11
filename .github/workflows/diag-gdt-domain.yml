@@ -1,0 +1,24 @@
+name: 只读诊断3 - 优量汇全系域拦截实测
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  d3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 服务器本地DNS逐域实测
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -uo pipefail
+          mkdir -p ~/.ssh
+          printf '%s' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 -o ServerAliveInterval=30 ${SERVER_USER}@${SERVER_IP}"
+          base64 -d <<< 'CmltcG9ydCBzb2NrZXQsc3RydWN0LHJlCgpkZWYgbWtxKG5hbWUsdGlkPTB4MTIzNCk6CiAgICBxPXN0cnVjdC5wYWNrKCc+SEhISEhIJyx0aWQsMHgwMTAwLDEsMCwwLDApCiAgICBmb3IgcCBpbiBuYW1lLnNwbGl0KCcuJyk6CiAgICAgICAgYj1wLmVuY29kZSgpOyBxKz1ieXRlcyhbbGVuKGIpXSkrYgogICAgcSs9YidceDAwJytzdHJ1Y3QucGFjaygnPkhIJywxLDEpCiAgICByZXR1cm4gcQpkZWYgc2tpcChidWYscG9zKToKICAgIHdoaWxlIHBvczxsZW4oYnVmKToKICAgICAgICBsPWJ1Zltwb3NdCiAgICAgICAgaWYgbD09MDogcmV0dXJuIHBvcysxCiAgICAgICAgaWYgbCYweGMwPT0weGMwOiByZXR1cm4gcG9zKzIKICAgICAgICBwb3MrPTErbAogICAgcmV0dXJuIHBvcwpkZWYgcXVlcnkobmFtZSk6CiAgICBzPXNvY2tldC5zb2NrZXQoc29ja2V0LkFGX0lORVQsc29ja2V0LlNPQ0tfREdSQU0pOyBzLnNldHRpbWVvdXQoNSkKICAgIHRyeToKICAgICAgICBzLnNlbmR0byhta3EobmFtZSksKCcxMjcuMC4wLjEnLDUzKSkKICAgICAgICBidWYsXz1zLnJlY3Zmcm9tKDIwNDgpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6CiAgICAgICAgcmV0dXJuICdFUlI6JytzdHIoZSlbOjMwXQogICAgZmluYWxseToKICAgICAgICBzLmNsb3NlKCkKICAgIHFkPXN0cnVjdC51bnBhY2soJz5IJyxidWZbNDo2XSlbMF07IGFuPXN0cnVjdC51bnBhY2soJz5IJyxidWZbNjo4XSlbMF07IHJjb2RlPWJ1ZlszXSYweGYKICAgIHBvcz0xMgogICAgZm9yIF8gaW4gcmFuZ2UocWQpOiBwb3M9c2tpcChidWYscG9zKSs0CiAgICBpcHM9W10KICAgIGZvciBfIGluIHJhbmdlKGFuKToKICAgICAgICBwb3M9c2tpcChidWYscG9zKQogICAgICAgIHQsYyx0dGwscmRsPXN0cnVjdC51bnBhY2soJz5ISElIJyxidWZbcG9zOnBvcysxMF0pOyBwb3MrPTEwCiAgICAgICAgaWYgdD09MSBhbmQgcmRsPT00OiBpcHMuYXBwZW5kKCcuJy5qb2luKHN0cih4KSBmb3IgeCBpbiBidWZbcG9zOnBvcys0XSkpCiAgICAgICAgcG9zKz1yZGwKICAgIGlmIHJjb2RlPT0zOiByZXR1cm4gJ05YRE9NQUlOJwogICAgcmV0dXJuICcsJy5qb2luKGlwcykgaWYgaXBzIGVsc2UgJ05PX0EocmNvZGU9JWQpJyVyY29kZQoKZ2R0PVsnZ2R0LnFxLmNvbScsJ2UucXEuY29tJywnYWQucXEuY29tJywnYWRuZXQucXEuY29tJywncmRlbGl2ZXJ5LnFxLmNvbScsCiAgICAgJ3YuZ2R0LnFxLmNvbScsJ21pLmdkdC5xcS5jb20nLCdzZGsuZ2R0LnFxLmNvbScsJ3QuZ2R0LnFxLmNvbScsJ2EuZ2R0LnFxLmNvbScsCiAgICAgJ2g1LmdkdC5xcS5jb20nLCd3aW4uZ2R0LnFxLmNvbScsJ3BnZHQuZ3RpbWcuY24nLCdhZHNtaW5kLmdkdGltZy5jb20nLCdnZHRpbWcuY29tJywKICAgICAnc2RrLmUucXEuY29tJywnYWRzLmUucXEuY29tJywnaW1nLmdkdC5xcS5jb20nLCdsb2cuZ2R0LnFxLmNvbScsJ3BpbmcuZ2R0LnFxLmNvbScsCiAgICAgJ3IuZ2R0LnFxLmNvbScsJ2Z4LmdkdC5xcS5jb20nLCdhZHguZ2R0LnFxLmNvbScsJ2ltZy5lLnFxLmNvbScsJ2Fkcy5lLnFxLmNvbSddCm90aGVyPVsnbG9nLnNuc3Nkay5jb20nLCdnb29nbGVhZHMuZy5kb3VibGVjbGljay5uZXQnLCdhcGkuY29vbGFway5jb20nLCdzdGF0aWMuY29vbGFway5jb20nLAogICAgICAgJ2JhaWR1LmNvbScsJ21wLndlaXhpbi5xcS5jb20nLCdwYXlkbnMud2VjaGF0cGF5LmNuJywnd3d3LmFtYXAuY29tJ10KcHJpbnQoJz09PSDkvJjph4/msYcvR0RUIOWFqOezuyA9PT0nKQpiYWQ9W107IGdvb2Q9W10KZm9yIGQgaW4gZ2R0OgogICAgcj1xdWVyeShkKQogICAgdGFnPSdCTE9DSycgaWYgcj09JzAuMC4wLjAnIGVsc2UgJ1BBU1MnCiAgICAoZ29vZCBpZiB0YWc9PSdCTE9DSycgZWxzZSBiYWQpLmFwcGVuZCgoZCxyKSkKICAgIHByaW50KCcgICUtMjRzICUtMTBzICVzJyUoZCx0YWcscikpCnByaW50KCcnKQpwcmludCgnPT09IOWFtuS7luWvueeFpyA9PT0nKQpmb3IgZCBpbiBvdGhlcjoKICAgIHI9cXVlcnkoZCkKICAgIHRhZz0nQkxPQ0snIGlmIHI9PScwLjAuMC4wJyBlbHNlICdQQVNTJwogICAgcHJpbnQoJyAgJS0zMHMgJS0xMHMgJXMnJShkLHRhZyxyKSkKcHJpbnQoJycpCnByaW50KCdTVU1NQVJZIGdkdDogYmxvY2tlZD0lZCAgcGFzc2VkPSVkJyUobGVuKGdvb2QpLGxlbihiYWQpKSkKZm9yIGQsciBpbiBiYWQ6IHByaW50KCcgIFBBU1MgLT4nLGQscikKcHJpbnQoJz09PSBkaWcgZG9uZSA9PT0nKQo=' > /tmp/d3.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no /tmp/d3.py ${SERVER_USER}@${SERVER_IP}:/tmp/d3.py
+          $SSH 'python3 /tmp/d3.py; rm -f /tmp/d3.py'
