@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-11 22:12",
+  "time": "2026-12-11 22:19",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12248460,
-    "old": 12150345,
-    "delta": 98115
+    "new": 12248811,
+    "old": 12248460,
+    "delta": 351
   },
   "lite": {
     "new": 7500000,
@@ -19,213 +19,45 @@
   },
   "src_changed": [
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 9087505,
-      "new": 9188192,
-      "delta": 100687
-    },
-    {
       "num": "59",
       "name": "PhishingArmy",
-      "old": 1807,
-      "new": 0,
-      "delta": -1807
-    },
-    {
-      "num": "64",
-      "name": "1Hosts-Lite",
-      "old": 540,
-      "new": 72,
-      "delta": -468
-    },
-    {
-      "num": "89",
-      "name": "1Hosts-Xtra",
-      "old": 589883,
-      "new": 589590,
-      "delta": -293
-    },
-    {
-      "num": "35",
-      "name": "hagezi-DoH绕过",
-      "old": 334,
-      "new": 78,
-      "delta": -256
-    },
-    {
-      "num": "80",
-      "name": "hagezi-Ultimate",
-      "old": 12428,
-      "new": 12261,
-      "delta": -167
-    },
-    {
-      "num": "70",
-      "name": "hagezi-Normal",
-      "old": 467,
-      "new": 331,
-      "delta": -136
-    },
-    {
-      "num": "50",
-      "name": "HackedMalware",
-      "old": 502,
-      "new": 374,
-      "delta": -128
-    },
-    {
-      "num": "88",
-      "name": "ShadowWhisperer-Tracking",
-      "old": 4352,
-      "new": 4241,
-      "delta": -111
+      "old": 0,
+      "new": 1272,
+      "delta": 1272
     },
     {
       "num": "38",
       "name": "OISD-Big",
-      "old": 43,
-      "new": 135,
-      "delta": 92
+      "old": 135,
+      "new": 6,
+      "delta": -129
     },
     {
       "num": "67",
       "name": "Phishing-PhishTank",
-      "old": 89,
-      "new": 137,
-      "delta": 48
-    },
-    {
-      "num": "57",
-      "name": "ABPVN",
-      "old": 40,
-      "new": 13,
-      "delta": -27
-    },
-    {
-      "num": "79",
-      "name": "hagezi-AntiPiracy",
-      "old": 59328,
-      "new": 59303,
-      "delta": -25
-    },
-    {
-      "num": "53",
-      "name": "Dandelion-AntiMalware",
-      "old": 617,
-      "new": 604,
-      "delta": -13
+      "old": 137,
+      "new": 87,
+      "delta": -50
     },
     {
       "num": "36",
       "name": "AdGuard-DNS",
+      "old": 33,
+      "new": 58,
+      "delta": 25
+    },
+    {
+      "num": "69",
+      "name": "StevenBlack",
       "old": 44,
-      "new": 33,
-      "delta": -11
-    },
-    {
-      "num": "45",
-      "name": "DanPollock",
-      "old": 11,
-      "new": 4,
-      "delta": -7
-    },
-    {
-      "num": "54",
-      "name": "Dandelion-Nordic",
-      "old": 41,
-      "new": 38,
-      "delta": -3
-    },
-    {
-      "num": "87",
-      "name": "hagezi-URLShortener",
-      "old": 6994,
-      "new": 6991,
+      "new": 41,
       "delta": -3
     },
     {
       "num": "66",
       "name": "AdRules-DNS",
-      "old": 26,
-      "new": 23,
-      "delta": -3
-    },
-    {
-      "num": "77",
-      "name": "ShadowWhisperer-Malware",
-      "old": 3445,
-      "new": 3443,
-      "delta": -2
-    },
-    {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 17742,
-      "new": 17740,
-      "delta": -2
-    },
-    {
-      "num": "40",
-      "name": "hagezi-Hoster",
-      "old": 77,
-      "new": 76,
-      "delta": -1
-    },
-    {
-      "num": "74",
-      "name": "Dandelion-Push",
-      "old": 4,
-      "new": 3,
-      "delta": -1
-    },
-    {
-      "num": "75",
-      "name": "Turkish-AdHosts",
-      "old": 1,
-      "new": 0,
-      "delta": -1
-    },
-    {
-      "num": "65",
-      "name": "turk-adlist",
-      "old": 5,
-      "new": 4,
-      "delta": -1
-    },
-    {
-      "num": "69",
-      "name": "StevenBlack",
-      "old": 43,
-      "new": 44,
-      "delta": 1
-    },
-    {
-      "num": "43",
-      "name": "hagezi-Fake镜像",
-      "old": 1,
-      "new": 0,
-      "delta": -1
-    },
-    {
-      "num": "78",
-      "name": "EasyList-Hebrew",
-      "old": 3,
-      "new": 2,
-      "delta": -1
-    },
-    {
-      "num": "42",
-      "name": "EasyList-China",
-      "old": 1,
-      "new": 2,
-      "delta": 1
-    },
-    {
-      "num": "85",
-      "name": "ShadowWhisperer-Dating",
-      "old": 969,
-      "new": 968,
+      "old": 23,
+      "new": 22,
       "delta": -1
     }
   ]
