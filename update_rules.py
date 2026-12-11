@@ -575,6 +575,14 @@ BLOCK_OVERBLOCK_ROOTS = {
     "akadns.net",
     "ocsp.digicert.com",
     "ocsp.edge.digicert.com",
+    # 2026-12-11 高德地图误杀（App 报「设备网络不畅」「没有合适的方案」）：
+    #   750 万规则里有一条 ||amap.com^，AdGuard 的 || 语法自动匹配所有子域，
+    #   把 restapi.amap.com（路线规划/POI 核心 API）、m5.amap.com（地图瓦片）、
+    #   www.amap.com、restsdk.amap.com、store.is.autonavi.com 全部连坐成 0.0.0.0。
+    #   实证：随机子域 zzztest.restapi.amap.com 也返回 0.0.0.0，确认是整域通配规则。
+    #   整域只剔这一条；optimus-ads / logs / adashx / adiu / cgicol 等广告统计子域继续拦截。
+    #   注：本集合在「全量还原」时被清空重定义，此处恢复 amap.com（原始设计本就包含）。
+    "amap.com",
     # 2026-12-10 17:39-17:47 实测：Apple 业务子域的 Akamai CNAME 目标被连坐拦截。
     # 日志实证：
     #   *-courier2.push.apple.com → courier-push-apple.com.akadns.net 被拦 8 次
