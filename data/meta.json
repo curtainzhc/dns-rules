@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11 14:19:21 UTC",
-  "updated_ts": 1796998763,
+  "updated_at": "2026-12-11 14:31:44 UTC",
+  "updated_ts": 1796999507,
   "total": 12248811,
   "lite_total": 7500000,
   "lite_allow": 0,
@@ -125,5 +125,541 @@
     "38": 6,
     "39": 0,
     "40": 76
+  },
+  "sources": {
+    "01": {
+      "name": "天影ADS拦截",
+      "ok": true,
+      "bytes": 8788713,
+      "stale_rounds": 0
+    },
+    "02": {
+      "name": "天影ADS白名单",
+      "ok": true,
+      "bytes": 270794,
+      "stale_rounds": 0
+    },
+    "03": {
+      "name": "anti-AD",
+      "ok": true,
+      "bytes": 2137137,
+      "stale_rounds": 0
+    },
+    "04": {
+      "name": "217heidai",
+      "ok": true,
+      "bytes": 6637506,
+      "stale_rounds": 0
+    },
+    "05": {
+      "name": "AWAvenue",
+      "ok": true,
+      "bytes": 23775,
+      "stale_rounds": 0
+    },
+    "06": {
+      "name": "GOODBYEADS拦截",
+      "ok": true,
+      "bytes": 2853224,
+      "stale_rounds": 0
+    },
+    "07": {
+      "name": "GOODBYEADS白名单",
+      "ok": true,
+      "bytes": 892011,
+      "stale_rounds": 0
+    },
+    "08": {
+      "name": "neoHosts",
+      "ok": true,
+      "bytes": 225768,
+      "stale_rounds": 0
+    },
+    "09": {
+      "name": "xinggsf",
+      "ok": true,
+      "bytes": 28271,
+      "stale_rounds": 0
+    },
+    "10": {
+      "name": "EasyPrivacy",
+      "ok": true,
+      "bytes": 1455334,
+      "stale_rounds": 0
+    },
+    "11": {
+      "name": "ADgk",
+      "ok": true,
+      "bytes": 359468,
+      "stale_rounds": 0
+    },
+    "12": {
+      "name": "DD-AD",
+      "ok": true,
+      "bytes": 38456,
+      "stale_rounds": 0
+    },
+    "13": {
+      "name": "jiekouAD",
+      "ok": true,
+      "bytes": 130082,
+      "stale_rounds": 0
+    },
+    "14": {
+      "name": "HG",
+      "ok": true,
+      "bytes": 164713,
+      "stale_rounds": 0
+    },
+    "16": {
+      "name": "SM-AdHosts",
+      "ok": true,
+      "bytes": 173284,
+      "stale_rounds": 0
+    },
+    "17": {
+      "name": "666rules",
+      "ok": true,
+      "bytes": 729136,
+      "stale_rounds": 0
+    },
+    "18": {
+      "name": "dnshosts-all",
+      "ok": true,
+      "bytes": 11511159,
+      "stale_rounds": 0
+    },
+    "19": {
+      "name": "AdRules-plus",
+      "ok": true,
+      "bytes": 31901031,
+      "stale_rounds": 0
+    },
+    "20": {
+      "name": "hagezi-pro",
+      "ok": true,
+      "bytes": 5428470,
+      "stale_rounds": 0
+    },
+    "21": {
+      "name": "hagezi-tif",
+      "ok": true,
+      "bytes": 17234298,
+      "stale_rounds": 0
+    },
+    "22": {
+      "name": "hagezi-dyndns",
+      "ok": true,
+      "bytes": 30295,
+      "stale_rounds": 0
+    },
+    "23": {
+      "name": "hagezi-gambling",
+      "ok": true,
+      "bytes": 14531401,
+      "stale_rounds": 0
+    },
+    "24": {
+      "name": "hagezi-tiktok",
+      "ok": true,
+      "bytes": 18344,
+      "stale_rounds": 0
+    },
+    "25": {
+      "name": "hagezi-amazon",
+      "ok": true,
+      "bytes": 12809,
+      "stale_rounds": 0
+    },
+    "26": {
+      "name": "hagezi-apple",
+      "ok": true,
+      "bytes": 3579,
+      "stale_rounds": 0
+    },
+    "27": {
+      "name": "hagezi-huawei",
+      "ok": true,
+      "bytes": 6612,
+      "stale_rounds": 0
+    },
+    "28": {
+      "name": "hagezi-winoffice",
+      "ok": true,
+      "bytes": 14657,
+      "stale_rounds": 0
+    },
+    "29": {
+      "name": "hagezi-samsung",
+      "ok": true,
+      "bytes": 6866,
+      "stale_rounds": 0
+    },
+    "30": {
+      "name": "hagezi-lgwebos",
+      "ok": true,
+      "bytes": 16935,
+      "stale_rounds": 0
+    },
+    "31": {
+      "name": "hagezi-roku",
+      "ok": true,
+      "bytes": 2522,
+      "stale_rounds": 0
+    },
+    "32": {
+      "name": "hagezi-vivo",
+      "ok": true,
+      "bytes": 10401,
+      "stale_rounds": 0
+    },
+    "33": {
+      "name": "hagezi-oppo",
+      "ok": true,
+      "bytes": 17300,
+      "stale_rounds": 0
+    },
+    "34": {
+      "name": "hagezi-xiaomi",
+      "ok": true,
+      "bytes": 12193,
+      "stale_rounds": 0
+    },
+    "35": {
+      "name": "hagezi-DoH绕过",
+      "ok": true,
+      "bytes": 325123,
+      "stale_rounds": 0
+    },
+    "36": {
+      "name": "AdGuard-DNS",
+      "ok": true,
+      "bytes": 4970632,
+      "stale_rounds": 0
+    },
+    "37": {
+      "name": "AdGuard-钓鱼",
+      "ok": true,
+      "bytes": 483386,
+      "stale_rounds": 0
+    },
+    "38": {
+      "name": "OISD-Big",
+      "ok": true,
+      "bytes": 4798383,
+      "stale_rounds": 0
+    },
+    "39": {
+      "name": "hagezi-Fake",
+      "ok": true,
+      "bytes": 207049,
+      "stale_rounds": 0
+    },
+    "40": {
+      "name": "hagezi-Hoster",
+      "ok": true,
+      "bytes": 21230,
+      "stale_rounds": 0
+    },
+    "41": {
+      "name": "trli-Pro",
+      "ok": true,
+      "bytes": 250778148,
+      "stale_rounds": 0
+    },
+    "42": {
+      "name": "EasyList-China",
+      "ok": true,
+      "bytes": 498591,
+      "stale_rounds": 0
+    },
+    "43": {
+      "name": "hagezi-Fake镜像",
+      "ok": true,
+      "bytes": 207049,
+      "stale_rounds": 0
+    },
+    "44": {
+      "name": "PeterLowe",
+      "ok": true,
+      "bytes": 70823,
+      "stale_rounds": 0
+    },
+    "45": {
+      "name": "DanPollock",
+      "ok": true,
+      "bytes": 368589,
+      "stale_rounds": 0
+    },
+    "46": {
+      "name": "OISD-Small",
+      "ok": true,
+      "bytes": 1435343,
+      "stale_rounds": 0
+    },
+    "47": {
+      "name": "Dandelion-GameConsole",
+      "ok": true,
+      "bytes": 6315,
+      "stale_rounds": 0
+    },
+    "48": {
+      "name": "Perflyst-SmartTV",
+      "ok": true,
+      "bytes": 10987,
+      "stale_rounds": 0
+    },
+    "49": {
+      "name": "NoCoin",
+      "ok": true,
+      "bytes": 8150,
+      "stale_rounds": 0
+    },
+    "50": {
+      "name": "HackedMalware",
+      "ok": true,
+      "bytes": 368556,
+      "stale_rounds": 0
+    },
+    "51": {
+      "name": "Scam-DurableNapkin",
+      "ok": true,
+      "bytes": 18578,
+      "stale_rounds": 0
+    },
+    "52": {
+      "name": "URLHaus",
+      "ok": true,
+      "bytes": 366960,
+      "stale_rounds": 0
+    },
+    "53": {
+      "name": "Dandelion-AntiMalware",
+      "ok": true,
+      "bytes": 312086,
+      "stale_rounds": 0
+    },
+    "54": {
+      "name": "Dandelion-Nordic",
+      "ok": true,
+      "bytes": 14363,
+      "stale_rounds": 0
+    },
+    "55": {
+      "name": "Polish-Pihole",
+      "ok": true,
+      "bytes": 42958,
+      "stale_rounds": 0
+    },
+    "56": {
+      "name": "YousList",
+      "ok": true,
+      "bytes": 16386,
+      "stale_rounds": 0
+    },
+    "57": {
+      "name": "ABPVN",
+      "ok": true,
+      "bytes": 572311,
+      "stale_rounds": 0
+    },
+    "58": {
+      "name": "Frellwit-Swedish",
+      "ok": true,
+      "bytes": 35645,
+      "stale_rounds": 0
+    },
+    "59": {
+      "name": "PhishingArmy",
+      "ok": true,
+      "bytes": 3293607,
+      "stale_rounds": 0
+    },
+    "60": {
+      "name": "PersianBlocker",
+      "ok": true,
+      "bytes": 11459,
+      "stale_rounds": 0
+    },
+    "61": {
+      "name": "Macedonian",
+      "ok": true,
+      "bytes": 3733,
+      "stale_rounds": 0
+    },
+    "62": {
+      "name": "antiAD-adguard",
+      "ok": true,
+      "bytes": 2281382,
+      "stale_rounds": 0
+    },
+    "63": {
+      "name": "ABPindo",
+      "ok": true,
+      "bytes": 3157,
+      "stale_rounds": 0
+    },
+    "64": {
+      "name": "1Hosts-Lite",
+      "ok": true,
+      "bytes": 2347853,
+      "stale_rounds": 0
+    },
+    "65": {
+      "name": "turk-adlist",
+      "ok": true,
+      "bytes": 33905,
+      "stale_rounds": 0
+    },
+    "66": {
+      "name": "AdRules-DNS",
+      "ok": true,
+      "bytes": 5394253,
+      "stale_rounds": 0
+    },
+    "67": {
+      "name": "Phishing-PhishTank",
+      "ok": true,
+      "bytes": 486309,
+      "stale_rounds": 0
+    },
+    "68": {
+      "name": "Stalkerware",
+      "ok": true,
+      "bytes": 19662,
+      "stale_rounds": 0
+    },
+    "69": {
+      "name": "StevenBlack",
+      "ok": true,
+      "bytes": 2654353,
+      "stale_rounds": 0
+    },
+    "70": {
+      "name": "hagezi-Normal",
+      "ok": true,
+      "bytes": 4021349,
+      "stale_rounds": 0
+    },
+    "71": {
+      "name": "Hufilter",
+      "ok": true,
+      "bytes": 2766,
+      "stale_rounds": 0
+    },
+    "72": {
+      "name": "EasyList-Lithuania",
+      "ok": true,
+      "bytes": 1918,
+      "stale_rounds": 0
+    },
+    "73": {
+      "name": "NoGoogle",
+      "ok": true,
+      "bytes": 80999,
+      "stale_rounds": 0
+    },
+    "74": {
+      "name": "Dandelion-Push",
+      "ok": true,
+      "bytes": 12317,
+      "stale_rounds": 0
+    },
+    "75": {
+      "name": "Turkish-AdHosts",
+      "ok": true,
+      "bytes": 48360,
+      "stale_rounds": 0
+    },
+    "76": {
+      "name": "CERT-Polska",
+      "ok": true,
+      "bytes": 3706042,
+      "stale_rounds": 0
+    },
+    "77": {
+      "name": "ShadowWhisperer-Malware",
+      "ok": true,
+      "bytes": 488300,
+      "stale_rounds": 0
+    },
+    "78": {
+      "name": "EasyList-Hebrew",
+      "ok": true,
+      "bytes": 4465,
+      "stale_rounds": 0
+    },
+    "79": {
+      "name": "hagezi-AntiPiracy",
+      "ok": true,
+      "bytes": 1428464,
+      "stale_rounds": 0
+    },
+    "80": {
+      "name": "hagezi-Ultimate",
+      "ok": true,
+      "bytes": 6336323,
+      "stale_rounds": 0
+    },
+    "81": {
+      "name": "uBO-Badware",
+      "ok": true,
+      "bytes": 267330,
+      "stale_rounds": 0
+    },
+    "82": {
+      "name": "hagezi-ProPlus",
+      "ok": true,
+      "bytes": 5667244,
+      "stale_rounds": 0
+    },
+    "83": {
+      "name": "AWAvenue2",
+      "ok": true,
+      "bytes": 23775,
+      "stale_rounds": 0
+    },
+    "84": {
+      "name": "hagezi-AbusedTLD",
+      "ok": true,
+      "bytes": 22461,
+      "stale_rounds": 0
+    },
+    "85": {
+      "name": "ShadowWhisperer-Dating",
+      "ok": true,
+      "bytes": 24055,
+      "stale_rounds": 0
+    },
+    "86": {
+      "name": "AdGuard-Popup",
+      "ok": true,
+      "bytes": 55481,
+      "stale_rounds": 0
+    },
+    "87": {
+      "name": "hagezi-URLShortener",
+      "ok": true,
+      "bytes": 132499,
+      "stale_rounds": 0
+    },
+    "88": {
+      "name": "ShadowWhisperer-Tracking",
+      "ok": true,
+      "bytes": 2897251,
+      "stale_rounds": 0
+    },
+    "89": {
+      "name": "1Hosts-Xtra",
+      "ok": true,
+      "bytes": 15025524,
+      "stale_rounds": 0
+    },
+    "90": {
+      "name": "hagezi-DNSRebind",
+      "ok": true,
+      "bytes": 4507,
+      "stale_rounds": 0
+    }
   }
 }

@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-11 22:19",
+  "time": "2026-12-11 22:31",
   "event": "手动",
   "first": false,
   "total": {
     "new": 12248811,
-    "old": 12248460,
-    "delta": 351
+    "old": 12248811,
+    "delta": 0
   },
   "lite": {
     "new": 7500000,
@@ -17,48 +17,5 @@
     "old": 9748,
     "delta": 0
   },
-  "src_changed": [
-    {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 0,
-      "new": 1272,
-      "delta": 1272
-    },
-    {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 135,
-      "new": 6,
-      "delta": -129
-    },
-    {
-      "num": "67",
-      "name": "Phishing-PhishTank",
-      "old": 137,
-      "new": 87,
-      "delta": -50
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 33,
-      "new": 58,
-      "delta": 25
-    },
-    {
-      "num": "69",
-      "name": "StevenBlack",
-      "old": 44,
-      "new": 41,
-      "delta": -3
-    },
-    {
-      "num": "66",
-      "name": "AdRules-DNS",
-      "old": 23,
-      "new": 22,
-      "delta": -1
-    }
-  ]
+  "src_changed": []
 }
