@@ -24,10 +24,8 @@ jobs:
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
 
-          echo "=== 文件信息 ==="
-          $SSH 'ls -l /opt/luckdns-site/pull-release.sh; wc -l /opt/luckdns-site/pull-release.sh; md5sum /opt/luckdns-site/pull-release.sh' || true
-          echo "=== 内容开始 ==="
-          $SSH 'sudo cat /opt/luckdns-site/pull-release.sh' || true
-          echo "=== 内容结束 ==="
-          echo "=== crontab ==="
-          $SSH 'crontab -l 2>/dev/null | grep -v "^#"' || true
+          for f in verify-blocking.sh health-check.sh backup-conf.sh; do
+            echo "=== FILE:$f ==="
+            $SSH "ls -l /opt/luckdns-site/$f 2>&1; sudo cat /opt/luckdns-site/$f 2>&1" || true
+            echo "=== END:$f ==="
+          done
