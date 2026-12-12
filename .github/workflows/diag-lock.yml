@@ -25,16 +25,16 @@ jobs:
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
 
           echo "=== 进程 ==="
-          $SSH 'ps -eo pid,ppid,etimes,stat,cmd | grep -E "push-receive|pull-release|flock|scp" | grep -v grep'
+          $SSH 'ps -eo pid,ppid,etimes,stat,cmd | grep -E "push-receive|pull-release|flock|scp" | grep -v grep || true'
           echo "=== 锁持有者 ==="
-          $SSH 'sudo fuser -v /var/lock/rules-push.lock 2>&1; ls -l /var/lock/rules-push.lock 2>&1'
+          $SSH 'sudo fuser -v /var/lock/rules-push.lock 2>&1 || true; ls -l /var/lock/rules-push.lock 2>&1 || true'
           echo "=== 磁盘 ==="
-          $SSH 'df -h / /tmp /opt 2>&1 | tail -5'
+          $SSH 'df -h / /tmp /opt 2>&1 | tail -5 || true'
           echo "=== 临时文件 ==="
-          $SSH 'ls -lh /tmp/push-receive.new /tmp/push_rules-lite.* 2>/dev/null | tail -6'
+          $SSH 'ls -lh /tmp/push-receive.new /tmp/push_rules-lite.* 2>/dev/null | tail -6 || true'
           echo "=== 脚本版本 ==="
-          $SSH 'md5sum /opt/luckdns-site/push-receive.sh; grep -c agh_filter_info /opt/luckdns-site/push-receive.sh; grep -c "last_updated" /opt/luckdns-site/push-receive.sh; ls -l /opt/luckdns-site/push-receive.sh*'
+          $SSH 'md5sum /opt/luckdns-site/push-receive.sh || true; grep -c agh_filter_info /opt/luckdns-site/push-receive.sh || true; grep -c last_updated /opt/luckdns-site/push-receive.sh || true; ls -l /opt/luckdns-site/push-receive.sh* 2>&1 || true'
           echo "=== sudo ==="
-          $SSH 'sudo -n true && echo SUDO_NOPASSWD_OK || echo SUDO_NEED_PASS'
+          $SSH 'sudo -n true && echo SUDO_NOPASSWD_OK || echo SUDO_NEED_PASS' || true
           echo "=== 最近日志 ==="
-          $SSH 'sudo tail -60 /var/log/rules-push.log 2>&1'
+          $SSH 'sudo tail -60 /var/log/rules-push.log 2>&1 || true'
