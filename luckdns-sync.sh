@@ -50,6 +50,39 @@ try:
 except Exception: print(0)" 2>/dev/null
 }
 
+# AdGuard 把订阅内容落盘到 work/data/filters/<filterId>.txt。
+# 只比对 rules_count 会误判：旧规则同样 750 万，refresh 一返回就“达标”，
+# 而 AGH 真正拉取并替换内存规则还有 2-3 分钟延迟（2026-12-11 实测）。
+FDIR=/opt/adguardhome/work/data/filters
+
+# 输出 "<filterId>|<rules_count>|<fresh>"，fresh=1 表示 last_updated 晚于参数 1 的 Unix 时间
+agh_filter_info(){
+  curl -s -u "$AGH_AUTH" http://127.0.0.1:3000/control/filtering/status 2>/dev/null \
+    | python3 -c "
+import sys,json,datetime
+start=float(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1] else 0.0
+try:
+    d=json.load(sys.stdin); fs=d.get('filters') or []
+    pick=None
+    for f in fs:
+        if (f.get('url') or '').rstrip('/').endswith('rules-lite.txt'):
+            pick=f; break
+    if pick is None and fs: pick=fs[0]
+    if not pick:
+        print('||0|0'); raise SystemExit
+    fresh=0
+    lu=pick.get('last_updated') or ''
+    if lu:
+        try:
+            if datetime.datetime.fromisoformat(lu.replace('Z','+00:00')).timestamp() >= start: fresh=1
+        except Exception: fresh=0
+    fid=pick.get('id')
+    print('%s|%s|%d' % ('' if fid is None else fid, pick.get('rules_count') or 0, fresh))
+except Exception:
+    print('||0|0')
+" "${1:-0}" 2>/dev/null
+}
+
 # 查询本机 DNS 是否正常解析（OK/FAIL）
 get_dns(){
   python3 -c "
@@ -102,6 +135,10 @@ fi
 SIZE=$(stat -c%s "$TMP/rules-lite.txt" 2>/dev/null || echo 0)
 if [ "$SIZE" -lt 150000000 ]; then log "文件大小异常 $SIZE 字节(<150MB)，疑似截断，跳过"; exit 1; fi
 log "下载完成 $LINES 条 $SIZE 字节（赌博按价值3正常参与，不做类别剔除）"
+# 内容指纹：md5 + 首行（含本轮唯一更新时间戳），用于确认 AGH 真的换成了这一版
+UP_MD5=$(md5sum "$TMP/rules-lite.txt" 2>/dev/null | awk '{print $1}')
+UP_HEAD=$(head -1 "$TMP/rules-lite.txt" 2>/dev/null)
+THRESH=$((LINES * 999 / 1000))
 
 # 3) 备份→替换订阅源→热刷新→轮询验证（不重启，DNS 零中断）
 SITE=$BASE/rules-lite.txt
@@ -120,26 +157,61 @@ if ! atomic_replace "$TMP/rules-lite.txt" "$SITE"; then
   log "替换订阅源失败（磁盘满/权限？），保留现有规则"; exit 1
 fi
 # 强制热刷新：AdGuard 从本地订阅源拉取并原子替换内存规则，全程不重启
-curl -s -u "$AGH_AUTH" -X POST http://127.0.0.1:3000/control/filtering/refresh \
-  -H "Content-Type: application/json" -d '{"force":true}' --max-time 180 >/dev/null 2>&1 \
-  || log "refresh 请求超时，继续轮询验证"
-CNT=0; DNS=FAIL; ALIVE=inactive
-for i in $(seq 1 60); do
+START_TS=$(date +%s)
+RCODE=$(curl -s -o /dev/null -w '%{http_code}' -u "$AGH_AUTH" -X POST http://127.0.0.1:3000/control/filtering/refresh \
+  -H "Content-Type: application/json" -d '{"force":true}' --max-time 180 2>/dev/null)
+[ -n "$RCODE" ] || RCODE=000
+log "refresh 返回 HTTP=$RCODE，开始等待内容真正生效（最多 6 分钟）"
+
+# 内容级验证：确认 AGH 加载的已是这一版，而不是旧的 750 万。
+#   A 缓存首行与上传文件一致（首行含本轮唯一时间戳，便宜且最准）
+#   B 缓存文件 md5 与上传文件一致（每 5 轮算一次）
+#   C last_updated 已刷新、条数达标、且缓存文件本轮被重写（兜底）
+CNT=0; OK=0; HOW=""; DNS=FAIL; ALIVE=inactive; ID=""; FRESH=0
+for i in $(seq 1 120); do
   sleep 3
-  CNT=$(get_count); DNS=$(get_dns); ALIVE=$(systemctl is-active adguardhome)
-  CNT=${CNT:-0}
-  if [ "$CNT" -ge 7400000 ] && [ "$ALIVE" = "active" ]; then
-    log "第${i}次轮询就绪: 规则=$CNT DNS=$DNS 服务=$ALIVE"
-    break
+  DNS=$(get_dns); ALIVE=$(systemctl is-active adguardhome 2>/dev/null)
+  [ -n "$ALIVE" ] || ALIVE=unknown
+  INFO=$(agh_filter_info "$START_TS")
+  ID=${INFO%%|*}
+  REST=${INFO#*|}
+  CNT=${REST%%|*}; CNT=${CNT:-0}
+  FRESH=${REST##*|}; FRESH=${FRESH:-0}
+  if [ "$CNT" = "0" ]; then CNT=$(get_count); CNT=${CNT:-0}; fi
+
+  if [ "$ALIVE" = "active" ] && [ -n "$ID" ] && [ -f "$FDIR/$ID.txt" ]; then
+    CH=$(head -1 "$FDIR/$ID.txt" 2>/dev/null)
+    if [ -n "$UP_HEAD" ] && [ "$CH" = "$UP_HEAD" ]; then
+      OK=1; HOW="缓存首行时间戳一致"; break
+    fi
+    if [ "$FRESH" = "1" ] && [ $((i % 5)) -eq 0 ]; then
+      CM=$(md5sum "$FDIR/$ID.txt" 2>/dev/null | awk '{print $1}')
+      if [ -n "$UP_MD5" ] && [ "$CM" = "$UP_MD5" ]; then
+        OK=1; HOW="缓存md5一致"; break
+      fi
+    fi
+  fi
+  if [ "$ALIVE" = "active" ] && [ "$FRESH" = "1" ] && [ "$CNT" -ge "$THRESH" ] \
+     && [ -n "$ID" ] && [ -f "$FDIR/$ID.txt" ]; then
+    MT=$(stat -c %Y "$FDIR/$ID.txt" 2>/dev/null || echo 0)
+    if [ "$MT" -ge "$START_TS" ]; then OK=1; HOW="缓存文件已重写+条数达标"; break; fi
   fi
 done
-log "验证: 规则=$CNT DNS=$DNS 服务=$ALIVE"
+ELAPSED=$(( $(date +%s) - START_TS ))
+log "验证: 规则=$CNT DNS=$DNS 服务=$ALIVE 结果=$HOW 耗时=${ELAPSED}s"
 
-if [ "$CNT" -ge 7400000 ] && [ "$ALIVE" = "active" ]; then
+if [ "$OK" = "1" ]; then
   echo "$TS" > "$LAST"
   rm -f "$SITE.baksync"
-  log "=== 同步成功，与项目一致 (ts=$TS, 热刷新零中断) ==="
+  log "=== 同步成功，已确认内容生效 ($HOW, ts=$TS, 热刷新零中断) ==="
 else
+  if [ "$ALIVE" = "active" ] && [ "$CNT" -ge "$THRESH" ]; then
+    # 文件校验通过、服务正常、条数达标，只是未确认换成新内容。回滚会把已校验
+    # 通过的新文件换回旧的，状态更乱；保留新文件，下次 refresh 会加载。
+    rm -f "$SITE.baksync"
+    log "=== 警告: 文件已替换且条数达标($CNT)，但 ${ELAPSED}s 内未能确认内容生效 (refresh HTTP=$RCODE)，保留新文件等待下次 refresh ==="
+    exit 0
+  fi
   if [ -f "$GOLD" ]; then
     atomic_replace "$GOLD" "$SITE" || log "回滚替换失败，需人工介入"
   else
@@ -147,6 +219,6 @@ else
   fi
   curl -s -u "$AGH_AUTH" -X POST http://127.0.0.1:3000/control/filtering/refresh \
     -H "Content-Type: application/json" -d '{"force":true}' --max-time 180 >/dev/null 2>&1
-  log "=== 验证失败，已从黄金备份回滚并热刷新恢复 ==="
+  log "=== 验证失败，已从黄金备份回滚并热刷新恢复 (规则=$CNT 服务=$ALIVE refresh HTTP=$RCODE) ==="
   exit 1
 fi
