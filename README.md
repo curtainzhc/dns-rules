@@ -13,7 +13,7 @@
 | 特点 | 说明 |
 |---|---|
 | 全自动 | GitHub Actions 每 4 小时无人值守更新，不依赖任何本地设备，源站更新后自动同步 |
-| 四档输出 | 全量（约 1188 万条，母集）+ 白名单（独立订阅，配全量用）+ 750 万精简 + 50 万轻量 |
+| 四档输出 | 全量（约 1200 万条，母集）+ 白名单（独立订阅，配全量用）+ 750 万精简 + 50 万轻量 |
 | 持续合并 | 90 个源去重合成一个池；新增源只需改 `urls.txt`，无需动脚本 |
 | 价值精选 | 精简版每次从全量按价值重切，高价值优先进，总数恒定不硬截断 |
 
@@ -30,9 +30,9 @@ https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/f
 ```
 https://gh-proxy.com/https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules-lite-500k.txt
 ```
-> 轻量版含价值队列前 50 万条 + 54 条强制拦截（广告/HttpDNS），不含白名单。50 万文件走 Release（不入库），故订阅链接用 Release 直链 + gh-proxy 加速。
+> 轻量版含价值队列前 50 万条 + 75 条强制拦截（广告/HttpDNS），不含白名单。50 万文件走 Release（不入库），故订阅链接用 Release 直链 + gh-proxy 加速。
 
-**全量版（约 1188 万条，约 263MB — 仅供 AdGuard Home）：**
+**全量版（约 1200 万条，约 285MB — 仅供 AdGuard Home）：**
 ```
 https://github.com/curtainzhc/dns-rules/releases/download/full-rules/rules.txt
 ```

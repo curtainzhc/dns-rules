@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 data/raw/
+
+# 生成的大文件走 Release，不入库：
+# rules.txt 276MB / rules-lite.txt 166MB / rules-lite-500k.txt 11MB
+# 2026-12-11 审计：rules.txt 曾被 git 跟踪，checkout 白拉 276MB 且无用途
+data/rules.txt
+data/rules-lite*.txt
+data/*.txt.tmp

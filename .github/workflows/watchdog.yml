@@ -18,7 +18,7 @@ concurrency:
 jobs:
   watchdog:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -31,7 +31,9 @@ jobs:
       - name: 检查更新新鲜度
         id: check
         run: |
-          AGE=$(python3 -c "import json,time; print(int(time.time())-json.load(open('data/meta.json'))['updated_ts'])")
+          # meta.json 损坏/缺失时按“过期”处理，避免 json 解析异常让看门狗直接失败
+          AGE=$(python3 -c "import json,time,os;p='data/meta.json';print(int(time.time())-json.load(open(p))['updated_ts'] if os.path.exists(p) else 999999)" 2>/dev/null)
+          AGE=${AGE:-999999}
           echo "距上次更新 $AGE 秒（阈值 18000 秒 = 5 小时）"
           if [ "$AGE" -gt 18000 ]; then
             echo "stale=true" >> "$GITHUB_OUTPUT"
@@ -65,7 +67,14 @@ jobs:
             echo "小文件无变化，跳过提交"
           else
             git commit -m "看门狗补跑 $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            # 与 update.yml 一致：远程有提交时 pull --rebase 后重试，避免整轮中断
+            PUSHED=0
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then PUSHED=1; break; fi
+              echo "第 $i 次 push 失败，5 秒后重试"
+              sleep 5
+            done
+            [ "$PUSHED" = "1" ] || { echo "!! 补跑结果推送失败"; exit 1; }
             echo "补跑结果已提交"
           fi
 
@@ -74,14 +83,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: full-rules
-          name: 规则全集（全量1159万 + 精简版750万）
+          name: 规则全集（全量约1200万 + 精简版750万 + 轻量版50万）
           body: |
-            全量 rules.txt（1159万条）与精简版 rules-lite.txt（750万条）均超 Git 100MB 单文件限制，故走 Release。
-            项目与服务器统一使用精简版 750 万条。
+            全量 rules.txt（约1200万条）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）均超 Git 100MB 单文件限制，故走 Release。
+            项目与服务器统一使用精简版 750 万条；轻量版 50 万条供低配设备订阅。
           files: |
             data/rules.txt
             data/rules-lite.txt
-          keep_standard: false
+            data/rules-lite-500k.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -100,12 +109,21 @@ jobs:
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
 
           echo "=== 推送 meta 与规则文件（直连 scp） ==="
+          # 2026-12-11 审计修复：原用固定 /tmp/push_rules-lite.txt 且无 flock，
+          # 与 pull-release.sh/update.yml 并发时重演“同刻删除临时文件→0 字节假失败”。
+          # 改为带 run_id 的唯一文件名 + flock 串行。
+          UP="/tmp/push_rules-lite.${GITHUB_RUN_ID}.txt"
+          UP500="/tmp/push_rules-lite-500k.${GITHUB_RUN_ID}.txt"
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
             data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
           scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
-            data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:/tmp/push_rules-lite.txt
+            data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:${UP}
+          # 轻量版 50 万也同步（原来补跑只推 750 万，站点 50 万档会长期落后）
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
+            data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:${UP500}
+          $SSH "sudo mv -f ${UP500} /opt/luckdns-site/rules-lite-500k.txt"
           echo "文件已推送"
 
-          echo "=== 触发服务器接收脚本 ==="
-          $SSH 'sudo /opt/luckdns-site/push-receive.sh /tmp/push_rules-lite.txt'
+          echo "=== 触发服务器接收脚本（flock 串行 + 校验/热刷新/回滚） ==="
+          $SSH "sudo flock /var/lock/rules-push.lock /opt/luckdns-site/push-receive.sh ${UP}"
           echo "=== 服务器同步完成 ==="

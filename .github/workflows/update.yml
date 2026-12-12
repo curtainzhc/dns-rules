@@ -1,12 +1,12 @@
 name: 自动更新规则
 
-# 每 4 小时两次触发机会（UTC 第 13/43 分，错开整点防 GitHub 高负载丢弃）
-# 另有 watchdog.yml 每 2 小时看门，超时未更新会自动补跑
+# 每 4 小时一次（UTC 第 13 分，错开整点防 GitHub 高负载丢弃）。
+# 2026-12-11 审计修复：原有两个 cron（13/43）无幂等，每轮都会重复下载 90 源、
+# 重复上传 460MB Release，实际每天跑 12 次。保留一个，失败由 watchdog 5 小时兜底。
 # 也支持在 Actions 页面手动点 Run workflow 立即更新
 on:
   schedule:
     - cron: '13 */4 * * *'
-    - cron: '43 */4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 首次全量：41 源 237MB + 生成 750万×3 + scp 166MB，30 分钟容易不够
+    timeout-minutes: 45
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -64,7 +65,15 @@ jobs:
             echo "小文件无变化，跳过提交"
           else
             git commit -m "自动更新规则 $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            # 2026-12-11 审计修复：原直接 push，远程有手动提交时会被拒，
+            # 整轮随之中断（Release 与服务器都不会更新）。改为 pull --rebase 后重试。
+            PUSHED=0
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then PUSHED=1; break; fi
+              echo "第 $i 次 push 失败，5 秒后重试"
+              sleep 5
+            done
+            [ "$PUSHED" = "1" ] || { echo "!! 小文件推送失败"; exit 1; }
             echo "小文件已更新并提交"
           fi
 
@@ -72,15 +81,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: full-rules
-          name: 规则全集（全量1188万 + 精简版750万 + 轻量版50万）
+          name: 规则全集（全量约1200万 + 精简版750万 + 轻量版50万）
           body: |
-            全量 rules.txt（1188万条）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）均超 Git 单文件限制，故走 Release。
+            全量 rules.txt（约1200万条）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）均超 Git 单文件限制，故走 Release。
             项目与服务器默认使用精简版 750 万条；轻量版 50 万条供低配设备/只想拦主流广告的场景订阅，订阅地址见 README。
           files: |
             data/rules.txt
             data/rules-lite.txt
             data/rules-lite-500k.txt
-          keep_standard: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -104,13 +112,17 @@ jobs:
           # push-receive.sh，两边共用 /tmp/push_rules-lite.txt 时，先完成的一方
           # rm -f 会删掉对方正在用的文件 → 后到者校验到 0 字节 → 假失败。
           UP="/tmp/push_rules-lite.${GITHUB_RUN_ID}.txt"
+          UP500="/tmp/push_rules-lite-500k.${GITHUB_RUN_ID}.txt"
           scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
             data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
           scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
             data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:${UP}
-          # 轻量版50万：只送站点目录供订阅，不参与AGH主规则替换/热刷新
+          # 轻量版50万：只送站点目录供订阅，不参与 AGH 主规则替换/热刷新。
+          # 2026-12-11 审计修复：原来直接 scp 覆盖目标文件，中断会留下半截；
+          # 改为传到临时名再 mv（同分区原子替换）。
           scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
-            data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:/opt/luckdns-site/rules-lite-500k.txt
+            data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:${UP500}
+          $SSH "sudo mv -f ${UP500} /opt/luckdns-site/rules-lite-500k.txt"
           echo "文件已推送 (ts=$TS, up=$UP)"
 
           echo "=== 触发服务器接收脚本（校验+替换订阅源+热刷新验证+回滚，零中断不重启） ==="

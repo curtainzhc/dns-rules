@@ -510,12 +510,28 @@ BLOCK_OVERBLOCK_ROOTS = {
 }
 
 def norm(d): return d.strip().lower().rstrip(".")
-def valid(d): return "." in d and "*" not in d and re_clean.match(d) is not None
+def valid(d):
+    # 2026-12-11 审计修复：纯 IPv4（如 1.0.218.230）不是域名，AGH 无法按 hosts 规则加载。
+    # 原实现会把它当域名收进产物（750 万档实测 937 条无效规则，白占配额）。
+    if re.fullmatch(r'[0-9.]+', d):
+        return False
+    return "." in d and "*" not in d and re_clean.match(d) is not None
 
 def atomic_write(path, content):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(content)
+    os.replace(tmp, path)
+
+def atomic_write_stream(path, header, lines):
+    """流式写：header + 逐行 lines。避免 join 出 276MB 大字符串再复制一份。
+    8GB cgroup 下，原 join 写法峰值 6.8GB 再加复制会直接 OOM（exit 137）。"""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(header)
+        for line in lines:
+            f.write(line)
+            f.write("\n")
     os.replace(tmp, path)
 
 def write_change(meta, old_meta, items):
@@ -614,7 +630,10 @@ AD_FORCE = {
 # 仅放行这 3 个精确域，绝不放 amap.com 父域：
 #   optimus-ads / logs / adashx / adiu 等广告统计子域继续拦截。
 USER_ALLOW = {"restapi.amap.com", "restsdk.amap.com", "store.is.autonavi.com"}
-FORCE_BLOCK = {f"||{d}^" for d in AD_FORCE - USER_ALLOW}
+# 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
+# 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
+# 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
+FORCE_BLOCK |= {f"||{d}^" for d in AD_FORCE - USER_ALLOW}
 # 2026-12-10 17:48 实测误伤（本轮唯一人工剔除项，其余仍全部清空）：
 #   akadns.net —— Akamai CDN 调度根域，广告源收录为 ||akadns.net^。
 #     Apple 大量域名（bag/fpinit/play/init/librarydaap.itunes.apple.com、
@@ -624,10 +643,22 @@ FORCE_BLOCK = {f"||{d}^" for d in AD_FORCE - USER_ALLOW}
 #     只剔整域规则，旗下 ad 类 CNAME 子域仍保留。
 #   ocsp.digicert.com / ocsp.edge.digicert.com —— DigiCert 证书吊销检查（OCSP），
 #     被拦后 iOS TLS 握手卡在证书校验，同样表现为请求挂起。
-BLOCK_OVERBLOCK_ROOTS = {
+# 2026-12-11 审计修复：此处原为 `=`，把上面 45 条整域保护整体覆盖成 30 条，
+# 导致以下保护全部失效、下一轮生成必复发误杀：
+#   turing.captcha.qcloud.com / ins-*.ias.tencent-cloud.net（腾讯验证码，历史真实故障）
+#   newloc.map.n.shifen.com（百度地图定位）、msv6.wosms.cn（联通一键登录）
+#   com.w.kunluncan.com（Apple ID CDN）、odin-signals.apple.com（Apple 诊断）
+# 改为 |= 合并：两处清单取并集，后续新增只增不减。
+BLOCK_OVERBLOCK_ROOTS |= {
     "akadns.net",
     "ocsp.digicert.com",
     "ocsp.edge.digicert.com",
+    # 2026-12-11 审计补充：证书吊销与 Apple 推送根域。
+    # 源里有 ||ocsp.apple.com^ / ||push.apple.com^ 整域规则，拦了会导致
+    # iOS/macOS TLS 握手卡在证书校验、iMessage/邮件/第三方推送延迟或收不到。
+    # 目前仅靠源02白名单显式放行兜底，缺代码级保护，此处补上。
+    "ocsp.apple.com",
+    "push.apple.com",
     # 2026-12-11 高德地图误杀（App 报「设备网络不畅」「没有合适的方案」）：
     #   750 万规则里有一条 ||amap.com^，AdGuard 的 || 语法自动匹配所有子域，
     #   把 restapi.amap.com（路线规划/POI 核心 API）、m5.amap.com（地图瓦片）、
@@ -3090,8 +3121,33 @@ ztgame.com
 # restore=41 roots, conflict=2338 domains
 ALLOW_BAD_ROOTS |= set(_ABR_RESTORE_TXT.split())
 BAD_ALLOW_CONFLICT = set(_CONFLICT_TXT.split())
+# 2026-12-11 审计修复：2338 条冲突清单由自动扫描生成、未经人工审核，
+# 混入了大量"源白名单显式放行 + 黑名单源收录"的正常业务域。这些域一旦从白名单剔除，
+# 就会直接进入全量/750万/50万拦截清单。已实测高德三域（restapi/restsdk/store.is.autonavi）
+# 因此全废；下面这批同属核心功能，按价值分级必进 750 万（多数也进 50 万）：
+#   短信/验证码：code.sms.mob.com、sdkapi.sms.mob.com（Mob 短信验证）、ac.dun.163yun.com（网易易盾）
+#   推送/云服务：access1.tpns.tencent.com（腾讯推送）、api.xmpush*.xiaomi.com（小米推送）、
+#               api.micloud.xiaomi.net / api.g.micloud.xiaomi.net / api.device.xiaomi.net（小米云）
+#   应用商店/金融：app.xiaomi.com、3rdupgrade.pandora.xiaomi.com、api.jr.mi.com
+#   图片/API 网关：3gimg.qq.com（QQ 图片 CDN）、acs.m.taobao.com、acs.youku.com
+#   投屏/IoT：connect-drru.hispace.dbankcloud.cn
+# 处理：从冲突清单中移出，并并入 USER_ALLOW 做最高优先级放行；广告子域仍按黑名单拦截。
+CONFLICT_KEEP = {
+    "code.sms.mob.com", "sdkapi.sms.mob.com",
+    "ac.dun.163yun.com",
+    "access1.tpns.tencent.com",
+    "api.xmpush.xiaomi.com", "api.xmpush.global.xiaomi.com",
+    "api.micloud.xiaomi.net", "api.g.micloud.xiaomi.net", "api.device.xiaomi.net",
+    "app.xiaomi.com", "3rdupgrade.pandora.xiaomi.com", "api.jr.mi.com",
+    "3gimg.qq.com", "acs.m.taobao.com", "acs.youku.com",
+    "connect-drru.hispace.dbankcloud.cn",
+}
+BAD_ALLOW_CONFLICT -= CONFLICT_KEEP
 ALLOW_BAD_ROOTS |= BAD_ALLOW_CONFLICT
-LITE_MUST = set()
+USER_ALLOW |= CONFLICT_KEEP
+# 2026-12-11 审计修复：此处原为 `= set()`，把第 171 行 45 条必保清单清空。
+# 其中 36 条与 AD_FORCE 重合、8 条被父域规则覆盖，仅 bat.bing.com 真正失保；
+# 仍恢复原清单，避免后续调整 AD_FORCE 时再次失守。
 
 def build(fetch_res=None):
     """构建全部产物。fetch_res 为 fetch_all() 的返回，用于写入源健康度。"""
@@ -3133,6 +3189,9 @@ def build(fetch_res=None):
     # 用户反馈「误杀」：最高优先级强制放行，必须放在上面所有剔除之后，
     # 否则会被 ALLOW_BAD_ROOTS / AD_FORCE 反向覆盖。
     allow_set |= USER_ALLOW
+    # 2026-12-11 审计修复：源 02 的 @@ 通配行有重复，原来直接 append 会让
+    # allow.txt 多出 402 行重复（9325 实际 vs 9727 计数）。去重后计数与文件一致。
+    allow_wild = list(dict.fromkeys(allow_wild))
 
     def has_allowed_parent(d):
         parts = d.split(".")
@@ -3238,16 +3297,33 @@ def build(fetch_res=None):
             if ".".join(parts[i:]) in net_domains:
                 del cand[d]; removed += 1; break
 
-    _have = set(cand)
     # 顶置注入强制拦截域：排除用户已反馈误杀（USER_ALLOW）的域，放行优先
+    # 注：不要为判断存在性再建 set(cand)，1190 万条会多吃约 1GB；dict 查找本就是 O(1)
     for _d in sorted(AD_FORCE - USER_ALLOW):
-        if _d not in _have:
+        if _d not in cand:
             cand[_d] = (f"||{_d}^", "广告")
     final_items = list(cand.items())
-    final_rules = sorted(v for d, (v, _) in final_items)
     cat_count = {}
     for d, (v, c) in final_items:
         cat_count[c] = cat_count.get(c, 0) + 1
+    final_rules = sorted(v for d, (v, _) in final_items)
+
+    ts = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
+    # 全量版纯拦截：不再内置白名单，白名单由独立的 allow.txt 提供，
+    # 订阅时需与 rules.txt 同时导入（AGH 中 allow.txt 优先级最高）。
+    # 2026-12-11 审计修复：原写法 header + "\n".join(全部规则) 会再复制一份 276MB
+    # 大字符串，峰值 6.8GB 再叠加复制直接触发 8GB cgroup OOM（实测 exit 137）。
+    # 改为流式逐行写，写完立即释放 final_rules（约 1GB）再做精简版。
+    atomic_write_stream(
+        os.path.join(DATA, "rules.txt"),
+        (f"! 全量订阅规则 | 更新于 {ts}\n"
+         f"! 纯拦截 {len(final_rules):,} 条 | 不含白名单，请同时订阅 allow.txt\n"
+         + "! " + "=" * 58 + "\n\n"),
+        final_rules)
+    del final_rules
+    # 释放候选字典的哈希表（约 1GB）；final_items 已持有全部 key/value 引用，
+    # 后续精简版构建只读 final_items，不再需要 cand。
+    del cand; gc.collect()
 
     # 精简版：纯拦截 LITE_TOTAL 条（不含白名单）。
     # 一律按价值过滤，不按类别做硬剔除：
@@ -3256,7 +3332,6 @@ def build(fetch_res=None):
     # 类别只作标注，不参与筛选；赌博源价值3，与威胁情报/综合hosts同级，按价值自然参与。
     # 成人内容无独立源订阅，天然不拦截。
     # 按价值分桶取（等价全量排序后取前 N，但避免一次对千万条做 sorted，显著降内存）
-    n_allow = len(allow_set) + len(allow_wild)
     lite_buckets = {}
     for kv in final_items:
         lvl = 0 if kv[0] in LITE_MUST else LITE_VALUE.get(src_of.get(kv[0]), 3)
@@ -3267,6 +3342,8 @@ def build(fetch_res=None):
         if len(lite_items) >= LITE_TOTAL:
             break
     del lite_buckets; gc.collect()
+    # src_of 只在按价值分桶时用到，之后释放（约 1GB）
+    del src_of; gc.collect()
     lite_items = lite_items[:LITE_TOTAL]
     # 递补说明（不可破坏此顺序）：
     #   USER_ALLOW（误杀放行）在 add() 阶段就已排除，不在 final_items 里，
@@ -3275,47 +3352,59 @@ def build(fetch_res=None):
     #   严禁改成"先取满 LITE_TOTAL 再删放行域"，那样总数必然变少。
     # 强制补充拦截：置顶加入，尾部等量移除，总数保持 LITE_TOTAL 不变
     force_list = sorted(FORCE_BLOCK)
-    force_set = set(force_list)
+    # 2026-12-11 审计修复：同一域可能以 hosts 格式 `0.0.0.0 d` 存在于 lite_items，
+    # 只按 `||d^` 过滤会漏掉，导致同域两种格式并存、白占配额（750 万档实测 14 条）。
+    _force_doms = {v[2:-1] for v in force_list if v.startswith("||") and v.endswith("^")}
+    force_set = set(force_list) | {f"0.0.0.0 {d}" for d in _force_doms}
     base_lite = sorted(v for d, (v, _) in lite_items if v not in force_set)
     lite_rules = force_list + base_lite
     lite_rules = lite_rules[:LITE_TOTAL]   # 尾部被挤掉等量条数，总数恒定
     lite_cat = {}
+    # 注意：不要在这里 {d for d,_ in lite_items} 建 750 万字符串的 set，
+    # 那会在峰值上再加 1GB，直接把 8GB cgroup 撑爆（实测 exit 137）。
+    # 只记录 123 个强制域是否出现过，内存可忽略。
+    _force_seen = set()
     for d, (v, c) in lite_items:
         lite_cat[c] = lite_cat.get(c, 0) + 1
+        if d in _force_doms:
+            _force_seen.add(d)
+    # 强制注入中原本不在价值队列里的域，统一计入「广告」，避免元数据漏计
+    if len(_force_seen) < len(_force_doms):
+        lite_cat["广告"] = lite_cat.get("广告", 0) + (len(_force_doms) - len(_force_seen))
 
     # 轻量档 50 万：复用同一价值队列的前 50 万条（价值最高），
-    # 同样把 FORCE_BLOCK 54 条置顶并尾部等量移除，总数恒定 50 万。
+    # 同样把 FORCE_BLOCK 置顶并尾部等量移除，总数恒定 50 万。
     # lite_items 已按价值分级排序，取前 50 万即高价值优先；不含白名单。
     items_500k = lite_items[:LITE_500K_TOTAL]
     base_500k = sorted(v for d, (v, _) in items_500k if v not in force_set)
     lite_500k_rules = force_list + base_500k
     lite_500k_rules = lite_500k_rules[:LITE_500K_TOTAL]
 
-    ts = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())
-    # 全量版纯拦截：不再内置白名单，白名单由独立的 allow.txt 提供，
-    # 订阅时需与 rules.txt 同时导入（AGH 中 allow.txt 优先级最高）。
-    rule_text = (f"! 全量订阅规则 | 更新于 {ts}\n"
-                 f"! 纯拦截 {len(final_rules):,} 条 | 不含白名单，请同时订阅 allow.txt\n"
-                 + "! " + "=" * 58 + "\n\n" + "\n".join(final_rules) + "\n")
+    atomic_write_stream(
+        os.path.join(DATA, "rules-lite.txt"),
+        (f"! 精简版订阅规则 | 更新于 {ts}\n"
+         f"! 纯拦截 {len(lite_rules):,} 条 | 不含白名单 | 高价值优先\n"
+         + "! " + "=" * 58 + "\n\n"),
+        lite_rules)
+    atomic_write_stream(
+        os.path.join(DATA, "rules-lite-500k.txt"),
+        (f"! 轻量版订阅规则（50万）| 更新于 {ts}\n"
+         f"! 纯拦截 {len(lite_500k_rules):,} 条 | 不含白名单 | 价值队列前50万+强制拦截\n"
+         + "! " + "=" * 58 + "\n\n"),
+        lite_500k_rules)
+    del lite_rules, lite_500k_rules, base_lite, base_500k, items_500k
+
     allow_text = (f"! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高\n"
                   f"! 纯域名 {len(allow_set)} + 通配符 {len(allow_wild)} | 其中用户误杀放行 {len(USER_ALLOW)} 个\n"
                   + "! " + "=" * 58 + "\n\n"
                   + "\n".join(f"@@||{d}^" for d in sorted(allow_set)) + "\n"
                   + "\n".join(sorted(allow_wild)) + "\n")
-    lite_text = (f"! 精简版订阅规则 | 更新于 {ts}\n"
-                 f"! 纯拦截 {len(lite_rules):,} 条 | 不含白名单 | 高价值优先\n"
-                 + "! " + "=" * 58 + "\n\n" + "\n".join(lite_rules) + "\n")
-    lite_500k_text = (f"! 轻量版订阅规则（50万）| 更新于 {ts}\n"
-                 f"! 纯拦截 {len(lite_500k_rules):,} 条 | 不含白名单 | 价值队列前50万+强制拦截\n"
-                 + "! " + "=" * 58 + "\n\n" + "\n".join(lite_500k_rules) + "\n")
-    atomic_write(os.path.join(DATA, "rules.txt"), rule_text)
-    atomic_write(os.path.join(DATA, "rules-lite.txt"), lite_text)
-    atomic_write(os.path.join(DATA, "rules-lite-500k.txt"), lite_500k_text)
     atomic_write(os.path.join(DATA, "allow.txt"), allow_text)
-    meta = {"updated_at": ts, "updated_ts": int(time.time()), "total": len(final_rules),
-            "lite_total": len(lite_rules), "lite_allow": 0,
-            "lite_sum": len(lite_rules), "lite_cat": lite_cat,
-            "lite_500k_total": len(lite_500k_rules),
+    meta = {"updated_at": ts, "updated_ts": int(time.time()),
+            "total": sum(cat_count.values()),
+            "lite_total": LITE_TOTAL, "lite_allow": 0,
+            "lite_sum": LITE_TOTAL, "lite_cat": lite_cat,
+            "lite_500k_total": LITE_500K_TOTAL,
             "allow": len(allow_set) + len(allow_wild), "removed_sub": removed,
             "cat": cat_count, "per_src": per_src}
 

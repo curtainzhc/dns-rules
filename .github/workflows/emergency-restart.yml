@@ -72,13 +72,38 @@ jobs:
 
           echo "=== [7/8] 服务与控制面 ==="
           $SSH 'systemctl is-active adguardhome'
-          $SSH "curl -s -m 20 -u 'admin:${AGH_PASS}' http://127.0.0.1:3000/control/filtering/status | head -c 500"
+          # 2026-12-11 审计修复：不再用仓库 secret AGH_PASS（与服务器 /etc/luckdns/agh_pass
+          # 可能不同步，曾出现 403 invalid username or password）。直接在服务器本地读密码。
+          $SSH 'curl -s -m 20 -u "admin:$(sudo cat /etc/luckdns/agh_pass 2>/dev/null)" http://127.0.0.1:3000/control/filtering/status | head -c 500'
 
           echo ""
-          echo "=== [8/8] 域名验证（服务器本地 127.0.0.1） ==="
-          for d in tracking.miui.com adv.sec.miui.com snowflake.qq.com rmonitor.qq.com googleads.g.doubleclick.net log.snssdk.com v.gdt.qq.com restapi.amap.com restsdk.amap.com store.is.autonavi.com www.amap.com m5.amap.com optimus-ads.amap.com logs.amap.com baidu.com www.amap.com mp.weixin.qq.com myaccount.google.com paydns.wechatpay.cn; do
+          echo "=== [8/8] 域名验证（服务器本地 127.0.0.1，带断言） ==="
+          # 2026-12-11 审计修复：原来只 echo 不断言，验证失败也显示“全部完成”。
+          # 现在对确定应拦/应放的域做断言，任一不符即 exit 1。
+          FAIL=0
+          check_block(){
+            R=$($SSH "curl -s -m 25 'http://127.0.0.1:8080/api/dnstest?domain=$1'")
+            case "$R" in
+              *0.0.0.0*) echo "  OK 已拦 $1" ;;
+              *) echo "  !! 期望拦截但未拦: $1 -> $R"; FAIL=$((FAIL+1)) ;;
+            esac
+          }
+          check_allow(){
+            R=$($SSH "curl -s -m 25 'http://127.0.0.1:8080/api/dnstest?domain=$1'")
+            case "$R" in
+              *0.0.0.0*) echo "  !! 期望放行但被拦: $1 -> $R"; FAIL=$((FAIL+1)) ;;
+              *) echo "  OK 放行 $1" ;;
+            esac
+          }
+          echo "-- 应拦截（父域在 AD_FORCE 或已从白名单剔除） --"
+          for d in googleads.g.doubleclick.net v.gdt.qq.com rmonitor.qq.com snowflake.qq.com; do check_block "$d"; done
+          echo "-- 应放行（核心功能域） --"
+          for d in www.baidu.com restapi.amap.com restsdk.amap.com store.is.autonavi.com www.amap.com m5.amap.com mp.weixin.qq.com paydns.wechatpay.cn; do check_allow "$d"; done
+          echo "-- 仅记录（是否拦截取决于源价值排序） --"
+          for d in tracking.miui.com adv.sec.miui.com log.snssdk.com myaccount.google.com optimus-ads.amap.com; do
             echo -n "  $d -> "
             $SSH "curl -s -m 25 'http://127.0.0.1:8080/api/dnstest?domain=$d'"
             echo ""
           done
-          echo "=== 全部完成 ==="
+          if [ "$FAIL" -ne 0 ]; then echo "!! $FAIL 项断言失败"; exit 1; fi
+          echo "=== 全部完成，断言通过 ==="
