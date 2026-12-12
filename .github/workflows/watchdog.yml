@@ -119,22 +119,47 @@ jobs:
               || echo "::warning::接收脚本部署失败，沿用服务器现有版本"
           fi
 
-          echo "=== 推送 meta 与规则文件（直连 scp） ==="
-          # 2026-12-11 审计修复：原用固定 /tmp/push_rules-lite.txt 且无 flock，
-          # 与 pull-release.sh/update.yml 并发时重演“同刻删除临时文件→0 字节假失败”。
-          # 改为带 run_id 的唯一文件名 + flock 串行。
+          echo "=== 推送 meta 与规则文件（直连 scp，带超时保护） ==="
+          TS=$(python3 -c "import json;print(json.load(open('data/meta.json'))['updated_ts'])")
+          # 临时文件名必须带 run_id 唯一化：服务器 pull-release.sh 每分钟也会调
+          # push-receive.sh，两边共用 /tmp/push_rules-lite.txt 时，先完成的一方
+          # rm -f 会删掉对方正在用的文件 → 后到者校验到 0 字节 → 假失败。
           UP="/tmp/push_rules-lite.${GITHUB_RUN_ID}.txt"
           UP500="/tmp/push_rules-lite-500k.${GITHUB_RUN_ID}.txt"
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
+          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
             data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=900 \
-            data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:${UP}
-          # 轻量版 50 万也同步（原来补跑只推 750 万，站点 50 万档会长期落后）
-          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=300 \
-            data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:${UP500}
-          $SSH "sudo mv -f ${UP500} /opt/luckdns-site/rules-lite-500k.txt"
-          echo "文件已推送"
 
-          echo "=== 触发服务器接收脚本（flock 串行 + 校验/热刷新/回滚） ==="
-          $SSH "sudo flock /var/lock/rules-push.lock /opt/luckdns-site/push-receive.sh ${UP}"
-          echo "=== 服务器同步完成 ==="
+          # 2026-12-12：167MB 直传曾出现 20 分钟只走 45MB，整轮 run 被拖到取消。
+          # 加总时限 + 死连接探测；超时不再干等，交给服务器 pull-release 从 Release
+          # 自愈（每分钟检查一次，实测 50 秒内完成下载 + 热刷新 + 三重确认）。
+          UPLOAD_OK=0
+          if timeout 480 scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
+               -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+               data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:${UP}; then
+            UPLOAD_OK=1
+            echo "750万规则上传完成"
+          else
+            echo "::warning::scp 上传未在 480 秒内完成，改由服务器 pull-release 从 Release 自愈"
+            $SSH "rm -f ${UP}" || true
+          fi
+
+          # 轻量版 50 万：只送站点目录供订阅，不参与 AGH 主规则替换/热刷新。
+          # 2026-12-11 审计修复：原来直接 scp 覆盖目标文件，中断会留下半截；
+          # 改为传到临时名再 mv（同分区原子替换）。
+          if timeout 180 scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
+               data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:${UP500}; then
+            $SSH "sudo mv -f ${UP500} /opt/luckdns-site/rules-lite-500k.txt" \
+              || echo "::warning::50万档落位失败"
+          else
+            echo "::warning::50万档上传超时，本轮跳过"
+            $SSH "rm -f ${UP500}" || true
+          fi
+          echo "文件已推送 (ts=$TS, up=$UP, upload_ok=$UPLOAD_OK)"
+
+          if [ "$UPLOAD_OK" = "1" ]; then
+            echo "=== 触发服务器接收脚本（flock 串行 + 校验/热刷新/回滚） ==="
+            $SSH "sudo flock /var/lock/rules-push.lock /opt/luckdns-site/push-receive.sh $UP"
+            echo "=== 服务器同步完成 ==="
+          else
+            echo "=== 跳过直推接收，等待服务器 pull-release 自愈 ==="
+          fi
