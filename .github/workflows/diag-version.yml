@@ -25,20 +25,11 @@ jobs:
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
 
-          echo "=== push-receive.sh 指纹 ==="
-          $SSH 'md5sum /opt/luckdns-site/push-receive.sh; wc -l /opt/luckdns-site/push-receive.sh; stat -c "mtime=%y size=%s" /opt/luckdns-site/push-receive.sh'
-          echo "--- 新特征计数（agh_filter_info / 内容级校验）---"
-          $SSH 'grep -c agh_filter_info /opt/luckdns-site/push-receive.sh; grep -c "7400000" /opt/luckdns-site/push-receive.sh'
-          echo "--- log 函数定义 ---"
-          $SSH 'grep -n "^log()" /opt/luckdns-site/push-receive.sh'
-          echo "--- 验证段 ---"
-          $SSH 'grep -n "轮询验证\|内容级\|CDN\|rules_count" /opt/luckdns-site/push-receive.sh | head -10'
-
-          echo "=== luckdns-sync.sh 指纹 ==="
-          $SSH 'md5sum /opt/luckdns-site/luckdns-sync.sh 2>/dev/null; grep -c agh_filter_info /opt/luckdns-site/luckdns-sync.sh 2>/dev/null; crontab -l 2>/dev/null | grep -i luckdns'
-
-          echo "=== 最近推送日志 ==="
-          $SSH 'sudo tail -50 /var/log/rules-push.log 2>&1'
-
-          echo "=== AGH filters 目录 ==="
-          $SSH 'sudo ls -l --time-style=+%F_%T /opt/adguardhome/work/data/filters/ 2>&1 | head -12'
+          echo "===BBC_START==="
+          $SSH 'base64 -w0 /opt/luckdns-site/push-receive.sh'
+          echo ""
+          echo "===BBC_END==="
+          echo "=== pull-release.sh ==="
+          $SSH 'base64 -w0 /opt/luckdns-site/pull-release.sh 2>/dev/null'
+          echo ""
+          echo "===PRE_END==="
