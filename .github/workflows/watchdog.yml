@@ -108,16 +108,22 @@ jobs:
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
 
-          echo "=== 部署接收脚本（语法校验通过才替换，失败不影响本轮） ==="
-          # 2026-12-12：此前仓库里的 push-receive.sh 从未同步到服务器，
-          # 12-09 之后的修复（grep 双值 / 原子替换 / 按 URL 取规则数 / 内容级验证）
-          # 全停留在仓库里，线上一直跑 12-09 版。改为每轮随规则一起部署。
-          if [ -f push-receive.sh ]; then
-            scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
-              push-receive.sh ${SERVER_USER}@${SERVER_IP}:/tmp/push-receive.new \
-              && $SSH 'sudo chmod +x /tmp/push-receive.new && sudo bash -n /tmp/push-receive.new && sudo cp -f /opt/luckdns-site/push-receive.sh /opt/luckdns-site/push-receive.sh.bak && sudo cp -f /tmp/push-receive.new /opt/luckdns-site/.push-receive.new && sudo mv -f /opt/luckdns-site/.push-receive.new /opt/luckdns-site/push-receive.sh && sudo rm -f /tmp/push-receive.new && echo SCRIPT_DEPLOY_OK' \
-              || echo "::warning::接收脚本部署失败，沿用服务器现有版本"
-          fi
+          echo "=== 部署服务器脚本（语法校验通过才替换，失败不影响本轮） ==="
+          # 2026-12-12：这些脚本此前只存在于服务器，仓库改了也从不部署，
+          # 线上因此一直跑 12-09 版。改为每轮随规则一起部署，让仓库成为唯一事实源。
+          # 校验链：scp -> bash -n -> 备份 .bak -> 同目录 mv 原子替换。
+          for f in pull-release.sh verify-blocking.sh health-check.sh backup-conf.sh luckdns-sync.sh push-receive.sh; do
+            [ -f "$f" ] || continue
+            if ! scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
+                 "$f" ${SERVER_USER}@${SERVER_IP}:/tmp/deploy-"$f"; then
+              echo "::warning::$f 上传失败，沿用服务器现有版本"; continue
+            fi
+            if $SSH "sudo chmod +x /tmp/deploy-$f && sudo bash -n /tmp/deploy-$f && { sudo cp -f /opt/luckdns-site/$f /opt/luckdns-site/$f.bak 2>/dev/null || true; } && sudo cp -f /tmp/deploy-$f /opt/luckdns-site/.$f.new && sudo mv -f /opt/luckdns-site/.$f.new /opt/luckdns-site/$f && sudo rm -f /tmp/deploy-$f && echo DEPLOY_OK:$f"; then
+              :
+            else
+              echo "::warning::$f 部署失败（语法或权限），沿用服务器现有版本"
+            fi
+          done
 
           echo "=== 推送 meta 与规则文件（直连 scp，带超时保护） ==="
           TS=$(python3 -c "import json;print(json.load(open('data/meta.json'))['updated_ts'])")
