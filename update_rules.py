@@ -205,6 +205,10 @@ ALLOW_BAD_ROOTS |= {
     # 从白名单集合移除，使黑名单源收录正常进入规则。仅修纯上报域；qzonestyle.gtimg.cn
     # (QQ空间静态资源)暂不处理，避免误伤。置顶注入+尾部等量移除机制保持总数恒定。
     "rmonitor.qq.com","snowflake.qq.com",
+    # 2026-12-12 审计：白名单源把国家级公共后缀与营销云根域写成 @@ 放行，
+    # 导致旗下整片子域规则被"白名单优先"丢弃（实测 co.kr 一个就丢 4,224 条）。
+    # 国家级后缀绝不能被单个白名单条目整体放行。
+    "co.kr","exacttarget.com","qualtrics.com",
 }
 
 os.makedirs(RAW, exist_ok=True)
@@ -650,6 +654,14 @@ FORCE_BLOCK |= {f"||{d}^" for d in AD_FORCE - USER_ALLOW}
 #   com.w.kunluncan.com（Apple ID CDN）、odin-signals.apple.com（Apple 诊断）
 # 改为 |= 合并：两处清单取并集，后续新增只增不减。
 BLOCK_OVERBLOCK_ROOTS |= {
+    # 2026-12-12 审计：co.kr 是韩国国家级公共后缀，exacttarget/qualtrics 是
+    # 营销云/问卷平台的公司根域。它们必须同时做两件事：
+    #   1) 进 ALLOW_BAD_ROOTS —— 不能整片放行（否则旗下广告子域规则全被丢弃）
+    #   2) 进本清单 —— 不能整域拦截（||co.kr^ 会让所有韩国站点无法解析）
+    # 两边都做，才能只保留具体子域规则、放行正常站点。缺一边都会出事。
+    "co.kr",
+    "exacttarget.com",
+    "qualtrics.com",
     "akadns.net",
     "ocsp.digicert.com",
     "ocsp.edge.digicert.com",
@@ -3218,6 +3230,12 @@ def build(fetch_res=None):
     NUM_VALUE = [(int(n), n, LITE_VALUE.get(n, 3)) for n in sorted(items)]  # (int编号, 字符串编号, 价值)
     per_src = {}
     def add(d, outfmt, cat, num):
+        # 2026-12-12 审计结论（勿改）：曾尝试把同域的 hosts 格式升级为 `||d^`
+        # 以覆盖子域，但源里存在大量「误收整域」，升级会把它们放大成灾难——
+        # 实测 ||googleapis.com^ / ||youtube.com^ / ||akamaitechnologies.com^ /
+        # ||firebaseio.com^ 均来自源误收，升级后 Google API、YouTube、Akamai CDN、
+        # Firebase 整域不可用。故保持「首次出现格式优先」，严禁全局升级。
+        # 确实需要某域覆盖子域时，把它显式加进 AD_FORCE，逐条评估。
         m = bit(num)
         src_mask[d] = src_mask.get(d, 0) | m
         # 整域误伤保护：剔除 CDN 根域 + 国民级App主域的粗暴整域拦截
