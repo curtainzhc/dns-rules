@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-12 10:41",
+  "time": "2026-12-12 10:57",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12173881,
-    "old": 12173832,
-    "delta": 49
+    "new": 12173883,
+    "old": 12173881,
+    "delta": 2
   },
   "lite": {
     "new": 7500000,
@@ -19,18 +19,11 @@
   },
   "src_changed": [
     {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 44,
-      "new": 83,
-      "delta": 39
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 3,
-      "new": 13,
-      "delta": 10
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 0,
+      "new": 2,
+      "delta": 2
     }
   ]
 }
