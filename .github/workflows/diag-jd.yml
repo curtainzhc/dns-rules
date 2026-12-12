@@ -11,7 +11,7 @@ jobs:
       - name: 抓京东相关DNS查询(只读)
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
-          SERVER_USER: ${{ secrets.SERVER_USER }
+          SERVER_USER: ${{ secrets.SERVER_USER }}
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
           set -uo pipefail
