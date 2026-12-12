@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-12 10:57",
+  "time": "2026-12-12 11:23",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12173883,
-    "old": 12173881,
-    "delta": 2
+    "new": 12177016,
+    "old": 12173883,
+    "delta": 3133
   },
   "lite": {
     "new": 7500000,
@@ -19,11 +19,95 @@
   },
   "src_changed": [
     {
+      "num": "21",
+      "name": "hagezi-tif",
+      "old": 747770,
+      "new": 749734,
+      "delta": 1964
+    },
+    {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 9131628,
+      "new": 9133155,
+      "delta": 1527
+    },
+    {
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 690,
+      "new": 351,
+      "delta": -339
+    },
+    {
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 83,
+      "new": 35,
+      "delta": -48
+    },
+    {
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 690351,
+      "new": 690397,
+      "delta": 46
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 497627,
+      "new": 497623,
+      "delta": -4
+    },
+    {
+      "num": "67",
+      "name": "Phishing-PhishTank",
+      "old": 50,
+      "new": 48,
+      "delta": -2
+    },
+    {
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 45445,
+      "new": 45447,
+      "delta": 2
+    },
+    {
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589856,
+      "new": 589854,
+      "delta": -2
+    },
+    {
+      "num": "77",
+      "name": "ShadowWhisperer-Malware",
+      "old": 3445,
+      "new": 3443,
+      "delta": -2
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 16,
+      "new": 15,
+      "delta": -1
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 37340,
+      "new": 37339,
+      "delta": -1
+    },
+    {
       "num": "42",
       "name": "EasyList-China",
-      "old": 0,
-      "new": 2,
-      "delta": 2
+      "old": 2,
+      "new": 3,
+      "delta": 1
     }
   ]
 }
