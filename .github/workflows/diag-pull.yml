@@ -1,0 +1,33 @@
+name: diag-pull
+
+# 临时只读诊断：导出服务器上 pull-release.sh 的真实内容。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 导出 pull-release.sh
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+
+          echo "=== 文件信息 ==="
+          $SSH 'ls -l /opt/luckdns-site/pull-release.sh; wc -l /opt/luckdns-site/pull-release.sh; md5sum /opt/luckdns-site/pull-release.sh' || true
+          echo "=== 内容开始 ==="
+          $SSH 'sudo cat /opt/luckdns-site/pull-release.sh' || true
+          echo "=== 内容结束 ==="
+          echo "=== crontab ==="
+          $SSH 'crontab -l 2>/dev/null | grep -v "^#"' || true
