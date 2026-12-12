@@ -1,41 +1,33 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9191 + 通配符 557 | 其中用户误杀放行 3 个
+! 纯域名 9195 + 通配符 521 | 其中用户误杀放行 19 个
 ! ==========================================================
 
 @@||000714.xyz^
 @@||0115765.com^
 @@||011st.com^
 @@||0mniscient.github.io^
-@@||1.1.1.1^
 @@||10.com.au^
 @@||10010.cn^
 @@||10010.com^
 @@||1001trackstats.com^
 @@||10086.cn^
 @@||101soundboards.com^
-@@||109.236.92.205^
 @@||10drives.com^
 @@||10play.com.au^
 @@||10short.pro^
-@@||111.75.255.103^
 @@||113.com.tw^
-@@||115.28.114.149^
 @@||1188lv.adocean.pl^
 @@||11bit.co.in^
 @@||11street.my^
-@@||120.132.57.41^
 @@||12306.cn^
 @@||123link.biz^
 @@||123link.pw^
 @@||123multihub.one^
 @@||126.net^
-@@||127.0.0.1^
 @@||159i.com^
 @@||16668tu.com^
-@@||173.249.49.204^
 @@||177mh.com^
 @@||17u.cn^
-@@||182.150.59.104^
 @@||189.cn^
 @@||18comic.org^
 @@||18comic.vip^
@@ -53,8 +45,6 @@
 @@||1trackapp.com^
 @@||2018x.bid^
 @@||20minutos.es^
-@@||210.40.130.91^
-@@||217.16.188.246^
 @@||22.do^
 @@||24playerhd.com^
 @@||24u.jp^
@@ -80,7 +70,9 @@
 @@||3dzip.org^
 @@||3g.163.com^
 @@||3g.ali213.net^
+@@||3gimg.qq.com^
 @@||3gmfw.cn^
+@@||3rdupgrade.pandora.xiaomi.com^
 @@||3voor12.vpro.nl^
 @@||423down.com^
 @@||4399sj.com^
@@ -116,7 +108,6 @@
 @@||5qidgde.com^
 @@||6play-users.6play.fr^
 @@||720static.com^
-@@||77.91.202.130^
 @@||7m.cn^
 @@||7plus.com.au^
 @@||7sim.net^
@@ -132,7 +123,6 @@
 @@||9140657.fls.doubleclick.net^
 @@||91haoka.cn^
 @@||91wii.com^
-@@||93.174.95.29^
 @@||930mh.com^
 @@||943thex.com^
 @@||95306.cn^
@@ -186,12 +176,14 @@
 @@||absciss.algonoew.online^
 @@||abstream.to^
 @@||abv-p.com^
+@@||ac.dun.163yun.com^
 @@||ac.ebis.ne.jp^
 @@||ac.kr^
 @@||ac.namu.la^
 @@||acapellas.eu^
 @@||accelcdn.com^
 @@||access.worldpay.com^
+@@||access1.tpns.tencent.com^
 @@||account.adobe.com^
 @@||account.agiso.com^
 @@||account.apple.com^
@@ -236,6 +228,8 @@
 @@||acs-m.daraz.com.bd^
 @@||acs-m.daraz.pk^
 @@||acs.m.goofish.com^
+@@||acs.m.taobao.com^
+@@||acs.youku.com^
 @@||acstatic-dun.126.net^
 @@||act-webstatic.hoyoverse.com^
 @@||act.hoyoverse.com^
@@ -668,6 +662,7 @@
 @@||api.coolapk1s.com^
 @@||api.crashguard.me^
 @@||api.dangbei.com^
+@@||api.device.xiaomi.net^
 @@||api.dmcdn.net^
 @@||api.docodoco.jp^
 @@||api.dropboxapi.com^
@@ -682,6 +677,7 @@
 @@||api.foodthinkers.com^
 @@||api.fpadserver.com^
 @@||api.friends.ponta.jp^
+@@||api.g.micloud.xiaomi.net^
 @@||api.geetest.com^
 @@||api.getgrover.com^
 @@||api.github.com^
@@ -697,6 +693,7 @@
 @@||api.its-mo.com^
 @@||api.jdl.cn^
 @@||api.jdl.com^
+@@||api.jr.mi.com^
 @@||api.live.bilibili.com^
 @@||api.m.jd.com^
 @@||api.magene.cn^
@@ -707,6 +704,7 @@
 @@||api.mercari.jp^
 @@||api.mghubcdn.com^
 @@||api.mi-img.com^
+@@||api.micloud.xiaomi.net^
 @@||api.minecraftservices.com^
 @@||api.miui.security.xiaomi.com^
 @@||api.miwifi.com^
@@ -780,6 +778,8 @@
 @@||api.wehype.com^
 @@||api.x.com^
 @@||api.ximalaya.com^
+@@||api.xmpush.global.xiaomi.com^
+@@||api.xmpush.xiaomi.com^
 @@||api.youku.com^
 @@||api.youla.io^
 @@||api.zeeg.me^
@@ -849,6 +849,7 @@
 @@||app.toutiao.com^
 @@||app.typetopia.com^
 @@||app.veggly.net^
+@@||app.xiaomi.com^
 @@||app.zhuanzhuan.com^
 @@||app.zoom.us^
 @@||app2.putgate.org^
@@ -1943,6 +1944,7 @@
 @@||cobachpl8.milaulas.com^
 @@||cocomanga.com^
 @@||codare.fun^
+@@||code.sms.mob.com^
 @@||codeberg.org^
 @@||codec.kyiv.ua^
 @@||codehelppro.com^
@@ -2001,6 +2003,7 @@
 @@||configuration.apple.com^
 @@||configurator.porsche.com^
 @@||connect-drcn.hispace.hicloud.com^
+@@||connect-drru.hispace.dbankcloud.cn^
 @@||connect.intl.rom.miui.com^
 @@||connect.mobage.jp^
 @@||connect.rom.miui.com^
@@ -6852,6 +6855,7 @@
 @@||sdk.live.360.cn^
 @@||sdk.mihoyo.com^
 @@||sdk.xyapi.game.qq.com^
+@@||sdkapi.sms.mob.com^
 @@||sdltutorials.com^
 @@||sdn-global-audio-adswizz-cache.3qsdn.com^
 @@||sdn.cz^
@@ -9303,19 +9307,13 @@
 @@||ak4ar.*^$generichide
 @@||ak4eg.*^$generichide
 @@||aliexpress.*^$cookie=/^_ga_/
-@@||aliexpress.*^$cookie=/^_ga_/
 @@||amazon.*/*/dp$stealth=useragent
 @@||amazon.*/*autoplay$stealth=useragent
 @@||amazon.*/gp/r.html?
-@@||amazon.*/gp/r.html?
 @@||amazon.*/gp/r.html?C=
 @@||amazon.*/s?*&ref=*&tag=
-@@||amazon.*/s?*&ref=*&tag=
-@@||analytics-*.clickdimensions.com/*/pages/*.html$subdocument,domain=nhs.uk
 @@||analytics-*.clickdimensions.com/*/pages/*.html$subdocument,domain=nhs.uk
 @@||analytics-*.clickdimensions.com/*/pages/*.html$subdocument,domain=techuk.org
-@@||analytics-*.clickdimensions.com/*/pages/*.html$subdocument,domain=techuk.org
-@@||analytics-*.clickdimensions.com/forms/$subdocument,domain=nhs.uk|clickdimensions.com
 @@||analytics-*.clickdimensions.com/forms/$subdocument,domain=nhs.uk|clickdimensions.com
 @@||androidtvbox-*.netdna-ssl.com/wp-content/themes/jannah/assets/js/ad.js$domain=androidtvbox.eu
 @@||androidtvbox-*.netdna-ssl.com/wp-content/uploads/siteground-optimizer-assets/adning_dummy_advertising.min.js$domain=androidtvbox.eu
@@ -9345,7 +9343,6 @@
 @@||api.mapy.*/maptiles/$stealth=referrer
 @@||app.titsx.com*/search$domain=porn-plus.com
 @@||asia-*.inside-graph.com^$domain=lenovo.com
-@@||asia-*.inside-graph.com^$domain=lenovo.com
 @@||ask4movie.*^$generichide
 @@||asset*.coupangcdn.com^$stealth=referrer
 @@||asset*.coupangcdn.com^$stealth=referrer,domain=coupang.com
@@ -9359,7 +9356,6 @@
 @@||b24-*.bitrix24.ru^$xmlhttprequest,elemhide,jsinject,extension
 @@||bath*.*/watch/*.m3u8$stealth=referrer
 @@||bath*.*/watch/*/keys/*.key$stealth=referrer
-@@||bc.geocities.*/not_found/
 @@||bc.geocities.*/not_found/
 @@||bcicl.*.evergage.com^|
 @@||bgp.video-upload-v*.lf.bytelb.net^
@@ -9389,16 +9385,13 @@
 @@||cdn*.pw/stream2/cdn-*/index.m3u8$stealth=ip|referrer
 @@||cdn*.vb*rexhammond.pw/stream*/cdn*$stealth=ip
 @@||cdn-*.convertexperiments.com/js^$domain=xda-developers.com
-@@||cdn-*.convertexperiments.com/js^$domain=xda-developers.com
 @@||cdn-*.pixel-sus-4k-image.com/stream/$stealth=referrer
 @@||cdn-msp*.18comic*.*^
 @@||cdn-msp*.18comic.*^
 @@||cdn.*.exponea.com/production*/consent?$subdocument,domain=proffsmagasinet.se|staypro.*
-@@||cdn.*.exponea.com/production*/consent?$subdocument,domain=proffsmagasinet.se|staypro.*
 @@||cdn.anilife.*/assets/img/cover/$domain=anilife.*,stealth=referrer
 @@||cdn.bg-gledai.*/embed.php$generichide
 @@||cdn.gledaitv.*/embed.php$generichide
-@@||cdn.retailrocket.*/*/tracking.js$domain=ozerki.ru
 @@||cdn.retailrocket.*/*/tracking.js$domain=ozerki.ru
 @@||cdn.tv*.eu^$stealth
 @@||cdn.us*.exponea.com^|
@@ -9411,8 +9404,6 @@
 @@||cdnvideo*.shop^$stealth=referrer
 @@||cfnode*.xyz/*.php?url=$stealth=referrer,domain=libvio.me|libvio.fun|libvio.cc
 @@||cl*.k5a.io^$script,xmlhttprequest,domain=finansavisen.no
-@@||cl*.k5a.io^$script,xmlhttprequest,domain=finansavisen.no
-@@||cl-*.k5a.io/*.js^$domain=tv2.no
 @@||cl-*.k5a.io/*.js^$domain=tv2.no
 @@||click*.experian.com^
 @@||click*.taobao.com^
@@ -9440,11 +9431,8 @@
 @@||d*.music.126.net^
 @@||d*.static.yximgs.com^
 @@||data-*.faz.net^$domain=m.faz.net
-@@||data-*.faz.net^$domain=m.faz.net
-@@||data-*.herz-fuer-tiere.de/*/bootstrap/loader.js$domain=herz-fuer-tiere.de
 @@||data-*.herz-fuer-tiere.de/*/bootstrap/loader.js$domain=herz-fuer-tiere.de
 @@||data-*.herz-fuer-tiere.de^|
-@@||data-*.rtl.de/iomm/latest/bootstrap/stub.js$domain=rtl.de
 @@||data-*.rtl.de/iomm/latest/bootstrap/stub.js$domain=rtl.de
 @@||data.mistat.*xiaomi.com^
 @@||data.sec*.miui.com^
@@ -9484,7 +9472,6 @@
 @@||google.*/images/icons/product/adsense-
 @@||google.*/imgres?
 @@||google.*/mapmaker/gen_204?$subdocument,xmlhttprequest
-@@||google.*/mapmaker/gen_204?$subdocument,xmlhttprequest
 @@||googleads.*.doubleclick.net/pagead/ads?client=$domain=pherotruth.com
 @@||gtm.idealo.*/gtm.js?$domain=idealo.at|idealo.co.uk|idealo.de|idealo.es|idealo.fr|idealo.it
 @@||gumtree.com*/p-post-ad*.html
@@ -9507,7 +9494,6 @@
 @@||img*.funshion.com^
 @@||img*.japanreader.com/uploads/$stealth=referrer,domain=lectortmo.com
 @@||img*.kachelmannwetter.com/images/$domain=meteologix.com
-@@||img*.kangaroobro.com/images/$image,domain=leyuman.com
 @@||img*.kangaroobro.com/images/$image,domain=leyuman.com
 @@||img*.kangaroobro.com/images/$stealth=referrer,image,domain=leyuman.com
 @@||img*.kuwo.cn^
@@ -9546,17 +9532,14 @@
 @@||lmjvideocdn.*-cdn.net/*.mp4?hash=$stealth=referrer,domain=letmejerk.com
 @@||lootlinks.*/js/prebid-ads.js
 @@||lprs*.fr/assets/js/lib/squid/smarttag.js$domain=leparisien.fr
-@@||lprs*.fr/assets/js/lib/squid/smarttag.js$domain=leparisien.fr
 @@||luna.amazon.*/game$stealth=webrtc
 @@||m.rp5.*/mobile/scripts/adblocker.js$domain=m.rp5.ru|m.rp5.by|m.rp5.kz|rp5.md
 @@||m.rp5.*/mobile/scripts/adtop.js$domain=m.rp5.ru|m.rp5.by|m.rp5.kz|rp5.md
 @@||ma*-normal-lf.zijieapi.com^
 @@||mangadex.*/images^
 @@||maps.google.*/gen_204?$xmlhttprequest
-@@||maps.google.*/gen_204?$xmlhttprequest
 @@||mc.*.exacttarget.com^|
 @@||media.foundit.*/trex/public/theme_3/dist/js/userTracking.js$script,~third-party
-@@||media.ticketmaster.*/click_track.js
 @@||media.ticketmaster.*/click_track.js
 @@||megacloud.*/embed-$stealth=referrer
 @@||megaplay.*/stream/$subdocument,stealth=referrer
@@ -9575,7 +9558,6 @@
 @@||ntcdntempv*.com/data/images/$stealth=referrer
 @@||ntv*.akamaized.net/*.m3u8$stealth
 @@||nvidia.*/drivers/results/$stealth=3p-auth
-@@||olx.*/static/*/js/xgemius.js$domain=olx.kz|olx.ua|olx.pl
 @@||olx.*/static/*/js/xgemius.js$domain=olx.kz|olx.ua|olx.pl
 @@||optout*.*^$domain=privacy.aol.com
 @@||p**-ppx.byteimg.com^
@@ -9596,17 +9578,13 @@
 @@||p*.toutiaoimg.com^
 @@||pcva*.manifest.auditude.com/auditude/live/live$domain=adultswim.com
 @@||pcworldcommunication.*.sc.omtrdc.net/b/ss/
-@@||pcworldcommunication.*.sc.omtrdc.net/b/ss/
-@@||per*.segmentify.com^$app=com.carrefoursa.ecommerce
 @@||per*.segmentify.com^$app=com.carrefoursa.ecommerce
 @@||per*.segmentify.com^$domain=gratis.com
-@@||per*.segmentify.com^$domain=mediamarkt.com.tr
 @@||per*.segmentify.com^$domain=mediamarkt.com.tr
 @@||pic*.40017.cn^
 @@||pic*.cdncl.net^$stealth=referrer,domain=cowlevel.net
 @@||pic*.iqiyipic.com^
 @@||pic*.zhimg.com^
-@@||play.*.com/vendor/VisitorAPI.js$domain=play.aetv.com|play.mylifetime.com
 @@||play.*.com/vendor/VisitorAPI.js$domain=play.aetv.com|play.mylifetime.com
 @@||player*.cinestream.bid^$stealth=referrer
 @@||pornhub.*/*?*&ajax=$xmlhttprequest
@@ -9618,7 +9596,6 @@
 @@||postfiles*.naver.net^$stealth=referrer
 @@||profile*.se.360.cn^
 @@||punakong.com:*/Cloud/Down/$stealth=referrer,domain=zxzj.*
-@@||qoe-*.yottaa.net/*/configure.rapid.js$domain=northerntool.com
 @@||qoe-*.yottaa.net/*/configure.rapid.js$domain=northerntool.com
 @@||r.*.tk/*/xox_*/jpeg$stealth=referrer
 @@||read.amazon.*/ads-prebid.js
@@ -9651,18 +9628,13 @@
 @@||sourcepointcmp.bloomberg.*/ccpa.js$script,domain=bloomberg.co.jp|bloomberg.com
 @@||sourcepointcmp.bloomberg.*/mms/get_site_data?$domain=bloomberg.co.jp|bloomberg.com
 @@||sourcepointcmp.bloomberg.*/mms/get_site_data?requestUUID=$domain=bloomberg.*
-@@||sourcepointcmp.bloomberg.*/mms/get_site_data?requestUUID=$domain=bloomberg.*
 @@||southpark.*^$stealth=ip
 @@||southparkstudios.*^$stealth=ip
 @@||srv.*/*/*.png$xmlhttprequest,stealth=referrer
 @@||sso.*.gov.vn^$stealth=dpi
 @@||st-*.dynamicyield.com/spa/json?sec=$domain=platekompaniet.no
-@@||st-*.dynamicyield.com/spa/json?sec=$domain=platekompaniet.no
-@@||st-*.dynamicyield.com/st*&inHead=true&id=*&jsession=*scriptVersion=*&noConsent=
 @@||st-*.dynamicyield.com/st*&inHead=true&id=*&jsession=*scriptVersion=*&noConsent=
 @@||st-*.dynamicyield.com/st?$script,domain=easytoys.pl|easytoys.nl|easytoys.be|easytoys.es|easytoys.it
-@@||st-*.dynamicyield.com/st?$script,domain=easytoys.pl|easytoys.nl|easytoys.be|easytoys.es|easytoys.it
-@@||st-*.dynamicyield.com/st?sec=$domain=platekompaniet.no
 @@||st-*.dynamicyield.com/st?sec=$domain=platekompaniet.no
 @@||static*.nytimes.com/newsgraphics/*/_assets/graphics/$xmlhttprequest,elemhide,jsinject,extension
 @@||static-*.xvideos-cdn.com^
@@ -9692,7 +9664,6 @@
 @@||transfermarkt.*/image
 @@||translate.google.*/translate_a/single^
 @@||trc*.taboola.com^$domain=msnbc.com
-@@||trc*.taboola.com^$domain=msnbc.com
 @@||tripo-data.s*-accelerate.amazonaws.com^$stealth=3p-auth,domain=tripo3d.ai
 @@||upload*.jianshu.io^$stealth=referrer
 @@||upos-*-estg*.bilivideo.com^
@@ -9712,8 +9683,6 @@
 @@||vdownload-*.sb-cd.com^
 @@||vfsglobal.*/*/Track/*^$stealth=donottrack|useragent|ip
 @@||viamichelin.*/jQuery/ntpagetag.js
-@@||viamichelin.*/jQuery/ntpagetag.js
-@@||viamichelin.*/ntpagetag_vm.js
 @@||viamichelin.*/ntpagetag_vm.js
 @@||vidcache.net:*/*/*.mp4$stealth=referrer
 @@||video*.xhcdn.com/key=$stealth=referrer
@@ -9744,7 +9713,6 @@
 @@||xvideos.*/models/$elemhide,jsinject,extension,xmlhttprequest
 @@||xvideos.*/pornstars/$elemhide,jsinject,extension,xmlhttprequest
 @@||xvideos.*/profiles/$elemhide,jsinject,extension,xmlhttprequest
-@@||yandex.*/clck/jsredir?from=yandex.*%3Bsearch%2F%3Bweb%3B%3B$~third-party,~xmlhttprequest,~image,~other
 @@||yandex.*/clck/jsredir?from=yandex.*%3Bsearch%2F%3Bweb%3B%3B$~third-party,~xmlhttprequest,~image,~other
 @@||zee5*.akamaized.net^$stealth=ip,domain=zee5.com
 @@||zirvedesin*.*/*.m3u8$stealth=referrer
