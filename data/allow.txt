@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9195 + 通配符 521 | 其中用户误杀放行 19 个
+! 纯域名 9192 + 通配符 521 | 其中用户误杀放行 19 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -1940,7 +1940,6 @@
 @@||cntr.lookmovie.ag^
 @@||cntv.cn^
 @@||cnubis.com^
-@@||co.kr^
 @@||cobachpl8.milaulas.com^
 @@||cocomanga.com^
 @@||codare.fun^
@@ -2846,7 +2845,6 @@
 @@||evowars.io^
 @@||ew.phncdn.com^
 @@||ewybory.eu^
-@@||exacttarget.com^
 @@||exambd.net^
 @@||examsleague.co.in^
 @@||executivetraveller.com^
@@ -6446,7 +6444,6 @@
 @@||qrmenus.io^
 @@||qspfw.com^
 @@||quaanhdaocuteo.com^
-@@||qualtrics.com^
 @@||quan.suning.com^
 @@||quanzhi.cn^
 @@||quapp.shenbabao.com^
