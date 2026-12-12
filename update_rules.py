@@ -653,6 +653,11 @@ BLOCK_OVERBLOCK_ROOTS |= {
     "akadns.net",
     "ocsp.digicert.com",
     "ocsp.edge.digicert.com",
+    # 2026-12-12 实测补充：mob.com 整域规则（11 个源收录 ||mob.com^）。
+    # MobTech 主业是短信验证（code.sms.mob.com / sdkapi.sms.mob.com）与 ShareSDK，
+    # 整域拦截会让接入方的短信验证码收不到。只剔整域规则，
+    # ad.mob.com 等具体广告子域仍按各自规则拦截。
+    "mob.com",
     # 2026-12-11 审计补充：证书吊销与 Apple 推送根域。
     # 源里有 ||ocsp.apple.com^ / ||push.apple.com^ 整域规则，拦了会导致
     # iOS/macOS TLS 握手卡在证书校验、iMessage/邮件/第三方推送延迟或收不到。
