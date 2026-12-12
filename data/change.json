@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-12 09:46",
+  "time": "2026-12-12 10:41",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12173832,
-    "old": 12173744,
-    "delta": 88
+    "new": 12173881,
+    "old": 12173832,
+    "delta": 49
   },
   "lite": {
     "new": 7500000,
@@ -19,67 +19,18 @@
   },
   "src_changed": [
     {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 44843,
-      "new": 45445,
-      "delta": 602
-    },
-    {
-      "num": "04",
-      "name": "217heidai",
-      "old": 37931,
-      "new": 37340,
-      "delta": -591
-    },
-    {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 9131593,
-      "new": 9131628,
-      "delta": 35
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 44,
+      "new": 83,
+      "delta": 39
     },
     {
       "num": "36",
       "name": "AdGuard-DNS",
-      "old": 30,
-      "new": 3,
-      "delta": -27
-    },
-    {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 497633,
-      "new": 497627,
-      "delta": -6
-    },
-    {
-      "num": "46",
-      "name": "OISD-Small",
-      "old": 2,
-      "new": 0,
-      "delta": -2
-    },
-    {
-      "num": "23",
-      "name": "hagezi-gambling",
-      "old": 690350,
-      "new": 690351,
-      "delta": 1
-    },
-    {
-      "num": "77",
-      "name": "ShadowWhisperer-Malware",
-      "old": 3446,
-      "new": 3445,
-      "delta": -1
-    },
-    {
-      "num": "11",
-      "name": "ADgk",
-      "old": 2621,
-      "new": 2620,
-      "delta": -1
+      "old": 3,
+      "new": 13,
+      "delta": 10
     }
   ]
 }
