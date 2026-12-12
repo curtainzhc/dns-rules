@@ -34,5 +34,7 @@ jobs:
           $SSH "curl -s -m 20 'http://127.0.0.1:8080/api/dnstest?domain=code.sms.mob.com'; echo; curl -s -m 20 'http://127.0.0.1:8080/api/dnstest?domain=mob.com'; echo"
           echo "=== 6. 服务器身份与监听 ==="
           $SSH "curl -s -m 10 ifconfig.me; echo; hostname; ss -lntp 2>/dev/null | grep -E ':(53|443|3000|8080)\b'"
+          echo "=== 8. 公网IP与443监听 ==="
+          $SSH "curl -s -m 5 http://100.100.100.200/latest/meta-data/eipv4; echo; sudo ss -lntp 2>/dev/null | grep -E ':443|:53' | head -6; sudo docker ps --format '{{.Names}} {{.Ports}}' 2>/dev/null | head -5"
           echo "=== 7. 系统 dig 直查 127.0.0.1 ==="
           $SSH "dig +short mob.com @127.0.0.1; echo '--'; dig +short code.sms.mob.com @127.0.0.1"
