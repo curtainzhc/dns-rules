@@ -1,0 +1,40 @@
+name: diag-lock
+
+# 临时只读诊断：定位推送步骤卡住的原因（进程/锁/磁盘/日志/脚本版本）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 检查服务器进程与锁
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+
+          echo "=== 进程 ==="
+          $SSH 'ps -eo pid,ppid,etimes,stat,cmd | grep -E "push-receive|pull-release|flock|scp" | grep -v grep'
+          echo "=== 锁持有者 ==="
+          $SSH 'sudo fuser -v /var/lock/rules-push.lock 2>&1; ls -l /var/lock/rules-push.lock 2>&1'
+          echo "=== 磁盘 ==="
+          $SSH 'df -h / /tmp /opt 2>&1 | tail -5'
+          echo "=== 临时文件 ==="
+          $SSH 'ls -lh /tmp/push-receive.new /tmp/push_rules-lite.* 2>/dev/null | tail -6'
+          echo "=== 脚本版本 ==="
+          $SSH 'md5sum /opt/luckdns-site/push-receive.sh; grep -c agh_filter_info /opt/luckdns-site/push-receive.sh; grep -c "last_updated" /opt/luckdns-site/push-receive.sh; ls -l /opt/luckdns-site/push-receive.sh*'
+          echo "=== sudo ==="
+          $SSH 'sudo -n true && echo SUDO_NOPASSWD_OK || echo SUDO_NEED_PASS'
+          echo "=== 最近日志 ==="
+          $SSH 'sudo tail -60 /var/log/rules-push.log 2>&1'
