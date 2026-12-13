@@ -1,14 +1,14 @@
-name: 运维 - 强制刷新AGH(端口3000)
+name: 运维 - 诊断refresh失败原因
 on:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  refresh:
+  r:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
-      - name: 强制刷新AGH内存规则
+      - name: 诊断refresh
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -20,6 +20,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbix0aW1lCnB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCkFHSD0naHR0cDovLzEyNy4wLjAuMTozMDAwJwpBVVRIPSdhZG1pbjonK3B3CmRlZiBhcGkocGF0aCxtZXRob2Q9J0dFVCcpOgogICAgcmV0dXJuIHN1YnByb2Nlc3MucnVuKFsnY3VybCcsJy1zJywnLW0nLCc0MCcsJy11JyxBVVRILCctWCcsbWV0aG9kLEFHSCtwYXRoXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTUwKS5zdGRvdXQKc3Q9YXBpKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKdHJ5OgogICAgZD1qc29uLmxvYWRzKHN0KQogICAgZm9yIGYgaW4gZC5nZXQoJ2ZpbHRlcnMnLFtdKToKICAgICAgICBwcmludCgnQkVGT1JFIGlkPSVzIGNvdW50PSVzIHVwZGF0ZWQ9JXMgdXJsPSVzJyUoZi5nZXQoJ2lkJyksZi5nZXQoJ3J1bGVzX2NvdW50JyksZi5nZXQoJ2xhc3RfdXBkYXRlZCcpLGYuZ2V0KCd1cmwnKSkpCmV4Y2VwdCBFeGNlcHRpb24gYXMgZTogcHJpbnQoJ3BhcnNlIGVycicsZSxzdFs6MjAwXSkKcHJpbnQoJ1JFRlJFU0ggcmVzcDonLGFwaSgnL2NvbnRyb2wvZmlsdGVyaW5nL3JlZnJlc2gnLCdQT1NUJylbOjgwXSkKZm9yIGkgaW4gcmFuZ2UoMjQpOgogICAgdGltZS5zbGVlcCgzKQogICAgc3Q9YXBpKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKICAgIHRyeToKICAgICAgICBkPWpzb24ubG9hZHMoc3QpCiAgICAgICAgZm9yIGYgaW4gZC5nZXQoJ2ZpbHRlcnMnLFtdKToKICAgICAgICAgICAgaWYgJ3J1bGVzLWxpdGUnIGluIChmLmdldCgndXJsJykgb3IgJycpOgogICAgICAgICAgICAgICAgcHJpbnQoJ0FGVEVSWyUwMmRdIGNvdW50PSVzIHVwZGF0ZWQ9JXMnJShpLGYuZ2V0KCdydWxlc19jb3VudCcpLGYuZ2V0KCdsYXN0X3VwZGF0ZWQnKSkpCiAgICBleGNlcHQ6IHBhc3MK' | base64 -d > /tmp/refresh2.py
-          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/refresh2.py ${SERVER_USER}@${SERVER_IP}:/tmp/refresh2.py
-          $SSH 'python3 /tmp/refresh2.py; rm -f /tmp/refresh2.py'
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbix0aW1lCnB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCnB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCiMg5YW85a655Lik5Liq6Lev5b6ECmlmIG5vdCBwdzoKICAgIHB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCkFHSD0naHR0cDovLzEyNy4wLjAuMTozMDAwJwpBVVRIPSdhZG1pbjonK3B3CmRlZiBjYWxsKHBhdGgsbWV0aG9kPSdHRVQnKToKICAgIHI9c3VicHJvY2Vzcy5ydW4oWydjdXJsJywnLXMnLCctbScsJzQwJywnLXUnLEFVVEgsJy1IJywnQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uJywnLVgnLG1ldGhvZCxBR0grcGF0aCwnLXcnLCdcbl9fSFRUUF9fJXtodHRwX2NvZGV9J10sY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUsdGltZW91dD01MCkKICAgIHJldHVybiByLnN0ZG91dApyPWNhbGwoJy9jb250cm9sL2ZpbHRlcmluZy9yZWZyZXNoJywnUE9TVCcpCnByaW50KCdSRUZSRVNIIGZ1bGw6JyxyZXByKHJbOjIwMF0pKQojIOebtOaOpeeciyBzdGF0dXMg6YeMIHVybCDlkowgZW5hYmxlZApzdD1jYWxsKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKcHJpbnQoJ1NUQVRVUzonLHN0Wzo0MDBdKQo=' | base64 -d > /tmp/r3.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/r3.py ${SERVER_USER}@${SERVER_IP}:/tmp/r3.py
+          $SSH 'python3 /tmp/r3.py; rm -f /tmp/r3.py'
