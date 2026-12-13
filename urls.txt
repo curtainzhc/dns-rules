@@ -88,3 +88,7 @@
 88|ShadowWhisperer-Tracking|https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Tracking
 89|1Hosts-Xtra|https://cdn.jsdelivr.net/gh/badmojr/1Hosts@master/Xtra/adblock.txt
 90|hagezi-DNSRebind|https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adguard/dns-rebind-protection.txt
+91|rentianyu-AdSet|https://raw.githubusercontent.com/rentianyu/Ad-set-hosts/master/adguard
+92|lingeringsound-adblock-auto|https://raw.githubusercontent.com/lingeringsound/adblock_auto/main/Rules/adblock_auto.txt
+93|Thelongdark-merged|https://raw.githubusercontent.com/Thelongdarkorg/ad-rules-merged/main/merged.txt
+94|lingeringsound-10007|https://raw.githubusercontent.com/lingeringsound/10007_auto/master/adb.txt
