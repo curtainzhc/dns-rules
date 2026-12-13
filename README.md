@@ -4,7 +4,7 @@
 
 **这是什么**：Luck规则聚合是一个自动更新的 DNS 广告/追踪/恶意域名拦截规则订阅源，供 [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) 或手机 DNS App 直接订阅使用。
 
-**解决什么问题**：单个规则源往往覆盖不全、还会失效。本项目把 **90 个开源规则源**（国内广告、隐私追踪、威胁情报、设备原生广告、钓鱼/恶意域名、区域广告等）自动拉下来，统一转换成 DNS 层格式，**全局去重合并**成一份全量母集，再从中按价值切出精简版，提供稳定的订阅地址。你只需订阅一个链接，就能用上几十个源合并后的效果。
+**解决什么问题**：单个规则源往往覆盖不全、还会失效。本项目把 **94 个开源规则源**（国内广告、隐私追踪、威胁情报、设备原生广告、钓鱼/恶意域名、区域广告等）自动拉下来，统一转换成 DNS 层格式，**全局去重合并**成一份全量母集，再从中按价值切出精简版，提供稳定的订阅地址。你只需订阅一个链接，就能用上几十个源合并后的效果。
 
 **怎么用**：复制下方订阅地址，粘贴到 AdGuard Home 的「订阅」或手机 DNS App 的「自定义规则订阅」即可，规则会自动更新，无需手动维护。
 
@@ -14,7 +14,7 @@
 |---|---|
 | 全自动 | GitHub Actions 每 4 小时无人值守更新，不依赖任何本地设备，源站更新后自动同步 |
 | 四档输出 | 全量（约 1200 万条，母集）+ 白名单（独立订阅，配全量用）+ 750 万精简 + 50 万轻量 |
-| 持续合并 | 90 个源去重合成一个池；新增源只需改 `urls.txt`，无需动脚本 |
+| 持续合并 | 94 个源去重合成一个池；新增源只需改 `urls.txt`，无需动脚本 |
 | 价值精选 | 精简版每次从全量按价值重切，高价值优先进，总数恒定不硬截断 |
 
 > 误拦修复记录见 [CHANGELOG.md](CHANGELOG.md)。
@@ -79,6 +79,9 @@ https://gh-proxy.com/https://raw.githubusercontent.com/curtainzhc/dns-rules/main
 | Hufilter | hufilter | https://github.com/hufilter/hufilter |
 | YousList | yous | https://github.com/yous/YousList |
 | 1Hosts（Lite / Xtra） | badmojr | https://github.com/badmojr/1Hosts |
+| Ad-set-hosts（adguard） | rentianyu | https://github.com/rentianyu/Ad-set-hosts |
+| adblock_auto / 10007_auto | lingeringsound | https://github.com/lingeringsound/adblock_auto |
+| ad-rules-merged | Thelongdarkorg | https://github.com/Thelongdarkorg/ad-rules-merged |
 
 ### 隐私追踪
 
