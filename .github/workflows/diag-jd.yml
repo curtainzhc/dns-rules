@@ -1,0 +1,24 @@
+name: 只读诊断 - 中国移动开屏/切换用户抓域
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagcmcc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 抓中国移动相关DNS查询(只读)
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -uo pipefail
+          mkdir -p ~/.ssh
+          printf '%s' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          base64 -d <<< 'aW1wb3J0IGpzb24sb3MsdGltZSxkYXRldGltZQpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBkZWZhdWx0ZGljdAoKTE9HPScvb3B0L2FkZ3VhcmRob21lL3dvcmsvZGF0YS9xdWVyeWxvZy5qc29uJwpNSU5VVEVTPWludChvcy5lbnZpcm9uLmdldCgnTUlOVVRFUycsJzE4MCcpKQpub3c9dGltZS50aW1lKCkKY3V0PW5vdy1NSU5VVEVTKjYwCgpkZWYgdHMocyk6CiAgICB0cnk6CiAgICAgICAgcz1zLnNwbGl0KCcuJylbMF0KICAgICAgICBpZiBzLmVuZHN3aXRoKCdaJyk6IHM9c1s6LTFdCiAgICAgICAgcmV0dXJuIGRhdGV0aW1lLmRhdGV0aW1lLmZyb21pc29mb3JtYXQocykucmVwbGFjZSh0emluZm89ZGF0ZXRpbWUudGltZXpvbmUudXRjKS50aW1lc3RhbXAoKQogICAgZXhjZXB0OiByZXR1cm4gMAoKIyDkuK3lm73np7vliqjnm7jlhbPlhbPplK7or40KS1c9WycxMDA4NicsJ2NtY2MnLCdjaGluYW1vYmlsZScsJzEzOS5jb20nLCdjbWlvdCcsJ2NvYy4xMDA4NicsJ2NtY2MtY3MnLCd3b3N0b3JlJywnY21zY2xvdWQnLCdiYWludW8nLCdhbmRyb21lZGEnXQpDTElFTlQ9Tm9uZQpsaW5lcz0wOyBwYXJzZWQ9MApyb3dzPVtdCndpdGggb3BlbihMT0csJ3InLGVuY29kaW5nPSd1dGYtOCcsZXJyb3JzPSdyZXBsYWNlJykgYXMgZjoKICAgIGZvciBsaW5lIGluIGY6CiAgICAgICAgbGluZXMrPTEKICAgICAgICB0cnk6IGQ9anNvbi5sb2FkcyhsaW5lKQogICAgICAgIGV4Y2VwdDogY29udGludWUKICAgICAgICB0PXRzKGQuZ2V0KCdUJywnJykpCiAgICAgICAgaWYgdDxjdXQ6IGNvbnRpbnVlCiAgICAgICAgcGFyc2VkKz0xCiAgICAgICAgcWg9ZC5nZXQoJ1FIJywnJykKICAgICAgICBpZiBDTElFTlQgaXMgTm9uZToKICAgICAgICAgICAgaXA9ZC5nZXQoJ0lQJywnJykKICAgICAgICAgICAgaWYgaXAgYW5kIG5vdCBpcC5zdGFydHN3aXRoKCcxMjcuJykgYW5kIG5vdCBpcC5zdGFydHN3aXRoKCcxMC4nKToKICAgICAgICAgICAgICAgIENMSUVOVD1pcAogICAgICAgIGlmIGFueShrIGluIHFoLmxvd2VyKCkgZm9yIGsgaW4gS1cpOgogICAgICAgICAgICByZXM9ZC5nZXQoJ1Jlc3VsdCcpIG9yIHt9CiAgICAgICAgICAgIGJsb2NrZWQ9Ym9vbChyZXMpIGFuZCAoJ1J1bGVzJyBpbiByZXMgb3IgJ0ZpbHRlcklkJyBpbiByZXMpCiAgICAgICAgICAgIHJ1bGU9JycKICAgICAgICAgICAgaWYgaXNpbnN0YW5jZShyZXMsZGljdCk6CiAgICAgICAgICAgICAgICBydWxlcz1yZXMuZ2V0KCdSdWxlcycpIG9yIFtdCiAgICAgICAgICAgICAgICBpZiBydWxlczogcnVsZT1ydWxlc1swXS5nZXQoJ1RleHQnLCcnKQogICAgICAgICAgICByb3dzLmFwcGVuZCgodCxxaCwnQkxPQ0snIGlmIGJsb2NrZWQgZWxzZSAnUEFTUycscnVsZSxkLmdldCgnSVAnLCcnKSkpCgpwcmludChmJ3RvdGFsX2xpbmVzPXtsaW5lc30gcGFyc2VkX2luX3dpbmRvdz17cGFyc2VkfSBjbGllbnQ9e0NMSUVOVH0nKQpwcmludChmJ2NtY2NfcmVsYXRlZD17bGVuKHJvd3MpfScpCiMg6KKr5oumIHZzIOaUvuihjApibGs9W3IgZm9yIHIgaW4gcm93cyBpZiByWzJdPT0nQkxPQ0snXQpwYXM9W3IgZm9yIHIgaW4gcm93cyBpZiByWzJdPT0nUEFTUyddCnByaW50KGYnLS0tIEJMT0NLRUQgKHtsZW4oYmxrKX0pIC0tLScpCmNudD1kZWZhdWx0ZGljdChpbnQpCmZvciB0LHFoLHN0LHJ1bGUsaXAgaW4gYmxrOgogICAgY250WyhxaCxydWxlKV0rPTEKZm9yIChxaCxydWxlKSxjIGluIHNvcnRlZChjbnQuaXRlbXMoKSxrZXk9bGFtYmRhIHg6LXhbMV0pOgogICAgcHJpbnQoZicgIHtjOjRkfSAge3FofSAgPD0ge3J1bGV9JykKcHJpbnQoZictLS0gUEFTU0VEICh7bGVuKHBhcyl9KSAtLS0nKQpjbnQyPWRlZmF1bHRkaWN0KGludCkKZm9yIHQscWgsc3QscnVsZSxpcCBpbiBwYXM6IGNudDJbcWhdKz0xCmZvciBxaCxjIGluIHNvcnRlZChjbnQyLml0ZW1zKCksa2V5PWxhbWJkYSB4Oi14WzFdKVs6NjBdOgogICAgcHJpbnQoZicgIHtjOjRkfSAge3FofScpCnByaW50KCdkaWFnX2NtY2MgZG9uZScpCg==' > /tmp/diag_cmcc.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=30 /tmp/diag_cmcc.py ${SERVER_USER}@${SERVER_IP}:/tmp/diag_cmcc.py
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=30 ${SERVER_USER}@${SERVER_IP} 'MINUTES=180 python3 /tmp/diag_cmcc.py; rm -f /tmp/diag_cmcc.py'
