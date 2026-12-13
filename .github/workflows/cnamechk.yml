@@ -1,4 +1,4 @@
-name: 只读诊断 - AGH用户规则
+name: 只读诊断 - AGH配置细查
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: 查用户规则(只读)
+      - name: 细查配置(只读)
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -20,6 +20,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3Msb3MKcj1zdWJwcm9jZXNzLnJ1bihbJ3N1ZG8nLCdmaW5kJywnL29wdC9hZGd1YXJkaG9tZScsJy10eXBlJywnZicsJy1uYW1lJywnKi55YW1sJ10sY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUsdGltZW91dD0zMCkKcHJpbnQoJ1lBTUwgRklMRVM6JyxyLnN0ZG91dC5zdHJpcCgpWzo0MDBdKQpmb3IgcCBpbiBbJy9vcHQvYWRndWFyZGhvbWUvQWRHdWFyZEhvbWUueWFtbCcsJy9vcHQvYWRndWFyZGhvbWUvd29yay9BZEd1YXJkSG9tZS55YW1sJ106CiAgICBpZiBub3Qgb3MucGF0aC5leGlzdHMocCk6IGNvbnRpbnVlCiAgICBwcmludCgnPT09IENPTkYnLHApCiAgICByPXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcscF0sY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUsdGltZW91dD0zMCkKICAgIGxpbmVzPXIuc3Rkb3V0LnNwbGl0bGluZXMoKQogICAgZm9yIGksbCBpbiBlbnVtZXJhdGUobGluZXMpOgogICAgICAgIGlmIGFueShrIGluIGwgZm9yIGsgaW4gWyd1c2VyX3J1bGVzOicsJy0gfHwnLCdmaWx0ZXJzOicsJ3doaXRlbGlzdF9maWx0ZXJzOicsJ3VybDogaHR0cCcsJ3VybDogaHR0cCddKToKICAgICAgICAgICAgcHJpbnQoJyAnLGksbC5zdHJpcCgpWzoxNTBdKQo=' | base64 -d > /tmp/ur.py
-          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/ur.py ${SERVER_USER}@${SERVER_IP}:/tmp/ur.py
-          $SSH 'python3 /tmp/ur.py; rm -f /tmp/ur.py'
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MKcD0nL29wdC9hZGd1YXJkaG9tZS9jb25mL0FkR3VhcmRIb21lLnlhbWwnCnI9c3VicHJvY2Vzcy5ydW4oWydzdWRvJywnY2F0JyxwXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTMwKQpsaW5lcz1yLnN0ZG91dC5zcGxpdGxpbmVzKCkKcHJpbnQoJ1RPVEFMIExJTkVTJyxsZW4obGluZXMpKQpmb3IgaSxsIGluIGVudW1lcmF0ZShsaW5lcyk6CiAgICBpZiBhbnkoayBpbiBsIGZvciBrIGluIFsndXNlcl9ydWxlczonLCdmaWx0ZXJzOicsJ3doaXRlbGlzdF9maWx0ZXJzOicsJ3VybDonLCctIG5hbWU6JywnZW5hYmxlZDonXSkgYW5kICgnaHR0cCcgaW4gbCBvciAndXNlcl9ydWxlcycgaW4gbCBvciAnZmlsdGVycycgaW4gbCBvciAnenp0Zmx5JyBpbiBsIG9yICdmbHlzbGVlcCcgaW4gbCBvciAnbmFtZTonIGluIGwpOgogICAgICAgIHByaW50KCclNGQgJXMnJShpLGwuc3RyaXAoKVs6MTcwXSkpCiMg5LiT6Zeo5om+IHp6dGZseS9mbHlzbGVlcCDlnKjphY3nva7ph4znmoTnl5Xov7kKcHJpbnQoJz09PSBncmVwIHp6dGZseS9mbHlzbGVlcCBpbiBjb25mID09PScpCmZvciBpLGwgaW4gZW51bWVyYXRlKGxpbmVzKToKICAgIGlmICd6enRmbHknIGluIGwgb3IgJ2ZseXNsZWVwJyBpbiBsOiBwcmludChpLGwuc3RyaXAoKVs6MTcwXSkK' | base64 -d > /tmp/ur2.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/ur2.py ${SERVER_USER}@${SERVER_IP}:/tmp/ur2.py
+          $SSH 'python3 /tmp/ur2.py; rm -f /tmp/ur2.py'
