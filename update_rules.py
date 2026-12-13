@@ -643,6 +643,11 @@ USER_ALLOW = {"restapi.amap.com", "restsdk.amap.com", "store.is.autonavi.com"}
 # 根域 colorfulclouds.net / caiyuncdn.com 实测均正常，属精确域误杀，只放这两个精确子域，
 # 不放父域，旗下广告/统计子域规则照常保留。
 USER_ALLOW |= {"gather.colorfulclouds.net", "meteorology.caiyuncdn.com"}
+# 2026-12-14 用户反馈中国移动 App「切换用户没反应」：cmpassport.com（China Mobile
+# Passport，移动统一账号认证平台）被 ||cmpassport.com^ 整域拦成 0.0.0.0，
+# rcs/config2/log2 等认证子域全部失败；天影ADS白名单源本就放行 www/wap/verify
+# 等核心认证域，源库自相矛盾。该域旗下均为账号功能域、无广告素材子域，整域放行。
+USER_ALLOW |= {"cmpassport.com"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
