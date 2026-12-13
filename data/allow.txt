@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9192 + 通配符 521 | 其中用户误杀放行 19 个
+! 纯域名 9194 + 通配符 521 | 其中用户误杀放行 21 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -3247,6 +3247,7 @@
 @@||gateway.ea.com^
 @@||gateway.icloud.com^
 @@||gateway.reddit.com^
+@@||gather.colorfulclouds.net^
 @@||gats.io^
 @@||gaua.hit.gemius.pl^
 @@||gaus.ee^
@@ -5077,6 +5078,7 @@
 @@||metabomb.net^
 @@||metamani.blog15.fc2.com^
 @@||meteomedia.com^
+@@||meteorology.caiyuncdn.com^
 @@||metrics.howstuffworks.com^
 @@||metrics.torproject.org^
 @@||metrics.vrch.at^
