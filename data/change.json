@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-14 01:30",
+  "time": "2026-12-14 01:57",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12206604,
-    "old": 12206465,
-    "delta": 139
+    "new": 12206633,
+    "old": 12206604,
+    "delta": 29
   },
   "lite": {
     "new": 7500000,
@@ -14,50 +14,22 @@
   },
   "allow": {
     "new": 9922,
-    "old": 9913,
-    "delta": 9
+    "old": 9922,
+    "delta": 0
   },
   "src_changed": [
     {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 964,
-      "new": 1139,
-      "delta": 175
-    },
-    {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 40,
-      "new": 20,
-      "delta": -20
-    },
-    {
-      "num": "16",
-      "name": "SM-AdHosts",
-      "old": 3310,
-      "new": 3305,
-      "delta": -5
-    },
-    {
-      "num": "05",
-      "name": "AWAvenue",
-      "old": 801,
-      "new": 799,
+      "num": "17",
+      "name": "666rules",
+      "old": 8011,
+      "new": 8009,
       "delta": -2
     },
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 9173145,
-      "new": 9173144,
-      "delta": -1
-    },
-    {
-      "num": "17",
-      "name": "666rules",
-      "old": 8012,
-      "new": 8011,
+      "num": "11",
+      "name": "ADgk",
+      "old": 2620,
+      "new": 2619,
       "delta": -1
     }
   ]
