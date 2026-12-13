@@ -1,0 +1,25 @@
+name: 只读诊断 - auth域CNAME上游
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 查CNAME(只读)
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -uo pipefail
+          mkdir -p ~/.ssh
+          printf '%s' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MKZm9yIGQgaW4gWydhcGktYXV0aC56enRmbHkuY29tJywnYXBpLWF1dGguZmx5c2xlZXAuY24nLCdsb2ctYXV0aC56enRmbHkuY29tJywnYXBwY2ZnLnYucXEuY29tJ106CiAgICByPXN1YnByb2Nlc3MucnVuKFsnZGlnJywnK3Nob3J0JywnQ05BTUUnLGQsJ0AyMjMuNS41LjUnXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTEwKQogICAgYT1zdWJwcm9jZXNzLnJ1bihbJ2RpZycsJytzaG9ydCcsJ0EnLGQsJ0AyMjMuNS41LjUnXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTEwKQogICAgcHJpbnQoJyUtMjZzIENOQU1FPVslc10gQT1bJXNdJyUoZCxyLnN0ZG91dC5zdHJpcCgpLnJlcGxhY2UoJ1xuJywnICcpLGEuc3Rkb3V0LnN0cmlwKCkucmVwbGFjZSgnXG4nLCcgJykpKQo=' | base64 -d > /tmp/cname_srv.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/cname_srv.py ${SERVER_USER}@${SERVER_IP}:/tmp/cname_srv.py
+          $SSH 'python3 /tmp/cname_srv.py; rm -f /tmp/cname_srv.py'
