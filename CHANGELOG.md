@@ -66,4 +66,4 @@
 
 | 时间 | 类型 | 修复内容 |
 |---|---|---|
-| 19:27 | 误拦修复 | 彩云天气「降雨云图」加载不出来：两个精确功能域被误拦成 `0.0.0.0`——`gather.colorfulclouds.net`（云图数据聚合接口）与 `meteorology.caiyuncdn.com`（云图气象切片 CDN）。线上 DoT 实测两域均返回 `0.0.0.0`，根域 `colorfulclouds.net` / `caiyuncdn.com` 实测正常，确认是精确域误杀而非父域整域拦截；`meteorology.caiyuncdn.com` 虽 CNAME 到 `*.w.kunluncan.com`，但拦截发生在查询域名层、非 CNAME 目标连坐。两域加入 `USER_ALLOW` 最高优先级放行，全量/750万/50万三档同时剔除、allow.txt 同步放行；只放精确子域，父域及旗下广告/统计子域规则照常保留 |
+| 19:27 | 误拦修复 | 彩云天气「降雨云图」加载不出来：`gather.colorfulclouds.net`、`meteorology.caiyuncdn.com` 两个功能域被误拦成 `0.0.0.0`，加入 `USER_ALLOW` 放行，三档规则同步生效 |
