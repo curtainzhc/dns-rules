@@ -1,0 +1,25 @@
+name: 只读诊断 - 服务器白名单源
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 查白名单订阅(只读)
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -uo pipefail
+          mkdir -p ~/.ssh
+          printf '%s' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbixvcyxnbG9iCiMg5om+IEFHSCDlt6XkvZznm67lvZUKZm9yIGJhc2UgaW4gWycvb3B0L2FkZ3VhcmRob21lJywnL29wdC9BZEd1YXJkSG9tZSddOgogICAgaWYgb3MucGF0aC5pc2RpcihiYXNlKToKICAgICAgICBwcmludCgnQkFTRScsYmFzZSkKICAgICAgICBmb3IgZiBpbiBnbG9iLmdsb2IoYmFzZSsnL3dvcmsvZGF0YS9maWx0ZXJzLyoudHh0Jyk6CiAgICAgICAgICAgIHN6PW9zLnBhdGguZ2V0c2l6ZShmKQogICAgICAgICAgICBwcmludCgnICBmaWx0ZXInLG9zLnBhdGguYmFzZW5hbWUoZiksc3opCiAgICAgICAgIyBBR0gg6YWN572u6YeM55qEIGZpbHRlciDorqLpmIUKICAgICAgICBjb25mPWJhc2UrJy9BZEd1YXJkSG9tZS55YW1sJwogICAgICAgIGlmIG9zLnBhdGguZXhpc3RzKGNvbmYpOgogICAgICAgICAgICByPXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsY29uZl0sY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUsdGltZW91dD0zMCkKICAgICAgICAgICAgbGluZXM9ci5zdGRvdXQuc3BsaXRsaW5lcygpCiAgICAgICAgICAgIGZvciBpLGwgaW4gZW51bWVyYXRlKGxpbmVzKToKICAgICAgICAgICAgICAgIGlmICd1cmw6JyBpbiBsIG9yICduYW1lOicgaW4gbDoKICAgICAgICAgICAgICAgICAgICBpZiBhbnkoayBpbiBsLmxvd2VyKCkgZm9yIGsgaW4gWydydWxlcycsJ2FsbG93Jywn55m95ZCN5Y2VJywn5pS+6KGMJywnaHR0cCddKToKICAgICAgICAgICAgICAgICAgICAgICAgcHJpbnQoJyAgY29uZjonLGwuc3RyaXAoKVs6MTYwXSkKIyDnq5nngrnnm67lvZUgYWxsb3cg5paH5Lu2CmZvciBwIGluIFsnL29wdC9sdWNrZG5zLXNpdGUvYWxsb3cudHh0JywnL29wdC9sdWNrZG5zLXNpdGUvcnVsZXMtbGl0ZS50eHQnLCcvb3B0L2x1Y2tkbnMtc2l0ZS9kYXRhL2FsbG93LnR4dCddOgogICAgaWYgb3MucGF0aC5leGlzdHMocCk6IHByaW50KCdTSVRFJyxwLG9zLnBhdGguZ2V0c2l6ZShwKSkK' | base64 -d > /tmp/diag_allow.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/diag_allow.py ${SERVER_USER}@${SERVER_IP}:/tmp/diag_allow.py
+          $SSH 'python3 /tmp/diag_allow.py; rm -f /tmp/diag_allow.py'
