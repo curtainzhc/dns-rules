@@ -61,3 +61,9 @@
 | 17:30 | 重大修复 | 酷安/微信广告漏拦根因修复：源 02（天影ADS白名单）把 `rmonitor.qq.com`、`snowflake.qq.com`、`tracking.miui.com` 等广告上报域写成 `@@` 放行，合并算法「白名单优先」把它们从 20+ 个黑名单源中整体剔除，750 万档一条不剩。新增 `BAD_ALLOW_CONFLICT`（2338 域）从白名单剔除，并恢复被「全量还原」清空的 41 个父域剔除项；支付/登录/实名认证等 20 个核心功能域保持放行 |
 | 21:20 | 重大修复 | 高德地图误杀（App 报「设备网络不畅」「没有合适的方案」）：`restapi.amap.com`（路线规划/POI 核心 API）、`restsdk.amap.com`（SDK 接口）、`store.is.autonavi.com`（应用分发）被自动扫描误判为「白名单污染」补进拦截清单。新增 `USER_ALLOW` 误杀放行机制（最高优先级），只放行这 3 个精确域，`optimus-ads.amap.com`、`logs.amap.com`、`adashx.ut.amap.com` 等广告统计子域继续拦截 |
 | 22:52 | 漏拦修复 | 拼多多广告投放域漏拦：`ads.pinduoduo.com` 被父域 `pinduoduo.com` 的源白名单连带放行（服务器实测返回 `121.5.84.15`）。加入 `AD_FORCE` 强制拦截，拼多多购物/支付/物流主域全部保留不受影响；同批实测确认穿山甲、巨量引擎、阿里妈妈、百度联盟、AppsFlyer、Adjust、Branch 等跨 App 归因域均已处于拦截状态 |
+
+## 2026-12-13
+
+| 时间 | 类型 | 修复内容 |
+|---|---|---|
+| 19:27 | 误拦修复 | 彩云天气「降雨云图」加载不出来：两个精确功能域被误拦成 `0.0.0.0`——`gather.colorfulclouds.net`（云图数据聚合接口）与 `meteorology.caiyuncdn.com`（云图气象切片 CDN）。线上 DoT 实测两域均返回 `0.0.0.0`，根域 `colorfulclouds.net` / `caiyuncdn.com` 实测正常，确认是精确域误杀而非父域整域拦截；`meteorology.caiyuncdn.com` 虽 CNAME 到 `*.w.kunluncan.com`，但拦截发生在查询域名层、非 CNAME 目标连坐。两域加入 `USER_ALLOW` 最高优先级放行，全量/750万/50万三档同时剔除、allow.txt 同步放行；只放精确子域，父域及旗下广告/统计子域规则照常保留 |
