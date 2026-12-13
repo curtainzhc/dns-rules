@@ -1,4 +1,4 @@
-name: 只读诊断 - AGH filter API
+name: 只读诊断 - 父域规则核对
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: 查AGH API(只读)
+      - name: 查父域规则(只读)
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -20,6 +20,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbixvcyxnbG9iCiMg5om+IEFkR3VhcmRIb21lLnlhbWwKZm9yIHAgaW4gWycvb3B0L2FkZ3VhcmRob21lL0FkR3VhcmRIb21lLnlhbWwnLCcvb3B0L0FkR3VhcmRIb21lL0FkR3VhcmRIb21lLnlhbWwnLCcvb3B0L2FkZ3VhcmRob21lL3dvcmsvQWRHdWFyZEhvbWUueWFtbCcsJy9ldGMvQWRHdWFyZEhvbWUueWFtbCddOgogICAgaWYgb3MucGF0aC5leGlzdHMocCk6IHByaW50KCdDT05GX0ZPVU5EJyxwKQojIOWwneivlSBBR0ggQVBJICjmnKzlnLAgMTI3LjAuMC4xOjgwODApIOW4uOingeeZu+W9lQpkZWYgY3VybChwYXRoKToKICAgIHJldHVybiBzdWJwcm9jZXNzLnJ1bihbJ2N1cmwnLCctcycsJy0tbWF4LXRpbWUnLCcxMCcsJ2h0dHA6Ly8xMjcuMC4wLjE6ODA4MCcrcGF0aF0sY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUsdGltZW91dD0xNSkuc3Rkb3V0CiMgZmlsdGVycyBBUEkg6ZyA6Ym05p2D77yM5YWI6K+V6K+V5Yy/5ZCNCmZvciBwYXRoIGluIFsnL2FwaS9maWx0ZXJzJywnL2FwaS9maWx0ZXJpbmcvc3RhdHVzJ106CiAgICBvdXQ9Y3VybChwYXRoKQogICAgcHJpbnQoJ0FQSScscGF0aCwnLT4nLG91dFs6NTAwXSBpZiBvdXQgYW5kIG91dFswXSBpbiAnW3t0JyBlbHNlICcoYXV0aC9lbXB0eSkgJytvdXRbOjEwMF0pCiMg55u05o6l6K+7IHlhbWwg6YeMIGZpbHRlcnMg55qEIHVybO+8iOWuveadvuWMuemFjeS7u+aEj+e8qei/m++8iQpyPXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9vcHQvYWRndWFyZGhvbWUvQWRHdWFyZEhvbWUueWFtbCddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MzApCmxpbmVzPXIuc3Rkb3V0LnNwbGl0bGluZXMoKQpmb3IgaSxsIGluIGVudW1lcmF0ZShsaW5lcyk6CiAgICBpZiAndXJsOicgaW4gbCBhbmQgKCdodHRwJyBpbiBsKToKICAgICAgICBwcmludCgnWUFNTF9VUkwgbGluZScsaSwnOicsbC5zdHJpcCgpWzoxODBdKQo=' | base64 -d > /tmp/agh_api.py
-          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/agh_api.py ${SERVER_USER}@${SERVER_IP}:/tmp/agh_api.py
-          $SSH 'python3 /tmp/agh_api.py; rm -f /tmp/agh_api.py'
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3Msb3MscmUKZj0nL29wdC9hZGd1YXJkaG9tZS93b3JrL2RhdGEvZmlsdGVycy8xNzk1NjExNDI3LnR4dCcKcGF0cz1bJ3x8di5xcS5jb21eJywnfHx6enRmbHkuY29tXicsJ3x8Zmx5c2xlZXAuY25eJywnfHxjbXBhc3Nwb3J0LmNvbV4nLCd8fGFwcGNmZy52LnFxLmNvbV4nLCd8fG0udi5xcS5jb21eJywnfHxtY2dpLnYucXEuY29tXicsJ3x8bC5xcS5jb21eJ10KZm9yIHAgaW4gcGF0czoKICAgIHI9c3VicHJvY2Vzcy5ydW4oWydncmVwJywnLUYnLCctYycscCxmXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTYwKQogICAgcHJpbnQoJyUtMjRzICVzJyUocCxyLnN0ZG91dC5zdHJpcCgpKSkKcHJpbnQoJy0tLSDlkKvov5nkupvniLbln5/nmoQgQEAg5pS+6KGM6KGMIC0tLScpCnI9c3VicHJvY2Vzcy5ydW4oWydncmVwJywnLUUnLHInXlx8XHw/KHZcLnFxXC5jb218enp0Zmx5XC5jb218Zmx5c2xlZXBcLmNufGNtcGFzc3BvcnRcLmNvbSknLGZdLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9NjApIGlmIEZhbHNlIGVsc2UgTm9uZQo=' | base64 -d > /tmp/parent.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/parent.py ${SERVER_USER}@${SERVER_IP}:/tmp/parent.py
+          $SSH 'python3 /tmp/parent.py; rm -f /tmp/parent.py'
