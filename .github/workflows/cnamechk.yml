@@ -1,4 +1,4 @@
-name: 只读诊断 - IP与CNAME目标核对
+name: 只读诊断 - auth域querylog规则
 on:
   workflow_dispatch:
 permissions:
@@ -6,9 +6,9 @@ permissions:
 jobs:
   chk:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
-      - name: 核对(只读)
+      - name: 查querylog(只读)
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -20,6 +20,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3Msb3MKZm9yIGYgaW4gWycvb3B0L2FkZ3VhcmRob21lL3dvcmsvZGF0YS9maWx0ZXJzLzE3OTU2MTE0MjcudHh0JywnL29wdC9hZGd1YXJkaG9tZS93b3JrL2RhdGEvZmlsdGVycy9nb2xkLTc1MHcudHh0J106CiAgICBpZiBub3Qgb3MucGF0aC5leGlzdHMoZik6IGNvbnRpbnVlCiAgICBwcmludCgnPT09Jyxvcy5wYXRoLmJhc2VuYW1lKGYpKQogICAgZm9yIHAgaW4gWyc0My4xNzkuMjEwLjM3Jywnc2hhcmUuZG5zZTIuY29tJywnZG5zZTIuY29tJywnenp0Zmx5dGVvJywnZmx5c2xlZXB0ZW8nXToKICAgICAgICByPXN1YnByb2Nlc3MucnVuKFsnZ3JlcCcsJy1jJyxwLGZdLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9NjApCiAgICAgICAgcHJpbnQoJyAgICUtMjBzICVzJyUocCxyLnN0ZG91dC5zdHJpcCgpKSkK' | base64 -d > /tmp/ipchk.py
-          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/ipchk.py ${SERVER_USER}@${SERVER_IP}:/tmp/ipchk.py
-          $SSH 'python3 /tmp/ipchk.py; rm -f /tmp/ipchk.py'
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbixyZQpmcm9tIGRhdGV0aW1lIGltcG9ydCBkYXRldGltZSx0aW1lem9uZSx0aW1lZGVsdGEKZj0nL29wdC9hZGd1YXJkaG9tZS93b3JrL2RhdGEvcXVlcnlsb2cuanNvbicKcj1zdWJwcm9jZXNzLnJ1bihbJ3N1ZG8nLCdjYXQnLGZdLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTIwKQpyb3dzPVtdCmZvciBsIGluIHIuc3Rkb3V0LnNwbGl0bGluZXMoKToKICAgIGw9bC5zdHJpcCgpLnJzdHJpcCgnLCcpCiAgICBpZiBub3QgbDogY29udGludWUKICAgIHRyeTogZT1qc29uLmxvYWRzKGwpCiAgICBleGNlcHQ6IGNvbnRpbnVlCiAgICBxaD1lLmdldCgnUUgnLCcnKQogICAgaWYgbm90IGFueShrIGluIHFoIGZvciBrIGluIFsnenp0Zmx5JywnZmx5c2xlZXAnXSk6IGNvbnRpbnVlCiAgICB0PWUuZ2V0KCdUJywnJykKICAgIHJlcz1lLmdldCgnUmVzdWx0Jykgb3Ige30KICAgIHJ1bGVzPXJlcy5nZXQoJ1J1bGVzJykgb3IgW10KICAgIHJ0PVt4LmdldCgnVGV4dCcsJycpIGZvciB4IGluIHJ1bGVzXSBpZiBpc2luc3RhbmNlKHJ1bGVzLGxpc3QpIGVsc2UgW10KICAgIGlzZj1yZXMuZ2V0KCdJc0ZpbHRlcmVkJykKICAgIGlwPXJlcy5nZXQoJ0lQJywnJykKICAgIHJvd3MuYXBwZW5kKCh0Wy0zMDpdLHFoLGlzZixydFs6Ml0saXApKQpwcmludCgndG90YWwgenp0Zmx5L2ZseXNsZWVwIHF1ZXJpZXM6JyxsZW4ocm93cykpCmZvciB4IGluIHJvd3NbLTMwOl06CiAgICBwcmludCgnJXMgfCAlLTI4cyB8IEY9JXMgfCBydWxlcz0lcyB8IGlwPSVzJyUoeFswXSx4WzFdLHhbMl0seFszXSx4WzRdKSkK' | base64 -d > /tmp/qlauth.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/qlauth.py ${SERVER_USER}@${SERVER_IP}:/tmp/qlauth.py
+          $SSH 'python3 /tmp/qlauth.py; rm -f /tmp/qlauth.py'
