@@ -1,0 +1,24 @@
+name: 只读诊断 - 中国移动开屏/切换用户抓域
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagcmcc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 抓中国移动相关DNS查询(只读)
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set -uo pipefail
+          mkdir -p ~/.ssh
+          printf '%s' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          base64 -d <<< 'aW1wb3J0IG9zLGdsb2IsdGltZQojIOaJviBBR0gg5bel5L2c55uu5b2V5LiL5omA5pyJ5Y+v6IO955qE6L+H5ruk6KeE5YiZ5paH5Lu2CnJvb3RzPVsnL29wdC9hZGd1YXJkaG9tZS93b3JrL2RhdGEnLCcvb3B0L2FkZ3VhcmRob21lL3dvcmsnLCcvb3B0L0FkR3VhcmRIb21lJywnL2V0Yy9hZGd1YXJkaG9tZSddCmZpbGVzPVtdCmZvciByIGluIHJvb3RzOgogICAgZm9yIHBhdCBpbiBbJyoudHh0JywnZmlsdGVyKicsJyouZGInXToKICAgICAgICBmaWxlcys9Z2xvYi5nbG9iKG9zLnBhdGguam9pbihyLHBhdCkpCnByaW50KCc9PT0g5YCZ6YCJ5paH5Lu2ID09PScpCmZvciBmIGluIGZpbGVzOgogICAgdHJ5OiBwcmludChmJyAge29zLnBhdGguZ2V0c2l6ZShmKTo+MTJ9ICB7dGltZS5zdHJmdGltZSgiJW0tJWQgJUg6JU0iLHRpbWUubG9jYWx0aW1lKG9zLnBhdGguZ2V0bXRpbWUoZikpKX0gIHtmfScpCiAgICBleGNlcHQ6IHBhc3MKIyBncmVwIGNtcGFzc3BvcnQKcHJpbnQoJz09PSBjbXBhc3Nwb3J0IOWRveS4rSA9PT0nKQpmb3IgZiBpbiBmaWxlczoKICAgIHRyeToKICAgICAgICB3aXRoIG9wZW4oZiwncicsZW5jb2Rpbmc9J3V0Zi04JyxlcnJvcnM9J2lnbm9yZScpIGFzIGZoOgogICAgICAgICAgICBoaXRzPVtsLnN0cmlwKCkgZm9yIGwgaW4gZmggaWYgJ2NtcGFzc3BvcnQnIGluIGxdCiAgICAgICAgaWYgaGl0czoKICAgICAgICAgICAgcHJpbnQoZictLS0ge2Z9ICh7bGVuKGhpdHMpfSBoaXRzKSAtLS0nKQogICAgICAgICAgICBmb3IgaCBpbiBoaXRzWzoyMF06IHByaW50KCcgICAnLGgpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGU6IHBhc3MKIyDmib7mnI3liqHlmajkuIrnmoTop4TliJnlia/mnKznm67lvZUKcHJpbnQoJz09PSAvcm9vdCDlj4ogL29wdCDkuIvnmoTop4TliJnmlofku7YgPT09JykKZm9yIGJhc2UgaW4gWycvcm9vdCcsJy9vcHQnLCcvdmFyL3d3dycsJy9zcnYnXToKICAgIGZvciBmIGluIGdsb2IuZ2xvYihiYXNlKycvKiovcnVsZXMtbGl0ZSoudHh0JyxyZWN1cnNpdmU9VHJ1ZSlbOjVdOgogICAgICAgIHByaW50KGYnICB7b3MucGF0aC5nZXRzaXplKGYpOj4xMn0gIHt0aW1lLnN0cmZ0aW1lKCIlbS0lZCAlSDolTSIsdGltZS5sb2NhbHRpbWUob3MucGF0aC5nZXRtdGltZShmKSkpfSAge2Z9JykK' > /tmp/check_srv.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=30 /tmp/check_srv.py ${SERVER_USER}@${SERVER_IP}:/tmp/check_srv.py
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=30 ${SERVER_USER}@${SERVER_IP} 'MINUTES=180 python3 /tmp/check_srv.py; rm -f /tmp/check_srv.py'
