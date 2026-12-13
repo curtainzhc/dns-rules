@@ -1,4 +1,4 @@
-name: 运维 - 诊断refresh失败原因
+name: 运维 - 正确刷新并dnstest验证
 on:
   workflow_dispatch:
 permissions:
@@ -6,9 +6,9 @@ permissions:
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
-      - name: 诊断refresh
+      - name: 正确刷新并验证
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -20,6 +20,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbix0aW1lCnB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCnB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCiMg5YW85a655Lik5Liq6Lev5b6ECmlmIG5vdCBwdzoKICAgIHB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCkFHSD0naHR0cDovLzEyNy4wLjAuMTozMDAwJwpBVVRIPSdhZG1pbjonK3B3CmRlZiBjYWxsKHBhdGgsbWV0aG9kPSdHRVQnKToKICAgIHI9c3VicHJvY2Vzcy5ydW4oWydjdXJsJywnLXMnLCctbScsJzQwJywnLXUnLEFVVEgsJy1IJywnQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9qc29uJywnLVgnLG1ldGhvZCxBR0grcGF0aCwnLXcnLCdcbl9fSFRUUF9fJXtodHRwX2NvZGV9J10sY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUsdGltZW91dD01MCkKICAgIHJldHVybiByLnN0ZG91dApyPWNhbGwoJy9jb250cm9sL2ZpbHRlcmluZy9yZWZyZXNoJywnUE9TVCcpCnByaW50KCdSRUZSRVNIIGZ1bGw6JyxyZXByKHJbOjIwMF0pKQojIOebtOaOpeeciyBzdGF0dXMg6YeMIHVybCDlkowgZW5hYmxlZApzdD1jYWxsKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKcHJpbnQoJ1NUQVRVUzonLHN0Wzo0MDBdKQo=' | base64 -d > /tmp/r3.py
-          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/r3.py ${SERVER_USER}@${SERVER_IP}:/tmp/r3.py
-          $SSH 'python3 /tmp/r3.py; rm -f /tmp/r3.py'
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbix0aW1lCnB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCkFHSD0naHR0cDovLzEyNy4wLjAuMTozMDAwJwpBVVRIPSdhZG1pbjonK3B3CmRlZiBjYWxsKHBhdGgsbWV0aG9kPSdHRVQnLGJvZHk9Tm9uZSk6CiAgICBjbWQ9WydjdXJsJywnLXMnLCctbScsJzQwJywnLXUnLEFVVEgsJy1YJyxtZXRob2RdCiAgICBpZiBib2R5IGlzIG5vdCBOb25lOiBjbWQrPVsnLWQnLGJvZHldCiAgICBjbWQuYXBwZW5kKEFHSCtwYXRoKQogICAgcmV0dXJuIHN1YnByb2Nlc3MucnVuKGNtZCxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTUwKS5zdGRvdXQKIyDmraPnoa4gcmVmcmVzaO+8muS4jeW4piBjb250ZW50LXR5cGXvvIzluKbnqbogYm9keQpwcmludCgnUkVGUkVTSDonLHJlcHIoY2FsbCgnL2NvbnRyb2wvZmlsdGVyaW5nL3JlZnJlc2gnLCdQT1NUJywnJylbOjEyMF0pKQpmb3IgaSBpbiByYW5nZSgyMCk6CiAgICB0aW1lLnNsZWVwKDMpCiAgICBzdD1jYWxsKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKICAgIHRyeToKICAgICAgICBkPWpzb24ubG9hZHMoc3QpCiAgICAgICAgZm9yIGYgaW4gZC5nZXQoJ2ZpbHRlcnMnLFtdKToKICAgICAgICAgICAgaWYgJ3J1bGVzLWxpdGUnIGluIChmLmdldCgndXJsJykgb3IgJycpOgogICAgICAgICAgICAgICAgcHJpbnQoJ0FGVEVSWyUwMmRdIGNvdW50PSVzIHVwZGF0ZWQ9JXMnJShpLGYuZ2V0KCdydWxlc19jb3VudCcpLGYuZ2V0KCdsYXN0X3VwZGF0ZWQnKSkpCiAgICBleGNlcHQ6IHBhc3MKIyDnlKggQUdIIGRuc3Rlc3Qg5p+l5p2D5aiB57uT5p6c77yI6LWwIEFHSCDoh6rlt7HvvIkKcHJpbnQoJz09PSBBR0ggZG5zdGVzdCA9PT0nKQpmb3IgZCBpbiBbJ2FwaS1hdXRoLnp6dGZseS5jb20nLCdkZXZjLnp6dGZseS5jb20nLCdhcHBjZmcudi5xcS5jb20nLCd6enotdGVzdC56enRmbHkuY29tJ106CiAgICB0cnk6CiAgICAgICAgcj1zdWJwcm9jZXNzLnJ1bihbJ2N1cmwnLCctcycsJy1tJywnMjAnLCdodHRwOi8vMTI3LjAuMC4xOjgwODAvYXBpL2Ruc3Rlc3Q/ZG9tYWluPScrZF0sY2FwdHVyZV9vdXRwdXQ9VHJ1ZSx0ZXh0PVRydWUsdGltZW91dD0yNSkuc3Rkb3V0CiAgICAgICAgcHJpbnQoJyUtMjhzICVzJyUoZCxyWzoyMDBdKSkKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZTogcHJpbnQoZCwnRVJSJyxzdHIoZSlbOjUwXSkK' | base64 -d > /tmp/r4.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/r4.py ${SERVER_USER}@${SERVER_IP}:/tmp/r4.py
+          $SSH 'python3 /tmp/r4.py; rm -f /tmp/r4.py'
