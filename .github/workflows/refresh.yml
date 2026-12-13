@@ -1,4 +1,4 @@
-name: 运维 - 强制刷新AGH过滤规则
+name: 运维 - 强制刷新AGH(端口3000)
 on:
   workflow_dispatch:
 permissions:
@@ -6,9 +6,9 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
-      - name: 强制刷新(AGH内存重载最新filter)
+      - name: 强制刷新AGH内存规则
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -20,6 +20,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbix0aW1lLG9zCiMg6K+7IEFHSCDlr4bnoIEKcj1zdWJwcm9jZXNzLnJ1bihbJ3N1ZG8nLCdjYXQnLCcvZXRjL2x1Y2tkbnMvYWdoX3Bhc3MnXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTEwKQpwdz1yLnN0ZG91dC5zdHJpcCgpCkFHSD0naHR0cDovLzEyNy4wLjAuMTo4MDgwJwpBVVRIPSdhZG1pbjonK3B3CmRlZiBhcGkocGF0aCxtZXRob2Q9J0dFVCcpOgogICAgY21kPVsnY3VybCcsJy1zJywnLW0nLCczMCcsJy11JyxBVVRILCctWCcsbWV0aG9kLEFHSCtwYXRoXQogICAgcmV0dXJuIHN1YnByb2Nlc3MucnVuKGNtZCxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTQwKS5zdGRvdXQKIyDliLfmlrDliY3nirbmgIEKc3Q9YXBpKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKdHJ5OgogICAgZD1qc29uLmxvYWRzKHN0KQogICAgZm9yIGYgaW4gZC5nZXQoJ2ZpbHRlcnMnLFtdKToKICAgICAgICBwcmludCgnQkVGT1JFIGlkPSVzIGNvdW50PSVzIHVwZGF0ZWQ9JXMgdXJsPSVzJyUoZi5nZXQoJ2lkJyksZi5nZXQoJ3J1bGVzX2NvdW50JyksZi5nZXQoJ2xhc3RfdXBkYXRlZCcpLGYuZ2V0KCd1cmwnKSkpCmV4Y2VwdCBFeGNlcHRpb24gYXMgZTogcHJpbnQoJ3N0YXR1cyBwYXJzZSBlcnInLGUsc3RbOjIwMF0pCiMg5by65Yi25Yi35pawCnByaW50KCdSRUZSRVNIOicsYXBpKCcvY29udHJvbC9maWx0ZXJpbmcvcmVmcmVzaCcsJ1BPU1QnKVs6MTAwXSkKIyDnrYnlvoXliqDovb0KZm9yIGkgaW4gcmFuZ2UoMjApOgogICAgdGltZS5zbGVlcCgzKQogICAgc3Q9YXBpKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKICAgIHRyeToKICAgICAgICBkPWpzb24ubG9hZHMoc3QpCiAgICAgICAgZm9yIGYgaW4gZC5nZXQoJ2ZpbHRlcnMnLFtdKToKICAgICAgICAgICAgaWYgJ3J1bGVzLWxpdGUnIGluIChmLmdldCgndXJsJykgb3IgJycpOgogICAgICAgICAgICAgICAgcHJpbnQoJ0FGVEVSWyVkXSBjb3VudD0lcyB1cGRhdGVkPSVzJyUoaSxmLmdldCgncnVsZXNfY291bnQnKSxmLmdldCgnbGFzdF91cGRhdGVkJykpKQogICAgZXhjZXB0OiBwYXNzCg==' | base64 -d > /tmp/force_refresh.py
-          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/force_refresh.py ${SERVER_USER}@${SERVER_IP}:/tmp/force_refresh.py
-          $SSH 'python3 /tmp/force_refresh.py; rm -f /tmp/force_refresh.py'
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MsanNvbix0aW1lCnB3PXN1YnByb2Nlc3MucnVuKFsnc3VkbycsJ2NhdCcsJy9ldGMvbHVja2Rucy9hZ2hfcGFzcyddLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MTApLnN0ZG91dC5zdHJpcCgpCkFHSD0naHR0cDovLzEyNy4wLjAuMTozMDAwJwpBVVRIPSdhZG1pbjonK3B3CmRlZiBhcGkocGF0aCxtZXRob2Q9J0dFVCcpOgogICAgcmV0dXJuIHN1YnByb2Nlc3MucnVuKFsnY3VybCcsJy1zJywnLW0nLCc0MCcsJy11JyxBVVRILCctWCcsbWV0aG9kLEFHSCtwYXRoXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTUwKS5zdGRvdXQKc3Q9YXBpKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKdHJ5OgogICAgZD1qc29uLmxvYWRzKHN0KQogICAgZm9yIGYgaW4gZC5nZXQoJ2ZpbHRlcnMnLFtdKToKICAgICAgICBwcmludCgnQkVGT1JFIGlkPSVzIGNvdW50PSVzIHVwZGF0ZWQ9JXMgdXJsPSVzJyUoZi5nZXQoJ2lkJyksZi5nZXQoJ3J1bGVzX2NvdW50JyksZi5nZXQoJ2xhc3RfdXBkYXRlZCcpLGYuZ2V0KCd1cmwnKSkpCmV4Y2VwdCBFeGNlcHRpb24gYXMgZTogcHJpbnQoJ3BhcnNlIGVycicsZSxzdFs6MjAwXSkKcHJpbnQoJ1JFRlJFU0ggcmVzcDonLGFwaSgnL2NvbnRyb2wvZmlsdGVyaW5nL3JlZnJlc2gnLCdQT1NUJylbOjgwXSkKZm9yIGkgaW4gcmFuZ2UoMjQpOgogICAgdGltZS5zbGVlcCgzKQogICAgc3Q9YXBpKCcvY29udHJvbC9maWx0ZXJpbmcvc3RhdHVzJykKICAgIHRyeToKICAgICAgICBkPWpzb24ubG9hZHMoc3QpCiAgICAgICAgZm9yIGYgaW4gZC5nZXQoJ2ZpbHRlcnMnLFtdKToKICAgICAgICAgICAgaWYgJ3J1bGVzLWxpdGUnIGluIChmLmdldCgndXJsJykgb3IgJycpOgogICAgICAgICAgICAgICAgcHJpbnQoJ0FGVEVSWyUwMmRdIGNvdW50PSVzIHVwZGF0ZWQ9JXMnJShpLGYuZ2V0KCdydWxlc19jb3VudCcpLGYuZ2V0KCdsYXN0X3VwZGF0ZWQnKSkpCiAgICBleGNlcHQ6IHBhc3MK' | base64 -d > /tmp/refresh2.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/refresh2.py ${SERVER_USER}@${SERVER_IP}:/tmp/refresh2.py
+          $SSH 'python3 /tmp/refresh2.py; rm -f /tmp/refresh2.py'
