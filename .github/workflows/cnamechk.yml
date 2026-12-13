@@ -1,4 +1,4 @@
-name: 只读诊断 - 源与缓存对比
+name: 只读诊断 - 列出zztfly全部规则
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: 源缓存对比(只读)
+      - name: 列出(只读)
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -20,6 +20,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3Msb3MKIyB1c2VyX3J1bGVzIOWGheWuuQpwPScvb3B0L2FkZ3VhcmRob21lL2NvbmYvQWRHdWFyZEhvbWUueWFtbCcKcj1zdWJwcm9jZXNzLnJ1bihbJ3N1ZG8nLCdjYXQnLHBdLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9MzApCmxpbmVzPXIuc3Rkb3V0LnNwbGl0bGluZXMoKQpwcmludCgnPT09IHVzZXJfcnVsZXMg5q61ICgxMTjotbcpID09PScpCmZvciBpIGluIHJhbmdlKDExNyxtaW4oMTM1LGxlbihsaW5lcykpKTogcHJpbnQoJyU0ZCAlcyclKGksbGluZXNbaV0pKQojIOS4ieS4quaWh+S7tuWvueavlApwcmludCgnPT09IOWQhOaWh+S7tiB6enRmbHkuY29tIC8gZmx5c2xlZXAuY24gLyBhcHBjZmcudi5xcS5jb20g5ZG95LitID09PScpCmZvciBmIGluIFsnL29wdC9sdWNrZG5zLXNpdGUvcnVsZXMtbGl0ZS50eHQnLCcvb3B0L2FkZ3VhcmRob21lL3dvcmsvZGF0YS9maWx0ZXJzLzE3OTU2MTE0MjcudHh0J106CiAgICBpZiBub3Qgb3MucGF0aC5leGlzdHMoZik6IGNvbnRpbnVlCiAgICBwcmludCgnLS0nLGYsb3MucGF0aC5nZXRzaXplKGYpLCdtdGltZScsX19pbXBvcnRfXygndGltZScpLmN0aW1lKG9zLnBhdGguZ2V0bXRpbWUoZikpKQogICAgZm9yIGsgaW4gWyd6enRmbHkuY29tJywnZmx5c2xlZXAuY24nLCdhcHBjZmcudi5xcS5jb20nLCdpcHNhZC5sLnFxLmNvbSddOgogICAgICAgIHJyPXN1YnByb2Nlc3MucnVuKFsnZ3JlcCcsJy1jJyxrLGZdLGNhcHR1cmVfb3V0cHV0PVRydWUsdGV4dD1UcnVlLHRpbWVvdXQ9NjApCiAgICAgICAgcHJpbnQoJyAgICUtMjBzICVzJyUoayxyci5zdGRvdXQuc3RyaXAoKSkpCg==' | base64 -d > /tmp/finalchk.py
-          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/finalchk.py ${SERVER_USER}@${SERVER_IP}:/tmp/finalchk.py
-          $SSH 'python3 /tmp/finalchk.py; rm -f /tmp/finalchk.py'
+          printf '%s' 'aW1wb3J0IHN1YnByb2Nlc3MKZj0nL29wdC9hZGd1YXJkaG9tZS93b3JrL2RhdGEvZmlsdGVycy8xNzk1NjExNDI3LnR4dCcKZm9yIGsgaW4gWyd6enRmbHkuY29tJywnZmx5c2xlZXAuY24nXToKICAgIHByaW50KCc9PT0nLGspCiAgICByPXN1YnByb2Nlc3MucnVuKFsnZ3JlcCcsayxmXSxjYXB0dXJlX291dHB1dD1UcnVlLHRleHQ9VHJ1ZSx0aW1lb3V0PTYwKQogICAgZm9yIGwgaW4gci5zdGRvdXQuc3BsaXRsaW5lcygpOiBwcmludCgnICAnLGwuc3RyaXAoKVs6MTAwXSkK' | base64 -d > /tmp/listzzt.py
+          scp -q -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 /tmp/listzzt.py ${SERVER_USER}@${SERVER_IP}:/tmp/listzzt.py
+          $SSH 'python3 /tmp/listzzt.py; rm -f /tmp/listzzt.py'
