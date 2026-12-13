@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9194 + 通配符 521 | 其中用户误杀放行 21 个
+! 纯域名 9391 + 通配符 521 | 其中用户误杀放行 21 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -134,6 +134,7 @@
 @@||9anime.vip^
 @@||9bis.net^
 @@||9cache.com^
+@@||9fbank.com^
 @@||9ketsuki.info^
 @@||9now.com.au^
 @@||9sblog.com^
@@ -271,6 +272,7 @@
 @@||addonbiz.com^
 @@||addons.opera.com^
 @@||addressvalidation.googleapis.com^
+@@||adebis.shinseibank.com^
 @@||adeth.cc^
 @@||adguard.com^
 @@||adguardpartner.com^
@@ -371,6 +373,7 @@
 @@||afreesms.com^
 @@||aftonbladet.se^
 @@||agazeta.com.br^
+@@||agility.citizensbank.com^
 @@||agoda.net^
 @@||ah-me.com^
 @@||ahcdn.com^
@@ -461,6 +464,7 @@
 @@||almayadeen.net^
 @@||almezoryae.com^
 @@||alnorum.xyz^
+@@||alpha.go.levelbank.com^
 @@||alphaapi.brandify.com^
 @@||alps.51y5.net^
 @@||alt-torrent.com^
@@ -824,9 +828,14 @@
 @@||app.bilibili.com^
 @@||app.biligame.com^
 @@||app.clarity.so^
+@@||app.commercialbank.53.com^
+@@||app.commercialbanknews.53.com^
 @@||app.datapacket.com^
 @@||app.focusmate.com^
 @@||app.freeinvoicebuilder.com^
+@@||app.go.bankintelligence.fiserv.com^
+@@||app.governmentbanking.53.com^
+@@||app.healthcarebanking.53.com^
 @@||app.home.360.cn^
 @@||app.huabao.360.cn^
 @@||app.hubspot.com^
@@ -834,8 +843,10 @@
 @@||app.hype.it^
 @@||app.impact.com^
 @@||app.khz.se^
+@@||app.link.livibank.com^
 @@||app.lyrebirdhealth.com^
 @@||app.market.xiaomi.com^
+@@||app.merchant.bankofamerica.com^
 @@||app.message.sonicwall.com^
 @@||app.mi.com^
 @@||app.netatmo.net^
@@ -851,6 +862,7 @@
 @@||app.veggly.net^
 @@||app.xiaomi.com^
 @@||app.zhuanzhuan.com^
+@@||app.zmail.zionsbank.com^
 @@||app.zoom.us^
 @@||app2.putgate.org^
 @@||appattest.apple.com^
@@ -973,6 +985,10 @@
 @@||assortedia-as.allarknow.online^
 @@||astatic.ccmbg.com^
 @@||astyle.alicdn.com^
+@@||at.deutsche-bank.de^
+@@||at.dslbank.de^
+@@||at.norisbank.de^
+@@||at.postbank.de^
 @@||ataide0.pingbash.com^
 @@||aternos.org^
 @@||athleanx.com^
@@ -1069,6 +1085,7 @@
 @@||b.cdnst.net^
 @@||b.kavanga.ru^
 @@||b.marfeelcache.com^
+@@||b.mibank.com^
 @@||b23.tv^
 @@||b3log.org^
 @@||b3logfile.com^
@@ -1094,12 +1111,18 @@
 @@||bamgrid.com^
 @@||bams.my.id^
 @@||bancobrasil.com.br^
+@@||bank.svb.com^
+@@||bankbridge.ai^
 @@||bankcomm.com^
+@@||banki.onet.pl^
 @@||banki.ru^
 @@||banking.ing.de^
 @@||banklive.net^
+@@||banklocal.net^
 @@||bankofamerica.com^
 @@||bankrespublika.az^
+@@||banks.adpinfo.com^
+@@||banktoday.de^
 @@||banma.com^
 @@||banmancounselling.com^
 @@||banner.customer.kyruus.com^
@@ -1367,6 +1390,7 @@
 @@||bulurum.com^
 @@||bundesliga.de^
 @@||bundle.ozon.ru^
+@@||bup.bankofamerica.com^
 @@||burnbutt.com^
 @@||burzowo.info^
 @@||business-credits.cc^
@@ -1719,6 +1743,7 @@
 @@||chat.doubao.com^
 @@||chat.openai.com^
 @@||chat.stream-io-api.com^
+@@||chatbot.akbank.com^
 @@||chatgpt.com^
 @@||chathispano.com^
 @@||chaturbate-video.xyz^
@@ -2018,19 +2043,24 @@
 @@||console.cloud.tencent.com^
 @@||console.huaweicloud.com^
 @@||console.statsig.com^
+@@||consorsbank.fr^
 @@||constantcontact.com^
 @@||consumerapp-1251779293.image.myqcloud.com^
 @@||contacts.icloud.com^
 @@||content-cdn.production-public.tubi.io^
 @@||content-push.googleapis.com^
 @@||content.adunity.com^
+@@||content.connexion.hellobank.fr^
+@@||content.connexion.monespace.hellobank.fr^
 @@||content.delta.com^
 @@||content.gap.com^
 @@||content.jwplatform.com^
 @@||content.pouet.net^
+@@||content.prev.connexion.hellobank.fr^
 @@||content.uplynk.com^
 @@||content.viralize.tv^
 @@||content.wazimo.com^
+@@||content22.citibankonline.com^
 @@||contentcenter-vali-drcn.dbankcdn.com^
 @@||contentx.me^
 @@||contract-miner.com^
@@ -2038,6 +2068,7 @@
 @@||conversion.im^
 @@||convincing-prettiest-firefly.quiknode.pro^
 @@||cookielaw.org^
+@@||cookies.capitalbankgroup.com^
 @@||coolapk-oss-image.oss-cn-hangzhou.aliyuncs.com^
 @@||coolermaster.com^
 @@||coolmathgames.com^
@@ -2151,6 +2182,7 @@
 @@||cryptorotator.website^
 @@||cryptowin.io^
 @@||crystalmark.info^
+@@||cs.bankmillennium.pl^
 @@||cs.silverpop.com^
 @@||csc-captcha-dre.security.dbankcloud.cn^
 @@||csdn.net^
@@ -2166,8 +2198,10 @@
 @@||cstaticdun.126.net^
 @@||cstnet.cn^
 @@||csub.edu^
+@@||csvt002.harrisbank.com^
 @@||ct.ddc.venmo.com.fpc.datadome.co^
 @@||ctldl.windowsupdate.com^
+@@||ctp1.bforbank.com^
 @@||ctrip.com^
 @@||ctv.ca^
 @@||cube.meituan.com^
@@ -2195,6 +2229,7 @@
 @@||cz.mrezadosa.com^
 @@||d.apkpure.com^
 @@||d.bmcx.com^
+@@||d.hypobank.ch^
 @@||d.ibtimes.co.uk^
 @@||d.ifengimg.com^
 @@||d.line-scdn.net^
@@ -2211,6 +2246,7 @@
 @@||d347cldnsmtg5x.cloudfront.net^
 @@||d3njgrq4uvb497.cloudfront.net^
 @@||d8rk54i4mohrb.cloudfront.net^
+@@||da.rabobank.nl^
 @@||daemon-hentai.com^
 @@||daemonanime.net^
 @@||dafideff.com^
@@ -2236,16 +2272,46 @@
 @@||dashboard.jwplayer.com^
 @@||dashboard.mgid.com^
 @@||dashi.163.com^
+@@||data.accionista.caixabank.com^
 @@||data.adpresenter.de^
+@@||data.alerts.business.deutsche-bank.de^
+@@||data.alerts.business.postbank.de^
+@@||data.alerts.deutsche-bank.de^
+@@||data.alerts.norisbank.de^
+@@||data.alerts.postbank.de^
 @@||data.alicloudccp.com^
+@@||data.business.deutsche-bank.de^
+@@||data.business.postbank.de^
+@@||data.clientes.caixabankpc.com^
 @@||data.dangbei.com^
+@@||data.dev-ajo.caixabank.com^
+@@||data.dev.business.deutsche-bank.de^
+@@||data.devbusiness.deutsche-bank.de^
+@@||data.devinvestmentbank.db.com^
+@@||data.devwealth.deutsche-bank.de^
+@@||data.inbank.it^
+@@||data.notification.investmentbank.db.com^
+@@||data.notification.openbank.com^
+@@||data.novedades.openbank.es^
 @@||data.onelap.cn^
 @@||data.service.paypal.com^
+@@||data.servicemail.danskebank.dk^
 @@||data.services.jetbrains.com^
 @@||data.simpleupload.net^
 @@||data.tnlycdn.com^
+@@||data.uat.alerts.business.deutsche-bank.de^
+@@||data.uat.alerts.deutsche-bank.de^
+@@||data.uat.business.deutsche-bank.de^
+@@||data.uat.business.postbank.de^
+@@||data.uat.test.sparebank1.no^
+@@||data.uatbusiness.deutsche-bank.de^
+@@||data.uatbusiness.postbank.de^
+@@||data.uatinvestmentbank.db.com^
+@@||data.uatwealth.deutsche-bank.de^
+@@||data.updates.openbank.com^
 @@||data.vivo.com^
 @@||data.vod.itc.cn^
+@@||data.wealth.deutsche-bank.de^
 @@||data.ximalaya.com^
 @@||data.youku.com^
 @@||datacloudmail.ru^
@@ -2270,6 +2336,9 @@
 @@||dce-frontoffice.imggaming.com^
 @@||dcinside.co.kr^
 @@||dcinside.com^
+@@||dcjm-tms.gestalterbank.de^
+@@||dcjm-tms.hannoversche-volksbank.de^
+@@||dcjm-tms.volksbank-stuttgart.de^
 @@||dcloud.net.cn^
 @@||dco.smartclip.net^
 @@||dcode.fr^
@@ -2465,6 +2534,7 @@
 @@||dogry.pl^
 @@||doka.guide^
 @@||dokuo666.blog98.fc2.com^
+@@||dollarbank.fmservice.com^
 @@||dolldivine.com^
 @@||dollsnews.com^
 @@||domains-ws.revved.com^
@@ -2635,6 +2705,7 @@
 @@||e.issuu.com^
 @@||e.mail.ru^
 @@||e.mp4.center^
+@@||e.synchronybank.com^
 @@||e3f49eaa46b57.cdn.sohucs.com^
 @@||e9china.net^
 @@||eapi.pcloud.com^
@@ -2670,8 +2741,12 @@
 @@||eden.org.tw^
 @@||edge-enterprise.activity.windows.com^
 @@||edge.activity.windows.com^
+@@||edge.bangkokbank.com^
+@@||edge.deutsche-bank.de^
 @@||edge.microsoft.com^
+@@||edge.norisbank.de^
 @@||edge.permutive.app^
+@@||edge.postbank.de^
 @@||edge1.certona.net^
 @@||edgeservices.bing.com^
 @@||edgesuite.net^
@@ -2734,10 +2809,37 @@
 @@||em-h.phncdn.com^
 @@||em.hk^
 @@||em.phncdn.com^
+@@||email.alerts.business.deutsche-bank.de^
+@@||email.alerts.business.postbank.de^
+@@||email.alerts.deutsche-bank.de^
+@@||email.alerts.norisbank.de^
+@@||email.alerts.postbank.de^
 @@||email.awscloud.com^
+@@||email.business.deutsche-bank.de^
+@@||email.business.postbank.de^
+@@||email.dev.business.deutsche-bank.de^
+@@||email.dev.news.deutsche-bank.de^
+@@||email.devbusiness.deutsche-bank.de^
+@@||email.devinvestmentbank.db.com^
+@@||email.devnews.deutsche-bank.de^
+@@||email.devnews.norisbank.de^
 @@||email.elitedangerous.com^
 @@||email.it^
+@@||email.news.deutsche-bank.de^
+@@||email.news.investmentbank.db.com^
+@@||email.news.norisbank.de^
+@@||email.news.postbank.de^
+@@||email.notification.investmentbank.db.com^
 @@||email.procook.co.uk^
+@@||email.uat.alerts.business.deutsche-bank.de^
+@@||email.uat.alerts.deutsche-bank.de^
+@@||email.uat.business.deutsche-bank.de^
+@@||email.uat.business.postbank.de^
+@@||email.uat.news.deutsche-bank.de^
+@@||email.uat.news.postbank.de^
+@@||email.uatbusiness.deutsche-bank.de^
+@@||email.uatbusiness.postbank.de^
+@@||email.uatinvestmentbank.db.com^
 @@||emailapi.zdbb.net^
 @@||emailnator.com^
 @@||emailregex.com^
@@ -2931,6 +3033,7 @@
 @@||fc-lc.xyz^
 @@||fc.lc^
 @@||fc2stream.tv^
+@@||fcbanking.fmservice.com^
 @@||fccbrea.org^
 @@||fce365.info^
 @@||fcportables.com^
@@ -3016,6 +3119,7 @@
 @@||firefaucet.win^
 @@||firefox.com.cn^
 @@||firmwaredrive.com^
+@@||firstbank.fmservice.com^
 @@||firstdirect.com^
 @@||firstonetv.net^
 @@||fisp.io^
@@ -3052,6 +3156,7 @@
 @@||forex-trnd.com^
 @@||forexrw7.com^
 @@||forgeofempires.com^
+@@||forms.bankersalmanac.com^
 @@||forms.ministryforms.net^
 @@||forms.tildaapi.com^
 @@||formula.ifz.ru^
@@ -3292,6 +3397,7 @@
 @@||gelbooru.com^
 @@||gemini.google.com^
 @@||generacionretro.net^
+@@||genesisbank.com^
 @@||genesyslogic.com^
 @@||gennarino.org^
 @@||genshin.hoyoverse.com^
@@ -3370,6 +3476,8 @@
 @@||global.localizecdn.com^
 @@||global.ssl.fastly.net^
 @@||globalatlanticannuity.com^
+@@||globalbank.us^
+@@||globalbanking.wolterskluwer.com^
 @@||globaltvapp.net^
 @@||globe24.cz^
 @@||globecharge.com^
@@ -3386,6 +3494,7 @@
 @@||go.bluelinknow.com^
 @@||go.com^
 @@||go.gov.il^
+@@||go.keybankcenter.com^
 @@||go.kr^
 @@||go.marzaent.com^
 @@||go.scorptec.com.au^
@@ -3510,6 +3619,7 @@
 @@||h5static.cc.163.com^
 @@||h5static.kuwo.cn^
 @@||haafedk2.com^
+@@||haaranalyse.bankofhair.de^
 @@||haaretz.co.il^
 @@||haaretz.com^
 @@||habbokritik.de^
@@ -3519,6 +3629,7 @@
 @@||haddozws.atlantaserver.me^
 @@||hadoantv.com^
 @@||haichaobiao.com^
+@@||hairanalysis.bankofhair.eu^
 @@||haiwai.com^
 @@||hakanayas.blogspot.com^
 @@||hakie.net^
@@ -3548,10 +3659,12 @@
 @@||happymh.com^
 @@||happypancake.se^
 @@||happyride.se^
+@@||harbor.freestorefoodbank.org^
 @@||hardwarezone.com.sg^
 @@||hartico.tv^
 @@||harvard.edu^
 @@||hatauzmani.com^
+@@||hausbank-ssk-cuxhaven.de^
 @@||havoc-os.com^
 @@||havuc4.shop^
 @@||hayrirsds24.cfd^
@@ -3622,6 +3735,7 @@
 @@||hh010.com^
 @@||hhgregg.com^
 @@||hhkungfu.tv^
+@@||hi.wooribank.com^
 @@||hideandseek.world^
 @@||hidencloud.com^
 @@||hidive.com^
@@ -3818,6 +3932,7 @@
 @@||id.tmtm.ru^
 @@||id.zaloapp.com^
 @@||id1.cloud.huawei.com^
+@@||ida.webank.com^
 @@||idahostatesman.com^
 @@||idealsilhouette.com^
 @@||identity.apple.com^
@@ -3867,6 +3982,8 @@
 @@||im.soulapp.cn^
 @@||image.9game.cn^
 @@||image.coolapk.com^
+@@||image.kfw-entwicklungsbank.de^
+@@||image.kfw-ipex-bank.de^
 @@||image.mp3.zdn.vn^
 @@||image.quark.cn^
 @@||image.shutterstock.com^
@@ -3880,10 +3997,12 @@
 @@||images.audycje.tokfm.pl^
 @@||images.bestbuy.com^
 @@||images.boosty.to^
+@@||images.e.hillsbank.com^
 @@||images.fm.tuba.pl^
 @@||images.gmanetwork.com^
 @@||images.google.cn^
 @@||images.google.com.hk^
+@@||images.info.resursbank.se^
 @@||images.intellicast.com^
 @@||images.macrumors.com^
 @@||images.nvidiagrid.net^
@@ -4012,6 +4131,9 @@
 @@||inews.gtimg.com^
 @@||infinityfree.com^
 @@||info-desk.co.za^
+@@||info.bankintelligence.fiserv.com^
+@@||info.rewards.commercebank.com^
+@@||info.tidbank.no^
 @@||info.zb.qq.com^
 @@||infobel.com^
 @@||infodifesa.it^
@@ -4019,6 +4141,7 @@
 @@||infolink.pavv.co.kr^
 @@||inforge.net^
 @@||informatikamu.id^
+@@||information.atlanticunionbank.com^
 @@||informazionefiscale.it^
 @@||infotel.ca^
 @@||infowars.com^
@@ -4291,6 +4414,7 @@
 @@||kapsamaharitasi.turktelekom.com.tr^
 @@||karanpc.com^
 @@||karaoke-tutor.com^
+@@||karasserybank.com^
 @@||kargoist.com^
 @@||karwan.tv^
 @@||kaspersky.com^
@@ -4572,6 +4696,8 @@
 @@||linguatec.org^
 @@||link-to.net^
 @@||link.adtidy.org^
+@@||link.healthbank.io^
+@@||link.lloydsbank.com^
 @@||link.mcmod.cn^
 @@||link.meet5.net^
 @@||link.morningbrew.com^
@@ -4583,8 +4709,11 @@
 @@||linkjust.com^
 @@||linkneverdie.com^
 @@||linkpoi.me^
+@@||links.commercialemails.lloydsbank.com^
 @@||links.e.theatlantic.com^
+@@||links.emails.international.lloydsbank.com^
 @@||links.getblueshift.com^
+@@||links.insurance.lloydsbank.com^
 @@||linksaya.com^
 @@||linksflys.com^
 @@||linkvertise.download^
@@ -4992,6 +5121,7 @@
 @@||mdmenrollment.apple.com^
 @@||mdnplay.dev^
 @@||mdpr.jp^
+@@||mdws.cwbank.com^
 @@||me-api.jd.com^
 @@||mealcold.com^
 @@||mealty.ru^
@@ -5157,6 +5287,10 @@
 @@||missoulian.com^
 @@||mistermodzzforum.space^
 @@||mistore.jp^
+@@||mit.deutsche-bank.de^
+@@||mit.deutschebank.be^
+@@||mit.dslbank.de^
+@@||mit.postbank.de^
 @@||mitaku.net^
 @@||mitsubishiclub.cz^
 @@||mitti.se^
@@ -5510,6 +5644,7 @@
 @@||nextcloud.com^
 @@||nextstream.org^
 @@||nextwavepathfinders.xyz^
+@@||nexus.tdbank.com^
 @@||nfl.com^
 @@||nflcdn.com^
 @@||nhentai.com^
@@ -5590,6 +5725,9 @@
 @@||nq-api.net^
 @@||nrc.nl^
 @@||ns.itunes.apple.com^
+@@||nsc.iombank.com^
+@@||nsc.ulsterbank.com^
+@@||nsc.ulsterbank.ie^
 @@||nsfw.xxx^
 @@||nsl.pincrux.com^
 @@||nthu.edu.tw^
@@ -5714,6 +5852,8 @@
 @@||omggamer.com^
 @@||omglyrics.com^
 @@||omhm.qc.ca^
+@@||omni.cn.saxobank.com^
+@@||omni.synchronybank.com^
 @@||omofun.link^
 @@||omutulove.blog.fc2.com^
 @@||omutulove.seesaa.net^
@@ -5850,6 +5990,9 @@
 @@||p1-lm.adbkwai.com^
 @@||p1-sign.douyinpic.com^
 @@||p1-tt.byteimg.com^
+@@||p1.danskebank.dk^
+@@||p1.danskebank.fi^
+@@||p1.danskebank.ie^
 @@||p1.douyinpic.com^
 @@||p1.meituan.net^
 @@||p11-sign.douyinpic.com^
@@ -5859,6 +6002,11 @@
 @@||p16-tiktokcdn-com.akamaized.net^
 @@||p2-game.kskwai.com^
 @@||p2-lm.adbkwai.com^
+@@||p2.danskebank.dk^
+@@||p2.danskebank.fi^
+@@||p2.danskebank.ie^
+@@||p2.danskebank.no^
+@@||p2.danskebank.se^
 @@||p26-sign.bdxiguaimg.com^
 @@||p26-sign.douyinpic.com^
 @@||p26-sign.toutiaoimg.com^
@@ -5925,7 +6073,10 @@
 @@||p9.douyinpic.com^
 @@||package.wallpaper.cdn.pandora.xiaomi.com.lan^
 @@||packagebssdlbig.tx.kugou.com^
+@@||pages.connect.columbiabank.com^
+@@||pages.contact.umpquabank.com^
 @@||pages.dev^
+@@||pages.e.chooseumpquabank.com^
 @@||pages.github.com^
 @@||pahe.plus^
 @@||pakkotoisto.com^
@@ -6292,6 +6443,7 @@
 @@||pravo.by^
 @@||praxis-jugendarbeit.de^
 @@||prdnews.com^
+@@||prealpha.go.levelbank.com^
 @@||prebid-asia.creativecdn.com^
 @@||prebid.revbid.net^
 @@||prebid.smilewanted.com^
@@ -6322,6 +6474,7 @@
 @@||prod.sfm.geforcenow.nvidiagrid.net^
 @@||prod.sixthcontinent.com^
 @@||production-public.tubi.io^
+@@||products.gobankingrates.com^
 @@||professionaltutorial.com^
 @@||profhalazayed.gnomio.com^
 @@||profile-avatar.csdnimg.cn^
@@ -6539,6 +6692,7 @@
 @@||readmoo.com^
 @@||readpai.com^
 @@||readstatic.zhulang.com^
+@@||ready.capitalbankgroup.com^
 @@||readyssh.net^
 @@||real.de^
 @@||realclearpolitics.com^
@@ -6588,6 +6742,8 @@
 @@||reklama.studio^
 @@||reklama5.mk^
 @@||relampagomovies.com^
+@@||relay.bankofbotetourt.com^
+@@||relay.southatlantic.bank^
 @@||release.liuyun.io^
 @@||relmz.io^
 @@||remembering.ca^
@@ -6595,6 +6751,7 @@
 @@||remodelista.com^
 @@||ren.tv^
 @@||renault.de^
+@@||renaultbankdirekt.efscle.com^
 @@||rencah.com^
 @@||render-prod-backup-tile.amap.com^
 @@||render.amap.com^
@@ -6795,6 +6952,7 @@
 @@||sankei.co.jp^
 @@||sanspo.com^
 @@||santafenewmexican.com^
+@@||santanderbank.fr^
 @@||sanyonews.jp^
 @@||saomiao.51240.com^
 @@||saomiao.bmcx.com^
@@ -6887,6 +7045,7 @@
 @@||secure.moneygram.com^
 @@||secure.selfwealth.com.au^
 @@||securecard.jp^
+@@||secureforms.bankersalmanac.com^
 @@||securegames.iwin.com^
 @@||secureimage.securedataimages.com^
 @@||securenetsystems.net^
@@ -6927,12 +7086,14 @@
 @@||serve.adclixx.net^
 @@||serve.adtrackers.net^
 @@||serve.bannertrack.net^
+@@||server.maquininhasz7bank.com^
 @@||serverssh.net^
 @@||serverstatus.apple.com^
 @@||service-public.fr^
 @@||service.4gtv.tv^
 @@||service.apport.net^
 @@||service.collarity.com^
+@@||service.hcob-bank.de^
 @@||service.mkey.163.com^
 @@||service.oneplus.com^
 @@||service.vivo.com^
@@ -7114,6 +7275,8 @@
 @@||smp-device-content.apple.com^
 @@||smp.sankei.co.jp^
 @@||sms-receive-online.com^
+@@||sms.business.deutsche-bank.de^
+@@||sms.business.postbank.de^
 @@||sms24.me^
 @@||smscodeonline.com^
 @@||smsks1.cmpassport.com^
@@ -7242,11 +7405,17 @@
 @@||srv.android.shouji.sogou.com^
 @@||srv.omgplay.biz^
 @@||srv024.service.canada.ca^
+@@||ss.bankingreview.nl^
 @@||ss.map.baidu.com^
 @@||ss.phncdn.com^
+@@||ss.probanker.no^
+@@||ss.thaicreditbank.com^
 @@||ss.tuffoonaskant.com^
 @@||ssai.aniview.com^
 @@||ssante.com^
+@@||sscapi.outerbanksjeeprentals.com^
+@@||ssdc.easybank.at^
+@@||ssg.isabellabank.com^
 @@||sshconect.com.br^
 @@||ssj-1256119282.cos.ap-guangzhou.myqcloud.com^
 @@||ssl-images-amazon.com^
@@ -7408,6 +7577,10 @@
 @@||stats.wnba.com^
 @@||status.deepseek.com^
 @@||stawritecdn.yuewen.com^
+@@||stbg.bankonline.sboff.com^
+@@||stbg.standardbank.cd^
+@@||stbg.standardbank.com^
+@@||stbg.standardbank.mu^
 @@||stcaimcu.com^
 @@||stdpay.inicis.com^
 @@||steamcn.com^
@@ -7526,6 +7699,7 @@
 @@||support.vivo.com^
 @@||support.weixin.qq.com^
 @@||supportcanon.com^
+@@||supporters.redbankgreen.com^
 @@||supremejav.com^
 @@||suratkargo.com.tr^
 @@||surfguru.com^
@@ -7538,8 +7712,13 @@
 @@||suwonlib.go.kr^
 @@||sv1.fluxcedene.net^
 @@||svapo.it^
+@@||svi.online.sberbank.ru^
 @@||svipvids.com^
+@@||swa.asnbank.nl^
+@@||swa.devolksbank.nl^
 @@||swa.mail.ru^
+@@||swa.regiobank.nl^
+@@||swa.snsbank.nl^
 @@||swap.stu.126.net^
 @@||swapsmut.com^
 @@||swcdn.apple.com^
@@ -7635,6 +7814,7 @@
 @@||tchibo.de^
 @@||teachertube.com^
 @@||teachoo.com^
+@@||teal.openbank.com^
 @@||teambition.com^
 @@||teamos.xyz^
 @@||teams.live.com^
@@ -7701,6 +7881,7 @@
 @@||terashare.me^
 @@||terminvereinbarung.leipzig.de^
 @@||tesco.com^
+@@||test.go.provident.bank^
 @@||test.nextdns.io^
 @@||test.profitsfly.com^
 @@||testufo.com^
@@ -7938,6 +8119,7 @@
 @@||tracktor.in^
 @@||tracktrace.delivery^
 @@||tractorshed.com^
+@@||tradabank.com^
 @@||tradingref.com^
 @@||tradingview.com^
 @@||traductionjeux.com^
@@ -8149,7 +8331,10 @@
 @@||universoformulas.com^
 @@||unlockapk.com^
 @@||unpkg.zhimg.com^
+@@||unsub.markadsmal.islandsbanki.is^
+@@||unsubscribe.interbank.pe^
 @@||unsubscribe.lhinsights.com^
+@@||unsubscribe.updates.openbank.com^
 @@||uop.quark.cn^
 @@||uosdk.biligame.com^
 @@||up-load.io^
@@ -8430,6 +8615,7 @@
 @@||visa.com^
 @@||visionias.net^
 @@||visitmama.com^
+@@||visor.sberbank.ru^
 @@||vita-water.ru^
 @@||viu.com^
 @@||viu.tv^
@@ -8499,7 +8685,9 @@
 @@||vviruslove.com^
 @@||vxxx.com^
 @@||w2g.tv^
+@@||w3.aktionaersbank.de^
 @@||w3spy.org^
+@@||wa.devolksbank.nl^
 @@||waa-pa.clients6.google.com^
 @@||waaw.tv^
 @@||waccoe.com^
@@ -8560,18 +8748,25 @@
 @@||web-cloud-new.foreks.com^
 @@||web-sdk.segmentify.com^
 @@||web.any.do^
+@@||web.bankofscotland.de^
 @@||web.basemark.com^
+@@||web.hikari-softbank.com^
 @@||web.map-m.com^
 @@||web.np.playstation.com^
 @@||web.saavncdn.com^
 @@||web.skype.com^
 @@||web.snrbox.com^
 @@||web.telegram.org^
+@@||web.uat.test.sparebank1.no^
 @@||web.whatsapp.com^
 @@||web.zmaps-api.com^
 @@||web1s.asia^
 @@||webapi.amap.com^
 @@||webapi.ctfile.com^
+@@||webapp.epost.rhbank.no^
+@@||webapp.epost.sparebank1oa.no^
+@@||webapp.post.sr-bank.no^
+@@||webapp.uat.test.sparebank1.no^
 @@||webapps.mimikko.cn^
 @@||webassistanceita.com^
 @@||webaudioapi.com^
@@ -8687,6 +8882,7 @@
 @@||wodenongtian.com^
 @@||wojtekczytawh40k.blogspot.com^
 @@||womensrunning.com^
+@@||won.wooribank.com^
 @@||word-count-tool.com^
 @@||wordgames.com^
 @@||wordlegame.org^
@@ -8761,6 +8957,7 @@
 @@||www.apple.com^
 @@||www.apple.com.cn^
 @@||www.appleiphonecell.com^
+@@||www.bankofcounty.com^
 @@||www.bilibili.com^
 @@||www.biligame.com^
 @@||www.bing.com^
