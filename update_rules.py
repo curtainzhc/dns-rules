@@ -665,6 +665,17 @@ USER_ALLOW |= {
 #   mcgi.v.qq.com（移动 CGI 接口）
 # 只精确放行这 3 个功能域；l.qq.com 系列 P2P/上报域及 gdt/e.qq.com 广告继续拦截。
 USER_ALLOW |= {"appcfg.v.qq.com", "m.v.qq.com", "mcgi.v.qq.com"}
+# 2026-12-14 01:45 实测根因：上面这些精确域放行之所以不生效，是因为服务器 filter 里
+# 还有 ||zztfly.com^ / ||flysleep.cn^ / ||l.qq.com^ 三条父域整拦规则，把放行的子域
+# 又连坐拦回 0.0.0.0（对照 cmpassport.com 整域放行成功，正是因为其父域规则被移除；
+# 高德/彩云精确域放行成功，是因为其父域本就无整拦规则）。
+# 采用「去父域整拦 + 保留/补回精确广告子域」方案：父域加入 BLOCK_OVERBLOCK_ROOTS
+# 在 add() 源头剔除整域规则，旗下具体子域规则照常收录；不能整域放行，否则
+# ipsad.l.qq.com / m-adnet.flysleep.cn 等广告子域会一起漏拦。
+BLOCK_OVERBLOCK_ROOTS |= {"zztfly.com", "flysleep.cn", "l.qq.com"}
+# 补回父域剔除后可能失去覆盖的广告子域（750万档价值裁剪可能已把这两条挤出，
+# 加进 AD_FORCE 强制置顶拦截，确保去父域后广告拦截能力不下降）。
+AD_FORCE |= {"ipsad.l.qq.com", "m-adnet.flysleep.cn"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
