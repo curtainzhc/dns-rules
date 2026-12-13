@@ -648,6 +648,23 @@ USER_ALLOW |= {"gather.colorfulclouds.net", "meteorology.caiyuncdn.com"}
 # rcs/config2/log2 等认证子域全部失败；天影ADS白名单源本就放行 www/wap/verify
 # 等核心认证域，源库自相矛盾。该域旗下均为账号功能域、无广告素材子域，整域放行。
 USER_ALLOW |= {"cmpassport.com"}
+# 2026-12-14 01:19 用户反馈中国移动「切换用户仍没反应」：cmpassport 整域放行已生效
+# （实测返回真实 IP），但切换账号还要走另一批认证接口，仍被拦成 0.0.0.0：
+#   api-auth / cdn-api-auth / log-auth .zztfly.com、.flysleep.cn
+# 这 6 个是账号认证功能子域。注意 zztfly.com / flysleep.cn 旗下混有广告域
+# （m-adnet.flysleep.cn 等），因此只精确放行这 6 个 auth 子域，不放父域，
+# cfgc/upc/fdl 等非认证子域及广告子域规则照常保留。
+USER_ALLOW |= {
+    "api-auth.zztfly.com", "cdn-api-auth.zztfly.com", "log-auth.zztfly.com",
+    "api-auth.flysleep.cn", "cdn-api-auth.flysleep.cn", "log-auth.flysleep.cn",
+}
+# 2026-12-14 01:19 用户反馈腾讯视频「加载很慢」：播放核心域（vv/info/pbaccess/
+# playproxy.video.qq.com）实测正常，但 App 配置与接口域被精确规则拦成 0.0.0.0：
+#   appcfg.v.qq.com（App 启动配置，最可能导致加载慢）
+#   m.v.qq.com（移动 H5 主站）
+#   mcgi.v.qq.com（移动 CGI 接口）
+# 只精确放行这 3 个功能域；l.qq.com 系列 P2P/上报域及 gdt/e.qq.com 广告继续拦截。
+USER_ALLOW |= {"appcfg.v.qq.com", "m.v.qq.com", "mcgi.v.qq.com"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
