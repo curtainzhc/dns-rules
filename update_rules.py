@@ -740,12 +740,6 @@ USER_ALLOW = {"restapi.amap.com", "restsdk.amap.com", "store.is.autonavi.com"}
 # 根域 colorfulclouds.net / caiyuncdn.com 实测均正常，属精确域误杀，只放这两个精确子域，
 # 不放父域，旗下广告/统计子域规则照常保留。
 USER_ALLOW |= {"gather.colorfulclouds.net", "meteorology.caiyuncdn.com"}
-# 2026-12-14 12:31 用户反馈 iPhone「重置密码」报「验证失败·连接服务器时出现问题」：
-# aidc.apple.com 是 Apple ID 身份证书服务（AuthKit createCertificate/fetchCertificate），
-# 被源以 hosts 式 0.0.0.0 aidc.apple.com 整域拦截。12:15~12:38 实测该域被拦 44 次，
-# 为同期被拦次数最多的域；同期 gsa/appleid/gateway.icloud 等认证域均正常放行，仅此一条被拦。
-# 精确剔除单条，iadsdk/api-adservices 等 Apple 广告域保持拦截，不放 apple.com 父域。
-USER_ALLOW |= {"aidc.apple.com"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
