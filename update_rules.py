@@ -565,6 +565,26 @@ def write_change(meta, old_meta, items):
     }
     atomic_write(os.path.join(DATA, "change.json"), json.dumps(change, ensure_ascii=False, indent=2))
 
+    # 每轮更新详情累积到 change-history.jsonl（一行一轮，永久保留，不被覆盖）。
+    # change.json 仍只放最近一轮，供站点/脚本消费；历史单独成档，便于回溯各源增减。
+    hist_path = os.path.join(DATA, "change-history.jsonl")
+    hist_line = json.dumps(change, ensure_ascii=False)
+    existing = []
+    if os.path.exists(hist_path):
+        try:
+            with open(hist_path, "r", encoding="utf-8") as _f:
+                existing = [ln for ln in _f.read().splitlines() if ln.strip()]
+        except Exception:
+            existing = []
+    # 幂等：内容完全相同（同一轮重跑）则覆盖该行，不重复追加。
+    # 用整行内容而非 time+event 判断，避免同一分钟内两轮真实更新被误合并。
+    if hist_line in existing:
+        existing[existing.index(hist_line)] = hist_line
+    else:
+        existing.append(hist_line)
+    with open(hist_path, "w", encoding="utf-8") as _f:
+        _f.write("\n".join(existing) + "\n")
+
 
 # ===== 2026-12-09 全量还原（按用户要求关闭全部人工干预）=====
 # 下面四个集合全部清空：
