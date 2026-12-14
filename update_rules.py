@@ -740,6 +740,11 @@ USER_ALLOW = {"restapi.amap.com", "restsdk.amap.com", "store.is.autonavi.com"}
 # 根域 colorfulclouds.net / caiyuncdn.com 实测均正常，属精确域误杀，只放这两个精确子域，
 # 不放父域，旗下广告/统计子域规则照常保留。
 USER_ALLOW |= {"gather.colorfulclouds.net", "meteorology.caiyuncdn.com"}
+# 2026-12-14 15:46 用户反馈 iOS 国际版 bilibili 视频详情页「简介和评论区加载很久」：
+# grpc.biliapi.net 是 B 站国际版 gRPC 接口（简介/评论数据）。天影白名单源已 @@ 放行，
+# 但本文件 _ABR_RESTORE_TXT 把它当广告父域剔除，导致天影拦截源 ||biliapi.net^ 整域生效。
+# 客户端实测 427 次请求被拦，用户加白后秒加载。精确放行单条，biliapi.net 其余广告子域照常拦。
+USER_ALLOW |= {"grpc.biliapi.net"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
@@ -1961,7 +1966,6 @@ googlevideo.com
 gorillanation.com
 grapeshot.co.uk
 grinx.designboom.com
-grpc.biliapi.net
 gsp0.baidu.com
 gsp1.baidu.com
 gstatic.com
