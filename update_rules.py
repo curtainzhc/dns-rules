@@ -16,7 +16,7 @@ GitHub runner 在境外，raw.githubusercontent.com 直连即可，无需代理�
    - 严禁改成对母集做硬切片来凑数——那会打乱价值排序、丢掉高价值拦截。
 =============================================================================
 """
-import os, re, json, time, gc, urllib.request, concurrent.futures
+import os, re, json, time, gc, sys, hashlib, urllib.request, concurrent.futures
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "data", "raw")
@@ -348,6 +348,48 @@ def fetch_one(num, name, url):
     if os.path.exists(out) and os.path.getsize(out) > 0:
         return num, False, -os.path.getsize(out)   # 沿用上次缓存
     return num, False, 0
+
+def compute_input_fingerprint():
+    """计算本轮「输入」指纹：所有源文件内容 + 脚本自身 + 源清单。
+    三者任一变化都会让指纹改变 → 触发重新生成。
+    - 源内容变化：上游规则更新了，必须重新生成
+    - 脚本自身变化：改了误杀放行/拦截等配置，必须重新生成
+    - urls.txt 变化：增删了规则源，必须重新生成
+    只有三者都没变，才认为是「无变化」可跳过。"""
+    h = hashlib.sha256()
+    # 源文件内容（按文件名排序，保证稳定）
+    for fn in sorted(os.listdir(RAW)):
+        p = os.path.join(RAW, fn)
+        if not os.path.isfile(p):
+            continue
+        h.update(fn.encode("utf-8"))
+        with open(p, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+    # 脚本自身（配置改动）
+    with open(os.path.abspath(__file__), "rb") as f:
+        h.update(f.read())
+    # 源清单（增删源）
+    urls_p = os.path.join(BASE, "urls.txt")
+    if os.path.exists(urls_p):
+        with open(urls_p, "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()
+
+STATE_PATH = os.path.join(DATA, "sync-state.json")
+
+def load_state():
+    try:
+        with open(STATE_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+def save_state(fp):
+    st = load_state()
+    st["fingerprint"] = fp
+    st["last_build_ts"] = int(time.time())
+    atomic_write(STATE_PATH, json.dumps(st, ensure_ascii=False, indent=2))
 
 def fetch_all():
     items = load_urls()
@@ -3530,9 +3572,21 @@ def build(fetch_res=None):
 if __name__ == "__main__":
     t0 = time.time()
     fetch_res, items = fetch_all()
+
+    # === 跟着变化走：源内容/脚本/源清单都没变，就跳过本轮，不重复生成和推送 ===
+    cur_fp = compute_input_fingerprint()
+    prev_fp = load_state().get("fingerprint")
+    # FORCE_UPDATE=1 可强制跑一轮（手动排查/首次建档用）；否则指纹一致即跳过
+    force = os.environ.get("FORCE_UPDATE", "") == "1"
+    if prev_fp == cur_fp and not force:
+        # 无变化：不写任何文件、不留脏工作区，直接跳过
+        print(f"源与配置均无变化（指纹 {cur_fp[:12]}），跳过本轮生成。耗时 {time.time()-t0:.0f}s", flush=True)
+        sys.exit(2)   # 退出码 2 = 无变化跳过，工作流据此跳过后续提交/发布/推送
+
     ok = sum(1 for n, s, b in fetch_res if s)
     for num in SPECIAL_NUMS:
         name = items.get(num, (str(num),))[0]
         print(f"  [{num}] {name} 转换 {convert_special(num, name)} 条", flush=True)
     meta = build(fetch_res)
+    save_state(cur_fp)   # 生成成功才记录指纹 + 构建时间
     print(f"更新完成: 源 {ok}/{len(fetch_res)} 成功, 规则 {meta['total']:,}, 耗时 {time.time()-t0:.0f}s", flush=True)

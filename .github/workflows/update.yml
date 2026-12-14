@@ -43,24 +43,36 @@ jobs:
             rules-raw-v1-
 
       - name: 拉取原项目并合并去重（失败自动重试2次）
+        id: build
         run: |
+          set +e
           for i in 1 2 3; do
             echo "===== 第 $i 次尝试 ====="
-            if python3 update_rules.py; then
+            python3 update_rules.py
+            rc=$?
+            if [ "$rc" -eq 2 ]; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              echo "源与配置均无变化，跳过本轮"
+              exit 0
+            fi
+            if [ "$rc" -eq 0 ]; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
               echo "更新成功"
               exit 0
             fi
-            echo "第 $i 次失败，30 秒后重试"
+            echo "第 $i 次失败(rc=$rc)，30 秒后重试"
             sleep 30
           done
           echo "3 次均失败" >&2
           exit 1
+          exit 1
 
       - name: 提交小文件（白名单/元数据）
+        if: steps.build.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/allow.txt data/meta.json data/change.json data/更新记录.txt
+          git add data/allow.txt data/meta.json data/change.json data/更新记录.txt data/sync-state.json
           if git diff --cached --quiet; then
             echo "小文件无变化，跳过提交"
           else
@@ -78,6 +90,7 @@ jobs:
           fi
 
       - name: 上传全量与精简版到 Release（超 Git 单文件限制）
+        if: steps.build.outputs.changed == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: full-rules
@@ -93,7 +106,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 推送750万规则到服务器（直连，绕开代理）
-        if: success()
+        if: success() && steps.build.outputs.changed == 'true'
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
