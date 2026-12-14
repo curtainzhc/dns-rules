@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-14 16:05",
+  "time": "2026-12-14 18:30",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12205417,
-    "old": 12205339,
-    "delta": 78
+    "new": 12208808,
+    "old": 12205417,
+    "delta": 3391
   },
   "lite": {
     "new": 7500000,
@@ -19,24 +19,101 @@
   },
   "src_changed": [
     {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 880,
-      "new": 998,
-      "delta": 118
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 11,
+      "new": 3301,
+      "delta": 3290
+    },
+    {
+      "num": "03",
+      "name": "anti-AD",
+      "old": 86667,
+      "new": 85058,
+      "delta": -1609
+    },
+    {
+      "num": "19",
+      "name": "AdRules-plus",
+      "old": 3913,
+      "new": 4659,
+      "delta": 746
+    },
+    {
+      "num": "06",
+      "name": "GOODBYEADS拦截",
+      "old": 41874,
+      "new": 42581,
+      "delta": 707
+    },
+    {
+      "num": "01",
+      "name": "天影ADS拦截",
+      "old": 121275,
+      "new": 121573,
+      "delta": 298
+    },
+    {
+      "num": "04",
+      "name": "217heidai",
+      "old": 54740,
+      "new": 54618,
+      "delta": -122
     },
     {
       "num": "38",
       "name": "OISD-Big",
-      "old": 33,
-      "new": 20,
-      "delta": -13
+      "old": 20,
+      "new": 99,
+      "delta": 79
     },
     {
-      "num": "17",
-      "name": "666rules",
-      "old": 8019,
-      "new": 8018,
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 514320,
+      "new": 514325,
+      "delta": 5
+    },
+    {
+      "num": "91",
+      "name": "rentianyu-AdSet",
+      "old": 234,
+      "new": 230,
+      "delta": -4
+    },
+    {
+      "num": "21",
+      "name": "hagezi-tif",
+      "old": 826172,
+      "new": 826168,
+      "delta": -4
+    },
+    {
+      "num": "10",
+      "name": "EasyPrivacy",
+      "old": 9926,
+      "new": 9923,
+      "delta": -3
+    },
+    {
+      "num": "46",
+      "name": "OISD-Small",
+      "old": 0,
+      "new": 3,
+      "delta": 3
+    },
+    {
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 0,
+      "new": 2,
+      "delta": 2
+    },
+    {
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 9172099,
+      "new": 9172098,
       "delta": -1
     }
   ]
