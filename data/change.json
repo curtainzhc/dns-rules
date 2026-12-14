@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-14 12:37",
+  "time": "2026-12-14 13:00",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12213446,
-    "old": 12211406,
-    "delta": 2040
+    "new": 12205137,
+    "old": 12213446,
+    "delta": -8309
   },
   "lite": {
     "new": 7500000,
@@ -13,143 +13,122 @@
     "delta": 0
   },
   "allow": {
-    "new": 9913,
-    "old": 9912,
-    "delta": 1
+    "new": 9912,
+    "old": 9913,
+    "delta": -1
   },
   "src_changed": [
     {
       "num": "41",
       "name": "trli-Pro",
-      "old": 9176965,
-      "new": 9179810,
-      "delta": 2845
-    },
-    {
-      "num": "21",
-      "name": "hagezi-tif",
-      "old": 826988,
-      "new": 826172,
-      "delta": -816
-    },
-    {
-      "num": "23",
-      "name": "hagezi-gambling",
-      "old": 690802,
-      "new": 690864,
-      "delta": 62
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 50181,
-      "new": 50240,
-      "delta": 59
+      "old": 9179810,
+      "new": 9171807,
+      "delta": -8003
     },
     {
       "num": "59",
       "name": "PhishingArmy",
-      "old": 1035,
-      "new": 978,
-      "delta": -57
+      "old": 978,
+      "new": 187,
+      "delta": -791
     },
     {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 74,
-      "new": 29,
-      "delta": -45
+      "num": "69",
+      "name": "StevenBlack",
+      "old": 185,
+      "new": 39,
+      "delta": -146
     },
     {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 514280,
-      "new": 514321,
-      "delta": 41
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 45,
-      "new": 18,
-      "delta": -27
-    },
-    {
-      "num": "04",
-      "name": "217heidai",
-      "old": 54564,
-      "new": 54579,
-      "delta": 15
-    },
-    {
-      "num": "79",
-      "name": "hagezi-AntiPiracy",
-      "old": 59504,
-      "new": 59511,
-      "delta": 7
-    },
-    {
-      "num": "17",
-      "name": "666rules",
-      "old": 8014,
-      "new": 8020,
-      "delta": 6
-    },
-    {
-      "num": "89",
-      "name": "1Hosts-Xtra",
-      "old": 590203,
-      "new": 590197,
-      "delta": -6
+      "num": "70",
+      "name": "hagezi-Normal",
+      "old": 88,
+      "new": 2,
+      "delta": -86
     },
     {
       "num": "35",
       "name": "hagezi-DoH绕过",
-      "old": 91,
-      "new": 95,
-      "delta": 4
+      "old": 95,
+      "new": 25,
+      "delta": -70
     },
     {
-      "num": "42",
-      "name": "EasyList-China",
-      "old": 2,
-      "new": 1,
-      "delta": -1
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 18,
+      "new": 3,
+      "delta": -15
     },
     {
-      "num": "10",
-      "name": "EasyPrivacy",
-      "old": 9925,
-      "new": 9926,
-      "delta": 1
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 590197,
+      "new": 590210,
+      "delta": 13
+    },
+    {
+      "num": "67",
+      "name": "Phishing-PhishTank",
+      "old": 28,
+      "new": 17,
+      "delta": -11
+    },
+    {
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 29,
+      "new": 20,
+      "delta": -9
     },
     {
       "num": "77",
       "name": "ShadowWhisperer-Malware",
-      "old": 3467,
-      "new": 3466,
-      "delta": -1
+      "old": 3466,
+      "new": 3474,
+      "delta": 8
     },
     {
       "num": "80",
       "name": "hagezi-Ultimate",
-      "old": 11782,
-      "new": 11781,
-      "delta": -1
+      "old": 11781,
+      "new": 11779,
+      "delta": -2
     },
     {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 16,
-      "new": 15,
-      "delta": -1
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 59511,
+      "new": 59509,
+      "delta": -2
+    },
+    {
+      "num": "18",
+      "name": "dnshosts-all",
+      "old": 514321,
+      "new": 514322,
+      "delta": 1
     },
     {
       "num": "45",
       "name": "DanPollock",
-      "old": 4,
-      "new": 5,
+      "old": 5,
+      "new": 4,
+      "delta": -1
+    },
+    {
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 1,
+      "new": 2,
       "delta": 1
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 15,
+      "new": 14,
+      "delta": -1
     }
   ]
 }
