@@ -17,7 +17,7 @@
 | 持续合并 | 94 个源去重合成一个池；新增源只需改 `urls.txt`，无需动脚本 |
 | 价值精选 | 精简版每次从全量按价值重切，高价值优先进，总数恒定不硬截断 |
 
-> 误拦修复记录见 [CHANGELOG.md](CHANGELOG.md)。每次规则更新的各源增减明细见 [change-history.jsonl](data/change-history.jsonl)（一行一轮，永久累积；`change.json` 只保留最近一轮）。
+> 误拦修复记录见 [CHANGELOG.md](CHANGELOG.md)。每次规则更新的详情（用中文记录的各源增减情况）见 [更新记录.txt](data/%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95.txt)，每次更新追加一段，永久保留。
 
 ## 订阅地址
 

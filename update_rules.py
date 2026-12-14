@@ -565,25 +565,60 @@ def write_change(meta, old_meta, items):
     }
     atomic_write(os.path.join(DATA, "change.json"), json.dumps(change, ensure_ascii=False, indent=2))
 
-    # 每轮更新详情累积到 change-history.jsonl（一行一轮，永久保留，不被覆盖）。
-    # change.json 仍只放最近一轮，供站点/脚本消费；历史单独成档，便于回溯各源增减。
-    hist_path = os.path.join(DATA, "change-history.jsonl")
-    hist_line = json.dumps(change, ensure_ascii=False)
-    existing = []
+    # 每轮更新详情用中文写到 更新记录.txt（一次更新一段人话，永久保留，不被覆盖）。
+    # change.json 仍只放最近一轮，供站点/脚本消费；这里单独成档，方便人直接看。
+    hist_path = os.path.join(DATA, "更新记录.txt")
+
+    def _cn_num(n):
+        return f"{n:,}"
+
+    def _cn_delta(n):
+        if n > 0:
+            return f"增加 {_cn_num(n)} 条"
+        if n < 0:
+            return f"减少 {_cn_num(-n)} 条"
+        return "无变化"
+
+    # 组装这一轮的中文描述
+    lines = []
+    lines.append(f"【{change['time']} {event}更新】")
+    lines.append(
+        f"全量规则 {_cn_num(change['total']['new'])} 条，较上次{_cn_delta(change['total']['delta'])}；"
+        f"精简版 {_cn_num(change['lite']['new'])} 条，{_cn_delta(change['lite']['delta'])}；"
+        f"放行白名单 {_cn_num(change['allow']['new'])} 条，{_cn_delta(change['allow']['delta'])}。"
+    )
+    if src_changed:
+        top = src_changed[:8]
+        parts = [f"{s['name']}{_cn_delta(s['delta'])}" for s in top]
+        txt = "、".join(parts)
+        more = f"，另有 {len(src_changed) - len(top)} 个源小幅变动" if len(src_changed) > len(top) else ""
+        lines.append(f"本次 {len(src_changed)} 个规则源有变化：{txt}{more}。")
+    else:
+        lines.append("本次各规则源均无变化。")
+    block = "\n".join(lines)
+
+    existing = ""
     if os.path.exists(hist_path):
         try:
             with open(hist_path, "r", encoding="utf-8") as _f:
-                existing = [ln for ln in _f.read().splitlines() if ln.strip()]
+                existing = _f.read()
         except Exception:
-            existing = []
-    # 幂等：内容完全相同（同一轮重跑）则覆盖该行，不重复追加。
-    # 用整行内容而非 time+event 判断，避免同一分钟内两轮真实更新被误合并。
-    if hist_line in existing:
-        existing[existing.index(hist_line)] = hist_line
-    else:
-        existing.append(hist_line)
+            existing = ""
+    # 幂等：同一轮（开头标题一致）重跑则整段替换，不重复添加。
+    header = lines[0]
+    blocks = [b for b in existing.split("\n\n") if b.strip()]
+    replaced = False
+    for i, b in enumerate(blocks):
+        if b.splitlines() and b.splitlines()[0] == header:
+            blocks[i] = block
+            replaced = True
+            break
+    if not replaced:
+        blocks.append(block)
+    # 时间新的排前面（按标题时间降序，与文件现有顺序无关，避免重跑时反复翻转）
+    blocks.sort(key=lambda b: b.splitlines()[0], reverse=True)
     with open(hist_path, "w", encoding="utf-8") as _f:
-        _f.write("\n".join(existing) + "\n")
+        _f.write("\n\n".join(blocks) + "\n")
 
 
 # ===== 2026-12-09 全量还原（按用户要求关闭全部人工干预）=====
