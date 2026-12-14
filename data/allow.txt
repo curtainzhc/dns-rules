@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9401 + 通配符 521 | 其中用户误杀放行 31 个
+! 纯域名 9391 + 通配符 521 | 其中用户误杀放行 21 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -610,8 +610,6 @@
 @@||aphim.co^
 @@||api-album.quark.cn^
 @@||api-analytics.magstimconnect.net^
-@@||api-auth.flysleep.cn^
-@@||api-auth.zztfly.com^
 @@||api-b2b.backenster.com^
 @@||api-chat.soulapp.cn^
 @@||api-cmnt.wtzw.com^
@@ -868,7 +866,6 @@
 @@||app.zoom.us^
 @@||app2.putgate.org^
 @@||appattest.apple.com^
-@@||appcfg.v.qq.com^
 @@||appdl-1-drcn.dbankcdn.com^
 @@||appdl-2-drcn.dbankcdn.com^
 @@||appdn.net^
@@ -1550,8 +1547,6 @@
 @@||cdek.ru^
 @@||cdi.ofiii.com^
 @@||cdn-aitg.widerplanet.com^
-@@||cdn-api-auth.flysleep.cn^
-@@||cdn-api-auth.zztfly.com^
 @@||cdn-apple.com^
 @@||cdn-audio.qimao.com^
 @@||cdn-chateva.zhhainiao.com^
@@ -1944,7 +1939,6 @@
 @@||cmoney.tw^
 @@||cmp.optimizely.com^
 @@||cmp.sky.it^
-@@||cmpassport.com^
 @@||cms-assets.unrealengine.com^
 @@||cms-bucket.ws.126.net^
 @@||cms.myapp.com^
@@ -4788,8 +4782,6 @@
 @@||localizaagencia.com^
 @@||lockororder.netlify.app^
 @@||loco.kr3m.com^
-@@||log-auth.flysleep.cn^
-@@||log-auth.zztfly.com^
 @@||log.rlsbb.in^
 @@||log.taobao.com^
 @@||log1.cmpassport.com^
@@ -4930,7 +4922,6 @@
 @@||m.thepiratebay.org^
 @@||m.toutiao.com^
 @@||m.tv.sohu.com^
-@@||m.v.qq.com^
 @@||m.v.wali.com^
 @@||m.video.9ddm.com^
 @@||m.video.xiaomi.com^
@@ -5115,7 +5106,6 @@
 @@||mccc11.com^
 @@||mccm88.com^
 @@||mcdn.pinduoduo.com^
-@@||mcgi.v.qq.com^
 @@||mclo.gs^
 @@||mcloud.360.cn^
 @@||mcloud.to^
