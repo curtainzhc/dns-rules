@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-14 14:25",
-  "event": "定时",
+  "time": "2026-12-14 15:53",
+  "event": "手动",
   "first": false,
   "total": {
-    "new": 12205318,
-    "old": 12205137,
-    "delta": 181
+    "new": 12205339,
+    "old": 12205318,
+    "delta": 21
   },
   "lite": {
     "new": 7500000,
@@ -13,65 +13,30 @@
     "delta": 0
   },
   "allow": {
-    "new": 9912,
+    "new": 9913,
     "old": 9912,
-    "delta": 0
+    "delta": 1
   },
   "src_changed": [
     {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 187,
-      "new": 880,
-      "delta": 693
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 20,
+      "new": 33,
+      "delta": 13
     },
     {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 50240,
-      "new": 49827,
-      "delta": -413
+      "num": "36",
+      "name": "AdGuard-DNS",
+      "old": 3,
+      "new": 11,
+      "delta": 8
     },
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 9171807,
-      "new": 9172099,
-      "delta": 292
-    },
-    {
-      "num": "04",
-      "name": "217heidai",
-      "old": 54579,
-      "new": 54740,
-      "delta": 161
-    },
-    {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 514322,
-      "new": 514320,
-      "delta": -2
-    },
-    {
-      "num": "51",
-      "name": "Scam-DurableNapkin",
-      "old": 4,
-      "new": 6,
-      "delta": 2
-    },
-    {
-      "num": "42",
-      "name": "EasyList-China",
-      "old": 2,
-      "new": 0,
-      "delta": -2
-    },
-    {
-      "num": "67",
-      "name": "Phishing-PhishTank",
-      "old": 17,
-      "new": 16,
+      "num": "17",
+      "name": "666rules",
+      "old": 8020,
+      "new": 8019,
       "delta": -1
     }
   ]

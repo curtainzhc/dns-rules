@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9391 + 通配符 521 | 其中用户误杀放行 21 个
+! 纯域名 9392 + 通配符 521 | 其中用户误杀放行 22 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -3552,6 +3552,7 @@
 @@||groupbycloud.com^
 @@||groupprohead.gtimg.cn^
 @@||grp07.ias.rakuten.co.jp^
+@@||grpc.biliapi.net^
 @@||gs-loc.apple.com^
 @@||gs.apple.com^
 @@||gs.statcounter.com^
