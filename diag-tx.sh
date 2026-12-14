@@ -1,54 +1,72 @@
 #!/bin/bash
-# 临时只读诊断：确认 AGH 可见的客户端与域名分布。不修改任何配置。
+# 临时只读诊断：查看 querylog 原始结构与腾讯相关查询。不修改任何配置。
 set -u
 AGH="http://127.0.0.1:3000"
 AGH_PASS="${AGH_PASS:-$(cat /etc/luckdns/agh_pass 2>/dev/null)}"
 
-echo "=== 拉取查询日志 ==="
-curl -s -m 40 -u "admin:${AGH_PASS}" "$AGH/control/querylog?limit=20000&response_status=all" > /tmp/ql.json
+curl -s -m 40 -u "admin:${AGH_PASS}" "$AGH/control/querylog?limit=5000&response_status=all" > /tmp/ql.json
 ls -la /tmp/ql.json
 echo ""
-
-echo "=== 统计概览 ==="
-curl -s -m 20 -u "admin:${AGH_PASS}" "$AGH/control/stats" 2>/dev/null | python3 -c "
-import sys, json
-d = json.load(sys.stdin)
-print('总查询(今日):', d.get('num_dns_queries'))
-print('拦截(今日):', d.get('num_blocked_filtering'))
-print('平均处理时间:', d.get('avg_processing_time'))
-"
-
+echo "=== 原始结构（前600字符） ==="
+head -c 600 /tmp/ql.json
+echo ""
+echo ""
 python3 <<'PY'
 import json
 from collections import defaultdict
 
 d = json.load(open('/tmp/ql.json'))
 rows = d.get('data') or []
-
-clients = defaultdict(int)
-domains = defaultdict(int)
-tmin, tmax = '', ''
-for r in rows:
-    c = r.get('IP') or '(unknown)'
-    clients[c] += 1
-    qh = (r.get('QH') or '').rstrip('.').lower()
-    if qh:
-        domains[qh] += 1
-    t = r.get('T') or ''
-    if t:
-        if not tmin or t < tmin: tmin = t
-        if not tmax or t > tmax: tmax = t
-
-print('时间范围:', tmin, '~', tmax)
+print('记录数:', len(rows))
+if rows:
+    print('单条字段:', list(rows[0].keys()))
+    print('首条内容:', json.dumps(rows[0], ensure_ascii=False)[:800])
+    print('末条内容:', json.dumps(rows[-1], ensure_ascii=False)[:500])
 print()
-print('=== 客户端分布（前15）===')
+
+def qh_of(r):
+    for k in ('QH', 'Question', 'question', 'Domain', 'domain', 'Name'):
+        v = r.get(k)
+        if v:
+            return str(v).lower()
+    q = r.get('Question')
+    if isinstance(q, dict):
+        return (q.get('Name') or '').lower()
+    return ''
+
+def client_of(r):
+    for k in ('IP', 'Client', 'client', 'ClientIP'):
+        v = r.get(k)
+        if v:
+            return str(v)
+    return ''
+
+domains = defaultdict(lambda: {'n': 0, 'blocked': 0})
+clients = defaultdict(int)
+for r in rows:
+    qh = qh_of(r)
+    c = client_of(r) or '(unknown)'
+    clients[c] += 1
+    if qh:
+        a = domains[qh]
+        a['n'] += 1
+        ans = r.get('Answer') or []
+        if any((x.get('IP') or x.get('Value')) == '0.0.0.0' for x in ans):
+            a['blocked'] += 1
+
+print('=== 客户端（前15）===')
 for c, n in sorted(clients.items(), key=lambda x: -x[1])[:15]:
     print(f'{n:6d}  {c}')
 print()
-print('=== 热门域名（前20）===')
-for qh, n in sorted(domains.items(), key=lambda x: -x[1])[:20]:
-    print(f'{n:6d}  {qh}')
+print('=== 腾讯/广点通相关域名 ===')
+hit = [(qh, a) for qh, a in domains.items() if any(k in qh for k in ('qq.com','gtimg','gdt','tencent','qpic'))]
+for qh, a in sorted(hit, key=lambda x: -x[1]['n'])[:30]:
+    tag = 'BLOCK' if a['blocked'] else 'ALLOW'
+    print(f"{a['n']:5d} {tag:5s} {qh}")
+print('命中数:', len(hit))
 print()
-qq = [qh for qh in domains if 'qq.com' in qh or 'gtimg' in qh]
-print('含 qq.com/gtimg 的域名数:', len(qq), qq[:15])
+print('=== 全部域名前25 ===')
+for qh, a in sorted(domains.items(), key=lambda x: -x[1]['n'])[:25]:
+    tag = 'BLOCK' if a['blocked'] else 'ALLOW'
+    print(f"{a['n']:5d} {tag:5s} {qh}")
 PY
