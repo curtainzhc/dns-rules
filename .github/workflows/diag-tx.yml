@@ -7,7 +7,9 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: 连接服务器并读取 AGH 查询日志（只读）
+      - uses: actions/checkout@v4
+
+      - name: 连接服务器执行只读诊断
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -17,49 +19,5 @@ jobs:
           echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
-          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          $SSH 'bash -s' <<'EOS'
-          AGH="http://127.0.0.1:3000"
-          AGH_PASS="${AGH_PASS:-$(cat /etc/luckdns/agh_pass 2>/dev/null)}"
-          echo "=== 拉取最近查询日志 ==="
-          curl -s -m 30 -u "admin:${AGH_PASS}" "$AGH/control/querylog?limit=10000&response_status=all" > /tmp/ql.json
-          ls -la /tmp/ql.json
-          echo "=== 分析 ==="
-          python3 - <<'PY'
-import json
-from collections import defaultdict
-d=json.load(open('/tmp/ql.json'))
-rows=d.get('data') or []
-kw=('qq.com','gtimg','gdt','tencent','qpic','qq.com.cn')
-agg=defaultdict(lambda: {'n':0,'blocked':0,'ips':[],'clients':set(),'last':''})
-def ips_of(r):
-    out=[]
-    for a in (r.get('Answer') or []):
-        v=a.get('IP') or a.get('Value') or ''
-        if v: out.append(v)
-    return out
-for r in rows:
-    qh=(r.get('QH') or '').lower()
-    if not qh: continue
-    if not any(k in qh for k in kw): continue
-    ips=ips_of(r)
-    blocked=any(x=='0.0.0.0' for x in ips)
-    a=agg[qh]; a['n']+=1; a['blocked']+=1 if blocked else 0
-    if ips and not a['ips']: a['ips']=ips[:3]
-    a['clients'].add(r.get('IP') or '')
-    a['last']=r.get('T') or a['last']
-print('日志总条数:', len(rows))
-print('腾讯相关域名数:', len(agg))
-print()
-print('=== 未拦截的腾讯相关域名（按查询次数）===')
-unb=[(qh,a) for qh,a in agg.items() if a['blocked']==0]
-for qh,a in sorted(unb, key=lambda x:-x[1]['n'])[:40]:
-    print(f"{a['n']:5d}  {qh:45s} -> {a['ips']}  clients={sorted(a['clients'])[:3]}")
-print(f'未拦截域名合计: {len(unb)}')
-print()
-print('=== 已拦截的（前20）===')
-for qh,a in sorted(agg.items(), key=lambda x:-x[1]['n'])[:20]:
-    if a['blocked']>0:
-        print(f"{a['n']:5d}  {qh:45s} blocked={a['blocked']}")
-PY
-EOS
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no diag-tx.sh "${SERVER_USER}@${SERVER_IP}:/tmp/diag-tx.sh"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "${SERVER_USER}@${SERVER_IP}" "bash /tmp/diag-tx.sh; rm -f /tmp/diag-tx.sh"
