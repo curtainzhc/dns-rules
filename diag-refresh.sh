@@ -1,58 +1,56 @@
 #!/bin/bash
-# 诊断并强制刷新 AGH 过滤规则（撤销 Apple 放行后需让 filter 缓存同步）
+# 诊断 aidc 仍放行的原因，并成功执行 AGH filter 重载
 set -u
 AGH="http://127.0.0.1:3000"
 AUTH="admin:$(cat /etc/luckdns/agh_pass 2>/dev/null)"
 
-echo "=== 1. 当前 filter 状态 ==="
-curl -s -m 10 -u "$AUTH" "$AGH/control/filtering/status" | python3 -c "
-import sys, json
-d = json.load(sys.stdin)
-print('filtering_enabled:', d.get('enabled'))
-print('interval:', d.get('interval'))
-for f in (d.get('filters') or []):
-    print(f\"  id={f.get('id')} name={f.get('name')!r} rules={f.get('rules_count')} updated={f.get('last_updated')}\")
-    print(f\"    url={f.get('url')}\")
-    print(f\"    enabled={f.get('enabled')}\")
-" 2>&1
-
-echo ""
-echo "=== 2. 规则站文件 ==="
-ls -la /opt/luckdns-site/rules-lite.txt
-echo -n "aidc 行数: "
-grep -c "aidc.apple.com" /opt/luckdns-site/rules-lite.txt
-
-echo ""
-echo "=== 3. AGH filter 缓存文件 ==="
+echo "=== 1. filter 缓存里 aidc 的实际行 ==="
 for f in /opt/adguardhome/work/data/filters/*.txt; do
   [ -f "$f" ] || continue
-  echo "-- $f"
-  ls -la "$f" | awk '{print "   size="$5" mtime="$6" "$7" "$8}'
-  echo -n "   aidc 行数: "
-  grep -c "aidc.apple.com" "$f" 2>/dev/null || echo 0
+  echo "-- $(basename $f)"
+  grep -n "aidc.apple.com" "$f" | head -5
 done
 
 echo ""
-echo "=== 4. 强制刷新 filter ==="
-curl -s -m 60 -X POST -u "$AUTH" "$AGH/control/filtering/refresh" -w "\nHTTP %{http_code}\n" 2>&1 | tail -3
+echo "=== 2. user_rules / whitelist ==="
+curl -s -m 10 -u "$AUTH" "$AGH/control/filtering/status" | python3 -c "
+import sys, json
+d = json.load(sys.stdin)
+print('user_rules:', d.get('user_rules'))
+print('whitelist_filters:', d.get('whitelist_filters'))
+for f in (d.get('filters') or []):
+    print(' filter', f.get('id'), repr(f.get('name')), 'rules=', f.get('rules_count'))
+" 2>&1
 
 echo ""
-echo "=== 5. 刷新后状态 ==="
-sleep 5
+echo "=== 3. check_host（刷新前）==="
+echo -n "aidc: "
+curl -s -m 15 -u "$AUTH" "$AGH/control/filtering/check_host?name=aidc.apple.com" 2>&1 | head -c 400
+echo ""
+
+echo ""
+echo "=== 4. 强制重载 filter（放宽超时到300秒）==="
+CODE=$(curl -s -m 300 -o /tmp/refresh.out -w "%{http_code}" -X POST -u "$AUTH" "$AGH/control/filtering/refresh")
+echo "HTTP $CODE"
+echo -n "响应: "; head -c 300 /tmp/refresh.out; echo ""
+
+echo ""
+echo "=== 5. check_host（刷新后）==="
+echo -n "aidc: "
+curl -s -m 15 -u "$AUTH" "$AGH/control/filtering/check_host?name=aidc.apple.com" 2>&1 | head -c 400
+echo ""
+echo -n "iadsdk: "
+curl -s -m 15 -u "$AUTH" "$AGH/control/filtering/check_host?name=iadsdk.apple.com" 2>&1 | head -c 300
+echo ""
+
+echo ""
+echo "=== 6. filter 状态 ==="
 curl -s -m 10 -u "$AUTH" "$AGH/control/filtering/status" | python3 -c "
 import sys, json
 d = json.load(sys.stdin)
 for f in (d.get('filters') or []):
-    print(f\"  id={f.get('id')} rules={f.get('rules_count')} updated={f.get('last_updated')}\")
+    print(' ', f.get('id'), 'rules=', f.get('rules_count'), 'updated=', f.get('last_updated'))
 " 2>&1
-
-echo ""
-echo "=== 6. 刷新后 filter 缓存里 aidc ==="
-for f in /opt/adguardhome/work/data/filters/*.txt; do
-  [ -f "$f" ] || continue
-  echo -n "$(basename $f): aidc="
-  grep -c "aidc.apple.com" "$f" 2>/dev/null || echo 0
-done
 
 echo ""
 echo "=== 7. DNS 实测 ==="
