@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-14 09:19",
+  "time": "2026-12-14 10:26",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12211359,
-    "old": 12211264,
-    "delta": 95
+    "new": 12211406,
+    "old": 12211359,
+    "delta": 47
   },
   "lite": {
     "new": 7500000,
@@ -14,107 +14,44 @@
   },
   "allow": {
     "new": 9912,
-    "old": 9922,
-    "delta": -10
+    "old": 9912,
+    "delta": 0
   },
   "src_changed": [
     {
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 964,
+      "new": 1035,
+      "delta": 71
+    },
+    {
       "num": "38",
       "name": "OISD-Big",
-      "old": 20,
-      "new": 101,
-      "delta": 81
+      "old": 101,
+      "new": 74,
+      "delta": -27
     },
     {
       "num": "36",
       "name": "AdGuard-DNS",
-      "old": 3,
-      "new": 19,
-      "delta": 16
+      "old": 19,
+      "new": 45,
+      "delta": 26
     },
     {
       "num": "67",
       "name": "Phishing-PhishTank",
-      "old": 16,
-      "new": 25,
-      "delta": 9
-    },
-    {
-      "num": "17",
-      "name": "666rules",
-      "old": 8009,
-      "new": 8014,
-      "delta": 5
-    },
-    {
-      "num": "16",
-      "name": "SM-AdHosts",
-      "old": 3305,
-      "new": 3310,
-      "delta": 5
-    },
-    {
-      "num": "04",
-      "name": "217heidai",
-      "old": 54560,
-      "new": 54564,
-      "delta": 4
-    },
-    {
-      "num": "14",
-      "name": "HG",
-      "old": 6387,
-      "new": 6390,
+      "old": 25,
+      "new": 28,
       "delta": 3
     },
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 9176962,
-      "new": 9176965,
-      "delta": 3
-    },
-    {
-      "num": "05",
-      "name": "AWAvenue",
-      "old": 799,
-      "new": 801,
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 0,
+      "new": 2,
       "delta": 2
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 50179,
-      "new": 50181,
-      "delta": 2
-    },
-    {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 14,
-      "new": 16,
-      "delta": 2
-    },
-    {
-      "num": "10",
-      "name": "EasyPrivacy",
-      "old": 9924,
-      "new": 9925,
-      "delta": 1
-    },
-    {
-      "num": "11",
-      "name": "ADgk",
-      "old": 2619,
-      "new": 2620,
-      "delta": 1
-    },
-    {
-      "num": "03",
-      "name": "anti-AD",
-      "old": 86666,
-      "new": 86667,
-      "delta": 1
     }
   ]
 }
