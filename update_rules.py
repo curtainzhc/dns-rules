@@ -676,6 +676,12 @@ AD_FORCE = {
     "pgdt.gtimg.cn", "iadsdk.apple.com", "api-adservices.apple.com",
     "oth.eve.mdt.qq.com", "oth.str.mdt.qq.com", "sq.bls.mdt.qq.com",
     "yk-ssp.ad.youku.com", "adx-core.youku.com",
+    # 2026-12-14 18:22 用户反馈爱奇艺 App 影片详情页横幅广告（途游斗地主）未拦截：
+    # 爱奇艺广告平台 Cupid 系列域被源收录（cupid/ t7z.cupid/ msga.cupid/ api.cupid
+    # / c.uaa.iqiyi / ad.m.iqiyi 等），但精简版按价值裁剪时整族被淘汰，线上 750 万
+    # 规则里一条都没有。强制置顶保进精简版；均为纯广告/追踪端点，不含播放与会员业务。
+    "cupid.iqiyi.com", "cupid.qiyi.com", "c.uaa.iqiyi.com",
+    "ad.iqiyi.com", "ads.game.iqiyi.com",
     # 2026-12-10 补充：精简版按价值裁剪时漏掉的国际广告/分析/社交追踪端点。
     # 依据 turtlecute Ad Blocker Test 的 Host 全集逐条核对（750 万档实测漏 58 条，
     # 拦截率 68% vs 理论满分 97%）。这些域均为纯广告/遥测端点，不含主域业务。
