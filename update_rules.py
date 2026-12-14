@@ -858,6 +858,11 @@ BLOCK_OVERBLOCK_ROOTS |= {
     "grs.dbankcloud.eu",
     "grs.platform.dbankcloud.ru",
     "contentcenter-drcn.dbankcdn.com",
+    # 2026-12-14 B 站国际版（bilibili.tv）视频详情页「简介/评论区加载很久」：
+    # 天影拦截源收录 ||biliapi.net^ 整域规则，把 grpc.biliapi.net（gRPC 简介/评论接口）
+    # 连坐拦截。客户端请求日志实测该域被拦 427 次，用户加白后秒加载。
+    # 只剔整域规则；旗下精确子域规则（app / tracker / pcdn 等）继续保留拦截。
+    "biliapi.net",
 }
 # ===== 2026-12-11 修复 ABR 被清空bug + 全改2338域 =====
 # 原ABR含 qq.com/miui.com 等父域被"全量还原"段 =set() 清空，
