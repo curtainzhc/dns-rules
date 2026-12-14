@@ -1,12 +1,10 @@
 #!/bin/bash
-# 临时只读诊断：腾讯视频开屏广告相关域名的真实拦截状态。不修改任何配置。
+# 临时只读诊断：按时间窗列出未被拦截的域名，定位开屏广告漏拦。不修改任何配置。
 set -u
 AGH="http://127.0.0.1:3000"
 AGH_PASS="${AGH_PASS:-$(cat /etc/luckdns/agh_pass 2>/dev/null)}"
 
 curl -s -m 40 -u "admin:${AGH_PASS}" "$AGH/control/querylog?limit=20000&response_status=all" > /tmp/ql.json
-ls -la /tmp/ql.json
-echo ""
 python3 <<'PY'
 import json
 from collections import defaultdict
@@ -27,58 +25,52 @@ def vals(r):
 def blocked(r):
     if any(v == '0.0.0.0' for v in vals(r)):
         return True
-    rs = r.get('rules') or []
-    for x in rs:
-        t = (x.get('text') or '') if isinstance(x, dict) else str(x)
-        if t:
-            return True
-    reason = (r.get('reason') or '')
-    return reason in ('FilteredBlackList', 'FilteredBlockedService', 'FilteredSafeBrowsing', 'FilteredParental')
+    if r.get('rules'):
+        return True
+    return (r.get('reason') or '') != 'NotFilteredNotFound'
 
-times = [r.get('time') or '' for r in rows if r.get('time')]
-print('时间范围:', min(times)[:19] if times else '-', '~', max(times)[:19] if times else '-', '| 记录数:', len(rows))
-print()
+# 用户手机的两个蜂窝 IP
+PHONES = {'112.97.193.190', '223.104.88.173', '113.79.13.167', '113.79.13.252'}
 
-agg = defaultdict(lambda: {'n': 0, 'blk': 0, 'ip': '', 'clients': set(), 'reason': '', 'last': ''})
+def ts(r):
+    return (r.get('time') or '')[:19].replace('T', ' ')
+
+print('=== 11:15~11:40 期间，手机客户端未被拦截的域名（按次数）===')
+agg = defaultdict(lambda: {'n': 0, 'ips': [], 'clients': set(), 'first': '', 'last': ''})
 for r in rows:
+    t = ts(r)
+    if not ('2026-12-14 11:15' <= t <= '2026-12-14 11:40'):
+        continue
+    c = client(r)
+    if c not in PHONES:
+        continue
+    if blocked(r):
+        continue
     name = qh(r)
     if not name:
         continue
     a = agg[name]
     a['n'] += 1
-    if blocked(r):
-        a['blk'] += 1
-    if not a['ip'] and vals(r):
-        a['ip'] = vals(r)[0]
-    a['clients'].add(client(r))
-    a['reason'] = r.get('reason') or a['reason']
-    a['last'] = r.get('time') or a['last']
+    if vals(r) and not a['ips']:
+        a['ips'] = vals(r)[:2]
+    a['clients'].add(c)
+    if not a['first']: a['first'] = t
+    a['last'] = t
 
-# 广告相关关键词（腾讯系 + 常见广告网络）
-adkw = ('gdt', 'e.qq.com', 'mdt.qq.com', 'tanx', 'pangolin', 'gromore', 'bytedance',
-        'adservice', 'adnet', 'ads.', 'ad.', 'splash', 'pgdt', 'gtimg.cn/ad')
-print('=== 广告类域名（腾讯广点通/穿山甲/Tanx 等） ===')
-print(f"{'域名':<42s} {'次数':>5s} {'拦截':>5s} {'占比':>6s}  首次IP / reason")
-hit = []
-for name, a in agg.items():
-    if any(k in name for k in adkw):
-        hit.append((name, a))
-for name, a in sorted(hit, key=lambda x: -x[1]['n'])[:40]:
-    pct = f"{a['blk']*100//max(a['n'],1)}%"
-    print(f"{name:<42s} {a['n']:5d} {a['blk']:5d} {pct:>6s}  {a['ip']} / {a['reason']}")
-print('广告类域名合计:', len(hit))
+for name, a in sorted(agg.items(), key=lambda x: -x[1]['n'])[:60]:
+    print(f"{a['n']:4d}  {name:<48s} {a['ips']}")
+print('未拦截域名合计:', len(agg))
 print()
 
-print('=== 腾讯系全部域名（含视频/播放，按次数前35） ===')
-tq = [(n, a) for n, a in agg.items() if ('qq.com' in n or 'gtimg' in n or 'qpic' in n or 'tencent' in n)]
-for name, a in sorted(tq, key=lambda x: -x[1]['n'])[:35]:
-    pct = f"{a['blk']*100//max(a['n'],1)}%"
-    print(f"{name:<42s} {a['n']:5d} {a['blk']:5d} {pct:>6s}  {a['ip']} / {a['reason']}")
-print('腾讯系域名合计:', len(tq))
-print()
-
-print('=== 完全未被拦截的广告类域名（重点） ===')
-for name, a in sorted(hit, key=lambda x: -x[1]['n']):
-    if a['blk'] == 0:
-        print(f"{name:<42s} {a['n']:5d}  IP={a['ip']}  clients={sorted(a['clients'])[:3]}")
+print('=== 同期被拦截数量统计（前10）===')
+blk = defaultdict(int)
+for r in rows:
+    t = ts(r)
+    if not ('2026-12-14 11:15' <= t <= '2026-12-14 11:40'):
+        continue
+    if client(r) in PHONES and blocked(r):
+        blk[qh(r)] += 1
+for name, n in sorted(blk.items(), key=lambda x: -x[1])[:10]:
+    print(f'{n:5d}  {name}')
+print('拦截域名总数:', len(blk))
 PY
