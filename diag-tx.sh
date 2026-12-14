@@ -1,15 +1,11 @@
 #!/bin/bash
-# 临时只读诊断：查看 querylog 原始结构与腾讯相关查询。不修改任何配置。
+# 临时只读诊断：腾讯视频开屏广告相关域名的真实拦截状态。不修改任何配置。
 set -u
 AGH="http://127.0.0.1:3000"
 AGH_PASS="${AGH_PASS:-$(cat /etc/luckdns/agh_pass 2>/dev/null)}"
 
-curl -s -m 40 -u "admin:${AGH_PASS}" "$AGH/control/querylog?limit=5000&response_status=all" > /tmp/ql.json
+curl -s -m 40 -u "admin:${AGH_PASS}" "$AGH/control/querylog?limit=20000&response_status=all" > /tmp/ql.json
 ls -la /tmp/ql.json
-echo ""
-echo "=== 原始结构（前600字符） ==="
-head -c 600 /tmp/ql.json
-echo ""
 echo ""
 python3 <<'PY'
 import json
@@ -17,56 +13,72 @@ from collections import defaultdict
 
 d = json.load(open('/tmp/ql.json'))
 rows = d.get('data') or []
-print('记录数:', len(rows))
-if rows:
-    print('单条字段:', list(rows[0].keys()))
-    print('首条内容:', json.dumps(rows[0], ensure_ascii=False)[:800])
-    print('末条内容:', json.dumps(rows[-1], ensure_ascii=False)[:500])
+
+def qh(r):
+    q = r.get('question') or {}
+    return (q.get('name') or '').rstrip('.').lower()
+
+def client(r):
+    return r.get('client') or ''
+
+def vals(r):
+    return [a.get('value') or '' for a in (r.get('answer') or [])]
+
+def blocked(r):
+    if any(v == '0.0.0.0' for v in vals(r)):
+        return True
+    rs = r.get('rules') or []
+    for x in rs:
+        t = (x.get('text') or '') if isinstance(x, dict) else str(x)
+        if t:
+            return True
+    reason = (r.get('reason') or '')
+    return reason in ('FilteredBlackList', 'FilteredBlockedService', 'FilteredSafeBrowsing', 'FilteredParental')
+
+times = [r.get('time') or '' for r in rows if r.get('time')]
+print('时间范围:', min(times)[:19] if times else '-', '~', max(times)[:19] if times else '-', '| 记录数:', len(rows))
 print()
 
-def qh_of(r):
-    for k in ('QH', 'Question', 'question', 'Domain', 'domain', 'Name'):
-        v = r.get(k)
-        if v:
-            return str(v).lower()
-    q = r.get('Question')
-    if isinstance(q, dict):
-        return (q.get('Name') or '').lower()
-    return ''
-
-def client_of(r):
-    for k in ('IP', 'Client', 'client', 'ClientIP'):
-        v = r.get(k)
-        if v:
-            return str(v)
-    return ''
-
-domains = defaultdict(lambda: {'n': 0, 'blocked': 0})
-clients = defaultdict(int)
+agg = defaultdict(lambda: {'n': 0, 'blk': 0, 'ip': '', 'clients': set(), 'reason': '', 'last': ''})
 for r in rows:
-    qh = qh_of(r)
-    c = client_of(r) or '(unknown)'
-    clients[c] += 1
-    if qh:
-        a = domains[qh]
-        a['n'] += 1
-        ans = r.get('Answer') or []
-        if any((x.get('IP') or x.get('Value')) == '0.0.0.0' for x in ans):
-            a['blocked'] += 1
+    name = qh(r)
+    if not name:
+        continue
+    a = agg[name]
+    a['n'] += 1
+    if blocked(r):
+        a['blk'] += 1
+    if not a['ip'] and vals(r):
+        a['ip'] = vals(r)[0]
+    a['clients'].add(client(r))
+    a['reason'] = r.get('reason') or a['reason']
+    a['last'] = r.get('time') or a['last']
 
-print('=== 客户端（前15）===')
-for c, n in sorted(clients.items(), key=lambda x: -x[1])[:15]:
-    print(f'{n:6d}  {c}')
+# 广告相关关键词（腾讯系 + 常见广告网络）
+adkw = ('gdt', 'e.qq.com', 'mdt.qq.com', 'tanx', 'pangolin', 'gromore', 'bytedance',
+        'adservice', 'adnet', 'ads.', 'ad.', 'splash', 'pgdt', 'gtimg.cn/ad')
+print('=== 广告类域名（腾讯广点通/穿山甲/Tanx 等） ===')
+print(f"{'域名':<42s} {'次数':>5s} {'拦截':>5s} {'占比':>6s}  首次IP / reason")
+hit = []
+for name, a in agg.items():
+    if any(k in name for k in adkw):
+        hit.append((name, a))
+for name, a in sorted(hit, key=lambda x: -x[1]['n'])[:40]:
+    pct = f"{a['blk']*100//max(a['n'],1)}%"
+    print(f"{name:<42s} {a['n']:5d} {a['blk']:5d} {pct:>6s}  {a['ip']} / {a['reason']}")
+print('广告类域名合计:', len(hit))
 print()
-print('=== 腾讯/广点通相关域名 ===')
-hit = [(qh, a) for qh, a in domains.items() if any(k in qh for k in ('qq.com','gtimg','gdt','tencent','qpic'))]
-for qh, a in sorted(hit, key=lambda x: -x[1]['n'])[:30]:
-    tag = 'BLOCK' if a['blocked'] else 'ALLOW'
-    print(f"{a['n']:5d} {tag:5s} {qh}")
-print('命中数:', len(hit))
+
+print('=== 腾讯系全部域名（含视频/播放，按次数前35） ===')
+tq = [(n, a) for n, a in agg.items() if ('qq.com' in n or 'gtimg' in n or 'qpic' in n or 'tencent' in n)]
+for name, a in sorted(tq, key=lambda x: -x[1]['n'])[:35]:
+    pct = f"{a['blk']*100//max(a['n'],1)}%"
+    print(f"{name:<42s} {a['n']:5d} {a['blk']:5d} {pct:>6s}  {a['ip']} / {a['reason']}")
+print('腾讯系域名合计:', len(tq))
 print()
-print('=== 全部域名前25 ===')
-for qh, a in sorted(domains.items(), key=lambda x: -x[1]['n'])[:25]:
-    tag = 'BLOCK' if a['blocked'] else 'ALLOW'
-    print(f"{a['n']:5d} {tag:5s} {qh}")
+
+print('=== 完全未被拦截的广告类域名（重点） ===')
+for name, a in sorted(hit, key=lambda x: -x[1]['n']):
+    if a['blk'] == 0:
+        print(f"{name:<42s} {a['n']:5d}  IP={a['ip']}  clients={sorted(a['clients'])[:3]}")
 PY
