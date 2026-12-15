@@ -1,0 +1,35 @@
+name: 诊断-抓querylog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 抓服务器 querylog
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+          $SSH 'curl -s -m 90 -u "admin:$(sudo cat /etc/luckdns/agh_pass 2>/dev/null)" "http://127.0.0.1:3000/api/querylog?limit=5000"' > qlog.json
+          echo "qlog bytes: $(wc -c < qlog.json)"
+          head -c 200 qlog.json
+          echo ""
+
+      - name: 上传日志
+        uses: actions/upload-artifact@v4
+        with:
+          name: qlog
+          path: qlog.json
+          retention-days: 1
