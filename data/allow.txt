@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9395 + 通配符 521 | 其中用户误杀放行 22 个
+! 纯域名 9401 + 通配符 521 | 其中用户误杀放行 29 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -1433,6 +1433,7 @@
 @@||cache.ip138.com^
 @@||cache.nymag.com^
 @@||cache.video.iqiyi.com^
+@@||cactus.jd.com^
 @@||caesarsgames.com^
 @@||caf.fr^
 @@||cafe.naver.com^
@@ -3978,6 +3979,7 @@
 @@||ilovecreatives.com^
 @@||ilpuntotecnico.com^
 @@||ilrestodelcarlino.it^
+@@||im-x.jd.com^
 @@||im.alimebot.taobao.com^
 @@||im.qq.com^
 @@||im.soulapp.cn^
@@ -5068,6 +5070,7 @@
 @@||marketplace.huaweicloud.com^
 @@||marketplace.xbox.com^
 @@||markets.taobao.com^
+@@||mars.jd.com^
 @@||martinfowler.com^
 @@||mashtips.com^
 @@||mask-api.icloud.com^
@@ -6378,6 +6381,7 @@
 @@||poki.com^
 @@||polaris.yammer.com^
 @@||polfan.pl^
+@@||policy.jd.com^
 @@||politics-dz.com^
 @@||politiken.dk^
 @@||polskieszlaki.pl^
@@ -8397,6 +8401,7 @@
 @@||upvtt.com^
 @@||upxin.net^
 @@||uragongaming.blogspot.com^
+@@||uranus.jd.com^
 @@||urbanmilwaukee.com^
 @@||url.163.com^
 @@||urlcheck.hulu.com^
@@ -8881,6 +8886,7 @@
 @@||wko.at^
 @@||wkretype.bdimg.com^
 @@||wkstatic.bdimg.com^
+@@||wl.jd.com^
 @@||wm.makeding.com^
 @@||wmapi-mt.meituan.com^
 @@||wodenongtian.com^
