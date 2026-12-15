@@ -751,16 +751,6 @@ USER_ALLOW |= {"gather.colorfulclouds.net", "meteorology.caiyuncdn.com"}
 # 但本文件 _ABR_RESTORE_TXT 把它当广告父域剔除，导致天影拦截源 ||biliapi.net^ 整域生效。
 # 客户端实测 427 次请求被拦，用户加白后秒加载。精确放行单条，biliapi.net 其余广告子域照常拦。
 USER_ALLOW |= {"grpc.biliapi.net"}
-# 2026-12-15 15:00 用户反馈京东 App 首页白屏加载不出来：
-#   cactus.jd.com  京东接口签名算法下发服务（h5st request_algo），被拦后 api.m.jd.com
-#                  请求全部报签名错误，首页拉不到数据 → 白屏（实测 14:54~15:00 被拦 36 次）。
-#   jstatic.3.cn   京东页面静态资源（JS/CSS），被 01天影拦截源 ||3.cn^ 父域整域规则连坐，
-#                  白名单源 02/13/17 均明确 @@ 放行；3.cn 另加入 BLOCK_OVERBLOCK_ROOTS。
-#   mars.jd.com / uranus.jd.com / policy.jd.com / wl.jd.com / im-x.jd.com
-#                  天影白名单源 02 明确 @@ 放行，被 _CONFLICT_TXT 冲突清单误剔除。
-# 只放行这些精确子域；mllog / blackhole / ad.3.cn 等广告埋点子域继续拦截。
-USER_ALLOW |= {"cactus.jd.com", "jstatic.3.cn", "mars.jd.com", "uranus.jd.com",
-               "policy.jd.com", "wl.jd.com", "im-x.jd.com"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
@@ -879,10 +869,6 @@ BLOCK_OVERBLOCK_ROOTS |= {
     # 连坐拦截。客户端请求日志实测该域被拦 427 次，用户加白后秒加载。
     # 只剔整域规则；旗下精确子域规则（app / tracker / pcdn 等）继续保留拦截。
     "biliapi.net",
-    # 2026-12-15 用户反馈京东 App 首页白屏：||3.cn^ 整域规则（01天影/14_HG/18/87）
-    # 把 jstatic.3.cn（京东静态资源）连坐拦截，页面 JS 加载失败。
-    # 只剔父域整域规则；ad.3.cn / atom-log.3.cn / yx.pe.fd.c.3.cn 等精确子域继续拦截。
-    "3.cn",
 }
 # ===== 2026-12-11 修复 ABR 被清空bug + 全改2338域 =====
 # 原ABR含 qq.com/miui.com 等父域被"全量还原"段 =set() 清空，
