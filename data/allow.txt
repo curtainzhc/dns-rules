@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9392 + 通配符 521 | 其中用户误杀放行 22 个
+! 纯域名 9395 + 通配符 521 | 其中用户误杀放行 22 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -4372,6 +4372,7 @@
 @@||js.tv.itc.cn^
 @@||js.vpro.nl^
 @@||jsapi.amap.com^
+@@||jsapi.qq.com^
 @@||jsb.zijieapi.com^
 @@||jsdelivr.net^
 @@||jsfiddle.net^
@@ -5932,6 +5933,7 @@
 @@||oraclecloud.com^
 @@||orange.fr^
 @@||order-order.com^
+@@||order.papajohns.bg^
 @@||orders.adobe.io^
 @@||orduh.com^
 @@||organichealthcorner.com^
@@ -6559,6 +6561,7 @@
 @@||q32.ru^
 @@||qa.nicovideo.jp^
 @@||qa.smbc.co.jp^
+@@||qbdsp.html5.qq.com^
 @@||qbox.me^
 @@||qcaptcha.so.com^
 @@||qccommunity.qcloudimg.com^
