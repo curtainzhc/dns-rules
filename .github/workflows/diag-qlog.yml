@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: 探测服务器querylog接口
+      - name: 抓服务器 querylog
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -22,4 +22,14 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          $SSH 'PASS=$(sudo cat /etc/luckdns/agh_pass 2>/dev/null); echo PASS_LEN=${#PASS}; echo ===3000ROOT===; curl -s -m 20 -w "\nHTTP:%{http_code}\n" "http://127.0.0.1:3000/" | head -c 300; echo; echo ===API-QL===; curl -s -m 30 -w "\nHTTP:%{http_code}\n" -u "admin:$PASS" "http://127.0.0.1:3000/api/querylog?limit=50" | head -c 600; echo; echo ===CTRL-QL===; curl -s -m 30 -w "\nHTTP:%{http_code}\n" -u "admin:$PASS" "http://127.0.0.1:3000/control/querylog" | head -c 600; echo; echo ===8080ROOT===; curl -s -m 20 -w "\nHTTP:%{http_code}\n" "http://127.0.0.1:8080/" | head -c 300; echo'
+          $SSH 'curl -s -m 120 -u "admin:$(sudo cat /etc/luckdns/agh_pass 2>/dev/null)" "http://127.0.0.1:3000/control/querylog?limit=8000"' > qlog.json
+          echo "qlog bytes: $(wc -c < qlog.json)"
+          head -c 150 qlog.json
+          echo ""
+
+      - name: 上传日志
+        uses: actions/upload-artifact@v4
+        with:
+          name: qlog
+          path: qlog.json
+          retention-days: 1
