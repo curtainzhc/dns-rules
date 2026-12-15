@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-15 15:21",
+  "time": "2026-12-15 15:38",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12239739,
-    "old": 12239764,
-    "delta": -25
+    "new": 12239746,
+    "old": 12239739,
+    "delta": 7
   },
   "lite": {
     "new": 7500000,
@@ -13,80 +13,52 @@
     "delta": 0
   },
   "allow": {
-    "new": 9922,
-    "old": 9916,
-    "delta": 6
+    "new": 9916,
+    "old": 9922,
+    "delta": -6
   },
   "src_changed": [
     {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 836,
-      "new": 1080,
-      "delta": 244
-    },
-    {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 3,
-      "new": 38,
-      "delta": 35
-    },
-    {
-      "num": "51",
-      "name": "Scam-DurableNapkin",
-      "old": 4,
-      "new": 9,
-      "delta": 5
-    },
-    {
       "num": "16",
       "name": "SM-AdHosts",
-      "old": 3309,
-      "new": 3307,
-      "delta": -2
+      "old": 3307,
+      "new": 3309,
+      "delta": 2
     },
     {
-      "num": "03",
-      "name": "anti-AD",
-      "old": 85058,
-      "new": 85057,
-      "delta": -1
-    },
-    {
-      "num": "88",
-      "name": "ShadowWhisperer-Tracking",
-      "old": 4200,
-      "new": 4201,
+      "num": "05",
+      "name": "AWAvenue",
+      "old": 800,
+      "new": 801,
       "delta": 1
     },
     {
       "num": "13",
       "name": "jiekouAD",
-      "old": 4278,
-      "new": 4277,
-      "delta": -1
-    },
-    {
-      "num": "05",
-      "name": "AWAvenue",
-      "old": 801,
-      "new": 800,
-      "delta": -1
+      "old": 4277,
+      "new": 4278,
+      "delta": 1
     },
     {
       "num": "11",
       "name": "ADgk",
-      "old": 2620,
-      "new": 2619,
-      "delta": -1
+      "old": 2619,
+      "new": 2620,
+      "delta": 1
     },
     {
       "num": "14",
       "name": "HG",
-      "old": 6390,
-      "new": 6389,
-      "delta": -1
+      "old": 6389,
+      "new": 6390,
+      "delta": 1
+    },
+    {
+      "num": "03",
+      "name": "anti-AD",
+      "old": 85057,
+      "new": 85058,
+      "delta": 1
     }
   ]
 }
