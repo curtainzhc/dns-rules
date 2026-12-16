@@ -751,6 +751,12 @@ USER_ALLOW |= {"gather.colorfulclouds.net", "meteorology.caiyuncdn.com"}
 # 但本文件 _ABR_RESTORE_TXT 把它当广告父域剔除，导致天影拦截源 ||biliapi.net^ 整域生效。
 # 客户端实测 427 次请求被拦，用户加白后秒加载。精确放行单条，biliapi.net 其余广告子域照常拦。
 USER_ALLOW |= {"grpc.biliapi.net"}
+# 2026-12-16 12:32 用户反馈微信群二维码扫码后「网络出错」。querylog 实测：
+# minorshort.weixin.qq.com（微信短链，群邀请跳转）、support.weixin.qq.com 被拦返回 0.0.0.0，
+# 带地区前缀的 sz/shminorshort 此前已放行，唯独裸域漏掉。GOODBYEADS/666rules 拦截源收录，
+# 天影/GOODBYEADS 白名单源本已 @@ 放行但被拦截源压过。均为微信官方精确子域，只放这两条，
+# 不碰 weixin.qq.com 父域，其余广告子域照常拦。
+USER_ALLOW |= {"minorshort.weixin.qq.com", "support.weixin.qq.com"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
