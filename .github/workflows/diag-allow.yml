@@ -1,17 +1,14 @@
-name: 诊断-查AGH过滤器配置
-
+name: 诊断-查服务器域名判定
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
-      - name: 查服务器AGH过滤器与allow状态
+      - name: 查dnstest和AGH判定
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -22,5 +19,4 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          $SSH 'PASS=$(sudo cat /etc/luckdns/agh_pass 2>/dev/null); echo "=== filtering/status filters ==="; curl -s -m 20 -u "admin:$PASS" http://127.0.0.1:3000/control/filtering/status | python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps(d.get(\"filters\",[]),ensure_ascii=False,indent=1)[:3000])"; echo "=== 站点目录文件 ==="; sudo ls -l --time-style=full-iso /opt/luckdns-site/ | grep -i allow || echo "站点无allow.txt"; echo "=== AGH filters目录 ==="; sudo ls -l --time-style=full-iso /opt/adguardhome/work/data/filters/ | head -20; echo "=== 搜iresearch在AGH缓存 ==="; sudo grep -rl "@@||iresearch" /opt/adguardhome/work/data/filters/ 2>/dev/null || echo "AGH缓存无iresearch放行"' > diag.txt
-          cat diag.txt
+          $SSH 'PASS=$(sudo cat /etc/luckdns/agh_pass 2>/dev/null); for d in iresearch.cn www.iresearch.cn index.iresearch.com.cn; do echo "=== dnstest $d ==="; curl -s -m 25 "http://127.0.0.1:8080/api/dnstest?domain=$d"; echo ""; done; echo "=== 站点rules-lite.txt里iresearch ==="; sudo grep -iE "iresearch.cn|iresearch.com.cn" /opt/luckdns-site/rules-lite.txt | head -5 || echo "站点规则无iresearch拦截"; echo "=== AGH缓存里iresearch ==="; sudo grep -iE "iresearch.cn|iresearch.com.cn" /opt/adguardhome/work/data/filters/1795611427.txt | head -5 || echo "AGH缓存无iresearch拦截"'
