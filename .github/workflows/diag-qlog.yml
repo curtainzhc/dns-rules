@@ -1,0 +1,24 @@
+name: 诊断-querylog原因
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: 查querylog
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
+          echo REMOTE_SCRIPT > /tmp/rs.sh
+          echo UEFTUz0kKHN1ZG8gY2F0IC9ldGMvbHVja2Rucy9hZ2hfcGFzcyAyPi9kZXYvbnVsbCkKY3VybCAtcyAtbSAxMCAiaHR0cDovLzEyNy4wLjAuMTo4MDgwL2FwaS9kbnN0ZXN0P2RvbWFpbj1pcmVzZWFyY2guY24iID4vZGV2L251bGwKc2xlZXAgMgpjdXJsIC1zIC1tIDYwIC11ICJhZG1pbjokUEFTUyIgImh0dHA6Ly8xMjcuMC4wLjE6MzAwMC9jb250cm9sL3F1ZXJ5bG9nP2xpbWl0PTMwMDAiID4gL3RtcC9xLmpzb24KcHl0aG9uMyAtYyAnaW1wb3J0IGpzb24KZD1qc29uLmxvYWQob3BlbigiL3RtcC9xLmpzb24iKSkKcm93cz1kLmdldCgiZGF0YSIsW10pCnByaW50KCJUT1RBTCIsZC5nZXQoInRvdGFsIiksIkdPVCIsbGVuKHJvd3MpKQpmb3IgciBpbiByb3dzOgogcT0oci5nZXQoInF1ZXN0aW9uIikgb3Ige30pLmdldCgibmFtZSIsIiIpCiBpZiAiaXJlc2VhcmNoIiBpbiBxLmxvd2VyKCk6CiAgcHJpbnQoci5nZXQoInRpbWUiKSxxLCJ8IHJlYXNvbj0iLHIuZ2V0KCJyZWFzb24iKSwifCBhbnN3ZXI9IixyLmdldCgiYW5zd2VyIikpJwo= | base64 -d > /tmp/rs.sh
+          $SSH 'bash -s' < /tmp/rs.sh
