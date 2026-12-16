@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-16 12:37",
+  "time": "2026-12-16 14:15",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12266076,
-    "old": 12265271,
-    "delta": 805
+    "new": 12266095,
+    "old": 12266076,
+    "delta": 19
   },
   "lite": {
     "new": 7500000,
@@ -13,107 +13,79 @@
     "delta": 0
   },
   "allow": {
-    "new": 9917,
-    "old": 9916,
+    "new": 9918,
+    "old": 9917,
     "delta": 1
   },
   "src_changed": [
     {
-      "num": "41",
-      "name": "trli-Pro",
-      "old": 9220304,
-      "new": 9223434,
-      "delta": 3130
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 788,
+      "new": 1056,
+      "delta": 268
     },
     {
-      "num": "21",
-      "name": "hagezi-tif",
-      "old": 827004,
-      "new": 824720,
-      "delta": -2284
+      "num": "19",
+      "name": "AdRules-plus",
+      "old": 3830,
+      "new": 4005,
+      "delta": 175
     },
     {
       "num": "04",
       "name": "217heidai",
-      "old": 54107,
-      "new": 54173,
-      "delta": 66
+      "old": 54173,
+      "new": 54019,
+      "delta": -154
     },
     {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 832,
-      "new": 788,
-      "delta": -44
-    },
-    {
-      "num": "38",
-      "name": "OISD-Big",
-      "old": 60,
-      "new": 33,
-      "delta": -27
-    },
-    {
-      "num": "23",
-      "name": "hagezi-gambling",
-      "old": 697804,
-      "new": 697789,
-      "delta": -15
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 49541,
-      "new": 49527,
-      "delta": -14
+      "num": "66",
+      "name": "AdRules-DNS",
+      "old": 0,
+      "new": 21,
+      "delta": 21
     },
     {
       "num": "36",
       "name": "AdGuard-DNS",
-      "old": 3,
-      "new": 17,
-      "delta": 14
+      "old": 17,
+      "new": 3,
+      "delta": -14
     },
     {
-      "num": "18",
-      "name": "dnshosts-all",
-      "old": 514686,
-      "new": 514694,
-      "delta": 8
+      "num": "41",
+      "name": "trli-Pro",
+      "old": 9223434,
+      "new": 9223425,
+      "delta": -9
     },
     {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 25,
-      "new": 21,
-      "delta": -4
+      "num": "42",
+      "name": "EasyList-China",
+      "old": 0,
+      "new": 3,
+      "delta": 3
+    },
+    {
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 49527,
+      "new": 49525,
+      "delta": -2
+    },
+    {
+      "num": "38",
+      "name": "OISD-Big",
+      "old": 33,
+      "new": 32,
+      "delta": -1
     },
     {
       "num": "89",
       "name": "1Hosts-Xtra",
-      "old": 590123,
-      "new": 590120,
-      "delta": -3
-    },
-    {
-      "num": "80",
-      "name": "hagezi-Ultimate",
-      "old": 11841,
-      "new": 11840,
-      "delta": -1
-    },
-    {
-      "num": "17",
-      "name": "666rules",
-      "old": 8017,
-      "new": 8016,
-      "delta": -1
-    },
-    {
-      "num": "77",
-      "name": "ShadowWhisperer-Malware",
-      "old": 3463,
-      "new": 3462,
+      "old": 590120,
+      "new": 590119,
       "delta": -1
     }
   ]
