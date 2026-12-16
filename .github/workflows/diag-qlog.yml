@@ -1,4 +1,4 @@
-name: 诊断-final
+name: 诊断-precise
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: final
+      - name: precise
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -19,5 +19,5 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          echo UEFTUz0kKHN1ZG8gY2F0IC9ldGMvbHVja2Rucy9hZ2hfcGFzcyAyPi9kZXYvbnVsbCkKZWNobyAiPT09IFlBTUwgZG5z5q61KHJld3JpdGVzL3Vwc3RyZWFtcykgPT09IgpzdWRvIGdyZXAgLW5FICJyZXdyaXRlczp8dXBzdHJlYW1fZG5zOnxmYWxsYmFja19kbnM6fCAgLSB8aXJlc2VhcmNoIiAvb3B0L2FkZ3VhcmRob21lL2NvbmYvQWRHdWFyZEhvbWUueWFtbCB8IGhlYWQgLTgwCmVjaG8gIj09PSBkbnNtYXNxL2hvc3Rz6YeM55qEaXJlc2VhcmNoID09PSIKc3VkbyBncmVwIC1yaSAiaXJlc2VhcmNoIiAvZXRjL2hvc3RzIC9ldGMvZG5zbWFzcSogL29wdC9sdWNrZG5zLXNpdGUvKi50eHQgMj4vZGV2L251bGwgfCBoZWFkIC0xMCB8fCBlY2hvICLml6AiCmVjaG8gIj09PSDliLbpgKDmn6Xor6LlkI7mipNxdWVyeWxvZyByZWFzb24gPT09IgpjdXJsIC1zIC1tIDEwICJodHRwOi8vMTI3LjAuMC4xOjgwODAvYXBpL2Ruc3Rlc3Q/ZG9tYWluPWlyZXNlYXJjaC5jbiIgPi9kZXYvbnVsbApzbGVlcCAyCmN1cmwgLXMgLW0gNjAgLXUgImFkbWluOiRQQVNTIiAiaHR0cDovLzEyNy4wLjAuMTozMDAwL2NvbnRyb2wvcXVlcnlsb2c/bGltaXQ9NTAwIiAtbyAvdG1wL3EuanNvbgplY2hvICJxbG9nIGJ5dGVzOiAkKHdjIC1jIDwvdG1wL3EuanNvbikiCmdyZXAgLW8gJyJxdWVzdGlvbiI6e1tefV0qaXJlc2VhcmNoW159XSp9W159XSonIC90bXAvcS5qc29uIHwgaGVhZCAtNQpncmVwIC1vICcicmVhc29uIjoiW14iXSoiJyAvdG1wL3EuanNvbiB8IHNvcnQgfCB1bmlxIC1jIHwgaGVhZCAtMjAK | base64 -d > /tmp/rs.sh
+          echo UEFTUz0kKHN1ZG8gY2F0IC9ldGMvbHVja2Rucy9hZ2hfcGFzcyAyPi9kZXYvbnVsbCkKY3VybCAtcyAtbSAxMCAiaHR0cDovLzEyNy4wLjAuMTo4MDgwL2FwaS9kbnN0ZXN0P2RvbWFpbj1pcmVzZWFyY2guY24iID4vZGV2L251bGwKc2xlZXAgMgpjdXJsIC1zIC1tIDYwIC11ICJhZG1pbjokUEFTUyIgImh0dHA6Ly8xMjcuMC4wLjE6MzAwMC9jb250cm9sL3F1ZXJ5bG9nP2xpbWl0PTEwMDAiIC1vIC90bXAvcS5qc29uCnB5dGhvbjMgLWMgJwppbXBvcnQganNvbgpkPWpzb24ubG9hZChvcGVuKCIvdG1wL3EuanNvbiIpKQpmb3IgciBpbiBkLmdldCgiZGF0YSIsW10pOgogICAgcT0oci5nZXQoInF1ZXN0aW9uIikgb3Ige30pLmdldCgibmFtZSIsIiIpCiAgICBpZiBxIGluICgiaXJlc2VhcmNoLmNuIiwid3d3LmlyZXNlYXJjaC5jbiIsImluZGV4LmlyZXNlYXJjaC5jb20uY24iKToKICAgICAgICBwcmludCgiRE9NQUlOOiIscSkKICAgICAgICBwcmludCgiICByZWFzb246IixyLmdldCgicmVhc29uIikpCiAgICAgICAgcHJpbnQoIiAgcnVsZXM6Iixqc29uLmR1bXBzKHIuZ2V0KCJydWxlcyIpLGVuc3VyZV9hc2NpaT1GYWxzZSkpCiAgICAgICAgcHJpbnQoIiAgYW5zd2VyOiIsanNvbi5kdW1wcyhyLmdldCgiYW5zd2VyIiksZW5zdXJlX2FzY2lpPUZhbHNlKVs6MzAwXSkKJwo= | base64 -d > /tmp/rs.sh
           $SSH 'bash -s' < /tmp/rs.sh
