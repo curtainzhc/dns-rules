@@ -1,4 +1,4 @@
-name: 诊断-查rewrites和全部过滤
+name: 诊断-查iresearch查询日志
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: 查rewrites
+      - name: 查querylog
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -19,4 +19,16 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          $SSH 'PASS=$(sudo cat /etc/luckdns/agh_pass 2>/dev/null); echo "=== filtering全部 ==="; curl -s -m 20 -u "admin:$PASS" http://127.0.0.1:3000/control/filtering/status | head -c 4000; echo ""; echo "=== DNS rewrite配置 ==="; curl -s -m 20 -u "admin:$PASS" http://127.0.0.1:3000/control/dns_config | python3 -c "import sys,json; d=json.load(sys.stdin); print("rewrites:",json.dumps(d.get("dns",{}).get("rewrite",d.get("rewrite",[])),ensure_ascii=False)[:2000]); print("upstreams:",json.dumps(d.get("dns",{}).get("upstream_dns"),ensure_ascii=False)[:1000])" 2>/dev/null || curl -s -m 20 -u "admin:$PASS" http://127.0.0.1:3000/control/dns_config | head -c 3000; echo ""; echo "=== 配置yaml里iresearch ==="; sudo grep -i "iresearch" /opt/adguardhome/conf/AdGuardHome.yaml | head -10 || echo "yaml无"'
+          # 先制造几次查询
+          $SSH 'for i in 1 2 3; do curl -s -m 10 "http://127.0.0.1:8080/api/dnstest?domain=iresearch.cn" >/dev/null; sleep 1; done'
+          sleep 3
+          $SSH 'PASS=$(sudo cat /etc/luckdns/agh_pass 2>/dev/null); curl -s -m 60 -u "admin:$PASS" "http://127.0.0.1:3000/control/querylog?limit=2000" > /tmp/q.json; python3 -c "
+import json
+d=json.load(open("/tmp/q.json"))
+rows=d.get("data",[])
+print("total",d.get("total"),"got",len(rows))
+for r in rows:
+    q=(r.get("question") or {}).get("name","")
+    if "iresearch" in q.lower():
+        print(r.get("time"),q,r.get("reason"),r.get("answer"))
+"' 
