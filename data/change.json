@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-16 14:31",
+  "time": "2026-12-16 15:26",
   "event": "手动",
   "first": false,
   "total": {
-    "new": 12266114,
-    "old": 12266095,
-    "delta": 19
+    "new": 12266115,
+    "old": 12266114,
+    "delta": 1
   },
   "lite": {
     "new": 7500000,
@@ -13,17 +13,17 @@
     "delta": 0
   },
   "allow": {
-    "new": 9919,
-    "old": 9918,
-    "delta": 1
+    "new": 9917,
+    "old": 9919,
+    "delta": -2
   },
   "src_changed": [
     {
-      "num": "36",
-      "name": "AdGuard-DNS",
-      "old": 3,
-      "new": 22,
-      "delta": 19
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 590119,
+      "new": 590120,
+      "delta": 1
     }
   ]
 }

@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9398 + 通配符 521 | 其中用户误杀放行 26 个
+! 纯域名 9396 + 通配符 521 | 其中用户误杀放行 24 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -4227,8 +4227,6 @@
 @@||irdeto.com^
 @@||ireez.com^
 @@||ireland101.com^
-@@||iresearch.cn^
-@@||iresearch.com.cn^
 @@||is1-ssl.mzstatic.com^
 @@||isekaisubs.web.id^
 @@||isekaitube.com^
