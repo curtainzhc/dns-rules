@@ -1,4 +1,4 @@
-name: 诊断-查服务器域名判定
+name: 诊断-查命中规则
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: 查dnstest和AGH判定
+      - name: check_host
         env:
           SERVER_IP: ${{ secrets.SERVER_IP }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
@@ -19,4 +19,4 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
           SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-          $SSH 'PASS=$(sudo cat /etc/luckdns/agh_pass 2>/dev/null); for d in iresearch.cn www.iresearch.cn index.iresearch.com.cn; do echo "=== dnstest $d ==="; curl -s -m 25 "http://127.0.0.1:8080/api/dnstest?domain=$d"; echo ""; done; echo "=== 站点rules-lite.txt里iresearch ==="; sudo grep -iE "iresearch.cn|iresearch.com.cn" /opt/luckdns-site/rules-lite.txt | head -5 || echo "站点规则无iresearch拦截"; echo "=== AGH缓存里iresearch ==="; sudo grep -iE "iresearch.cn|iresearch.com.cn" /opt/adguardhome/work/data/filters/1795611427.txt | head -5 || echo "AGH缓存无iresearch拦截"'
+          $SSH 'PASS=$(sudo cat /etc/luckdns/agh_pass 2>/dev/null); for d in iresearch.cn index.iresearch.com.cn; do echo "=== check_host $d ==="; curl -s -m 20 -u "admin:$PASS" "http://127.0.0.1:3000/control/filtering/check_host?name=$d"; echo ""; done; echo "=== 缓存里research通配 ==="; sudo grep -iE "iresearch|research\.cn" /opt/adguardhome/work/data/filters/1795611427.txt | head -10 || echo "无"'
