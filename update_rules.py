@@ -757,9 +757,6 @@ USER_ALLOW |= {"grpc.biliapi.net"}
 # 天影/GOODBYEADS 白名单源本已 @@ 放行但被拦截源压过。均为微信官方精确子域，只放这两条，
 # 不碰 weixin.qq.com 父域，其余广告子域照常拦。
 USER_ALLOW |= {"minorshort.weixin.qq.com", "support.weixin.qq.com"}
-# 2026-12-16 艾瑞咨询 iresearch.cn 误杀。真凶是其 CNAME 目标 zwlb-w.irs03.com 命中 ||irs03.com^
-# （irs03.com 被多源当广告CDN收录）。只精确放行这条官网 CNAME，irs03.com 其余广告子域照常拦。
-USER_ALLOW |= {"iresearch.cn", "iresearch.com.cn", "zwlb-w.irs03.com"}
 # 2026-12-11 审计修复：此处原为 `=`，把第 75 行 41 条 HttpDNS 强制拦截整体覆盖，
 # 使"App 用 HttpDNS 绕过 DNS 层"的兜底失效（当前这些域靠源收录仍在产物里，
 # 但源一旦移除就会静默漏拦）。改为 |= 并集，41 条 HttpDNS + AD_FORCE 派生域全部置顶。
