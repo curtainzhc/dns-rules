@@ -1,8 +1,8 @@
 name: 自动更新规则
 
 # 每 4 小时一次（UTC 第 13 分，错开整点防 GitHub 高负载丢弃）。
-# 2026-12-11 审计修复：原有两个 cron（13/43）无幂等，每轮都会重复下载 90 源、
-# 重复上传 460MB Release，实际每天跑 12 次。保留一个，失败由 watchdog 5 小时兜底。
+# 2026-12-17：DNS 服务器已关停，本工作流只负责生成规则并发布到 Release，
+# 不再推送到任何服务器（原 watchdog / emergency-restart 已删除）。
 # 也支持在 Actions 页面手动点 Run workflow 立即更新
 on:
   schedule:
@@ -12,7 +12,6 @@ on:
 permissions:
   contents: write
 
-# 主更新与看门狗共用一组，避免同时改文件互相冲突
 concurrency:
   group: rules-update
   cancel-in-progress: false
@@ -20,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    # 首次全量：41 源 237MB + 生成 750万×3 + scp 166MB，30 分钟容易不够
+    # 全量：90 源下载 + 生成 750万×3 + 上传 Release
     timeout-minutes: 45
     steps:
       - name: 检出仓库
@@ -78,7 +77,7 @@ jobs:
           else
             git commit -m "自动更新规则 $(date -u +'%Y-%m-%d %H:%M UTC')"
             # 2026-12-11 审计修复：原直接 push，远程有手动提交时会被拒，
-            # 整轮随之中断（Release 与服务器都不会更新）。改为 pull --rebase 后重试。
+            # 整轮随之中断。改为 pull --rebase 后重试。
             PUSHED=0
             for i in 1 2 3; do
               if git pull --rebase --autostash origin main && git push; then PUSHED=1; break; fi
@@ -97,7 +96,7 @@ jobs:
           name: 规则全集（全量约1200万 + 精简版750万 + 轻量版50万）
           body: |
             全量 rules.txt（约1200万条）、精简版 rules-lite.txt（750万条）、轻量版 rules-lite-500k.txt（50万条）均超 Git 单文件限制，故走 Release。
-            项目与服务器默认使用精简版 750 万条；轻量版 50 万条供低配设备/只想拦主流广告的场景订阅，订阅地址见 README。
+            默认使用精简版 750 万条；轻量版 50 万条供低配设备/只想拦主流广告的场景使用。
           files: |
             data/rules.txt
             data/rules-lite.txt
@@ -105,80 +104,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 推送750万规则到服务器（直连，绕开代理）
-        if: success() && steps.build.outputs.changed == 'true'
-        env:
-          SERVER_IP: ${{ secrets.SERVER_IP }}
-          SERVER_USER: ${{ secrets.SERVER_USER }}
-          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
-        run: |
-          echo "=== 准备 SSH 密钥 ==="
-          mkdir -p ~/.ssh
-          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
-          SSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP}"
-
-          echo "=== 部署服务器脚本（语法校验通过才替换，失败不影响本轮） ==="
-          # 2026-12-12：这些脚本此前只存在于服务器，仓库改了也从不部署，
-          # 线上因此一直跑 12-09 版。改为每轮随规则一起部署，让仓库成为唯一事实源。
-          # 校验链：scp -> bash -n -> 备份 .bak -> 同目录 mv 原子替换。
-          for f in pull-release.sh verify-blocking.sh health-check.sh backup-conf.sh luckdns-sync.sh push-receive.sh; do
-            [ -f "$f" ] || continue
-            if ! scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
-                 "$f" ${SERVER_USER}@${SERVER_IP}:/tmp/deploy-"$f"; then
-              echo "::warning::$f 上传失败，沿用服务器现有版本"; continue
-            fi
-            if $SSH "sudo chmod +x /tmp/deploy-$f && sudo bash -n /tmp/deploy-$f && { sudo cp -f /opt/luckdns-site/$f /opt/luckdns-site/$f.bak 2>/dev/null || true; } && sudo cp -f /tmp/deploy-$f /opt/luckdns-site/.$f.new && sudo mv -f /opt/luckdns-site/.$f.new /opt/luckdns-site/$f && sudo rm -f /tmp/deploy-$f && echo DEPLOY_OK:$f"; then
-              :
-            else
-              echo "::warning::$f 部署失败（语法或权限），沿用服务器现有版本"
-            fi
-          done
-
-          echo "=== 推送 meta 与规则文件（直连 scp，带超时保护） ==="
-          TS=$(python3 -c "import json;print(json.load(open('data/meta.json'))['updated_ts'])")
-          # 临时文件名必须带 run_id 唯一化：服务器 pull-release.sh 每分钟也会调
-          # push-receive.sh，两边共用 /tmp/push_rules-lite.txt 时，先完成的一方
-          # rm -f 会删掉对方正在用的文件 → 后到者校验到 0 字节 → 假失败。
-          UP="/tmp/push_rules-lite.${GITHUB_RUN_ID}.txt"
-          UP500="/tmp/push_rules-lite-500k.${GITHUB_RUN_ID}.txt"
-          scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
-            data/meta.json ${SERVER_USER}@${SERVER_IP}:/tmp/push_meta.json
-
-          # 2026-12-12：167MB 直传曾出现 20 分钟只走 45MB，整轮 run 被拖到取消。
-          # 加总时限 + 死连接探测；超时不再干等，交给服务器 pull-release 从 Release
-          # 自愈（每分钟检查一次，实测 50 秒内完成下载 + 热刷新 + 三重确认）。
-          UPLOAD_OK=0
-          if timeout 480 scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
-               -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
-               data/rules-lite.txt ${SERVER_USER}@${SERVER_IP}:${UP}; then
-            UPLOAD_OK=1
-            echo "750万规则上传完成"
-          else
-            echo "::warning::scp 上传未在 480 秒内完成，改由服务器 pull-release 从 Release 自愈"
-            $SSH "rm -f ${UP}" || true
-          fi
-
-          # 轻量版 50 万：只送站点目录供订阅，不参与 AGH 主规则替换/热刷新。
-          # 2026-12-11 审计修复：原来直接 scp 覆盖目标文件，中断会留下半截；
-          # 改为传到临时名再 mv（同分区原子替换）。
-          if timeout 180 scp -C -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 \
-               data/rules-lite-500k.txt ${SERVER_USER}@${SERVER_IP}:${UP500}; then
-            $SSH "sudo mv -f ${UP500} /opt/luckdns-site/rules-lite-500k.txt" \
-              || echo "::warning::50万档落位失败"
-          else
-            echo "::warning::50万档上传超时，本轮跳过"
-            $SSH "rm -f ${UP500}" || true
-          fi
-          echo "文件已推送 (ts=$TS, up=$UP, upload_ok=$UPLOAD_OK)"
-
-          if [ "$UPLOAD_OK" = "1" ]; then
-            echo "=== 触发服务器接收脚本（flock 串行 + 校验/热刷新/回滚） ==="
-            $SSH "sudo flock /var/lock/rules-push.lock /opt/luckdns-site/push-receive.sh $UP"
-            echo "=== 服务器同步完成 ==="
-          else
-            echo "=== 跳过直推接收，等待服务器 pull-release 自愈 ==="
-          fi
-          # 注：DoH/DoT 描述文件与站点页面已移出公开仓库（避免暴露服务域名），
-          # 由服务器本地维护，Actions 不再从仓库同步。
