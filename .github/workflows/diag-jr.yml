@@ -1,0 +1,23 @@
+name: 诊断-京东补拦根因
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 查规则与白名单
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SCRIPT_B64: ZWNobyAiPT09IOermeeCuSBydWxlcy1saXRlLnR4dCDph4zmn6Uz5p2hID09PSIKZm9yIGQgaW4gYW50aS1zZGstcmVwb3J0Lm0uamQuY29tIGJsYWNraG9sZS5tLmpkLmNvbSBqcHVzaHNjLm0uamQuY29tOyBkbwogIG49JChzdWRvIGdyZXAgLWNGICIkZCIgL29wdC9sdWNrZG5zLXNpdGUvcnVsZXMtbGl0ZS50eHQgMj4vZGV2L251bGwpCiAgZWNobyAicnVsZXMtbGl0ZTogJGQgPT4gJG4g5p2hIgogIHN1ZG8gZ3JlcCAtRiAiJGQiIC9vcHQvbHVja2Rucy1zaXRlL3J1bGVzLWxpdGUudHh0IDI+L2Rldi9udWxsIHwgaGVhZCAtMwpkb25lCmVjaG8gIj09PSBBR0gg5bey5Yqg6L296L+H5ruk5Zmo57yT5a2Y6YeM5p+lM+adoSA9PT0iCmZvciBmIGluIC9vcHQvYWRndWFyZGhvbWUvd29yay9kYXRhL2ZpbHRlcnMvKi50eHQ7IGRvCiAgZm9yIGQgaW4gYW50aS1zZGstcmVwb3J0Lm0uamQuY29tIGJsYWNraG9sZS5tLmpkLmNvbSBqcHVzaHNjLm0uamQuY29tOyBkbwogICAgbj0kKHN1ZG8gZ3JlcCAtY0YgIiRkIiAiJGYiIDI+L2Rldi9udWxsKQogICAgWyAiJG4iIC1ndCAwIF0gJiYgZWNobyAiJChiYXNlbmFtZSAkZik6ICRkID0+ICRuIgogIGRvbmUKZG9uZQplY2hvICI9PT0gYWxsb3cudHh0IOeZveWQjeWNlemHjOafpTPmnaEo54i25Z+f6L+e5Z2QKSA9PT0iCmZvciBkIGluIGFudGktc2RrLXJlcG9ydC5tLmpkLmNvbSBibGFja2hvbGUubS5qZC5jb20ganB1c2hzYy5tLmpkLmNvbSBqZC5jb207IGRvCiAgZWNobyAiLS0gJGQgLS0iCiAgc3VkbyBncmVwIC1GICIkZCIgL29wdC9sdWNrZG5zLXNpdGUvYWxsb3cudHh0IDI+L2Rldi9udWxsIHwgaGVhZCAtNQpkb25lCg==
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "$SCRIPT_B64" | base64 -d > /tmp/diag.sh
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP} 'bash -s' < /tmp/diag.sh
