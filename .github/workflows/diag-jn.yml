@@ -1,0 +1,23 @@
+name: 诊断-京东DNS实查
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: DNS实查验证
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SCRIPT_B64: ZWNobyAiPT09IEROUyDlrp7mn6Uo5p2D5aiBKSA9PT0iCmZvciBkIGluIGFudGktc2RrLXJlcG9ydC5tLmpkLmNvbSBibGFja2hvbGUubS5qZC5jb20ganB1c2hzYy5tLmpkLmNvbTsgZG8KICBpZiBjb21tYW5kIC12IGRpZyA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgIEE9JChkaWcgQDEyNy4wLjAuMSAtcCA1MyArc2hvcnQgK3RpbWU9MyAiJGQiIEEgMj4vZGV2L251bGwgfCB0ciAnXG4nICcsJykKICBlbHNlCiAgICBBPSQocHl0aG9uMyAtYyAiCmltcG9ydCBzb2NrZXQsc3RydWN0LHJhbmRvbQpkPSckZCcKcT1zdHJ1Y3QucGFjaygnPkhISEhISCcscmFuZG9tLnJhbmRpbnQoMCw2NTUzNSksMHgxMDAsMSwwLDAsMCkKZm9yIHAgaW4gZC5zcGxpdCgnLicpOiBxKz1ieXRlcyhbbGVuKHApXSkrcC5lbmNvZGUoKQpxKz1iJ1x4MDAnK3N0cnVjdC5wYWNrKCc+SEgnLDEsMSkKcz1zb2NrZXQuc29ja2V0KHNvY2tldC5BRl9JTkVULHNvY2tldC5TT0NLX0RHUkFNKTtzLnNldHRpbWVvdXQoMykKcy5zZW5kdG8ocSwoJzEyNy4wLjAuMScsNTMpKTtyLF89cy5yZWN2ZnJvbSg0MDk2KQphbmM9c3RydWN0LnVucGFjaygnPkgnLHJbNjo4XSlbMF07aT0xMgp3aGlsZSByW2ldIT0wOiBpKz1yW2ldKzEKaSs9NQppcHM9W10KZm9yIF8gaW4gcmFuZ2UoYW5jKToKICBpZiByW2ldPj42PT0zOiBpKz0yCiAgZWxzZTogaSs9NgogIHR5cD1zdHJ1Y3QudW5wYWNrKCc+SCcscltpOmkrMl0pWzBdO2krPTQKICBsbj1zdHJ1Y3QudW5wYWNrKCc+SCcscltpOmkrMl0pWzBdO2krPTIKICBpZiB0eXA9PTE6IGlwcy5hcHBlbmQoJy4nLmpvaW4obWFwKHN0cixyW2k6aStsbl0pKSkKICBpKz1sbgpwcmludCgnLCcuam9pbihpcHMpIGlmIGlwcyBlbHNlICdOT19BJykKIiAyPi9kZXYvbnVsbCkKICBmaQogIGVjaG8gIiRkID0+IEE9JEEiCmRvbmUKZWNobyAiPT09IOWvueeFpyjlupTmlL7ooYznnJ/lrp5JUCkgPT09Igpmb3IgZCBpbiB3d3cuamQuY29tIGFwaS5tLmpkLmNvbTsgZG8KICBpZiBjb21tYW5kIC12IGRpZyA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgIEE9JChkaWcgQDEyNy4wLjAuMSAtcCA1MyArc2hvcnQgK3RpbWU9MyAiJGQiIEEgMj4vZGV2L251bGwgfCB0ciAnXG4nICcsJykKICBlbHNlCiAgICBBPSQocHl0aG9uMyAtYyAiCmltcG9ydCBzb2NrZXQsc3RydWN0LHJhbmRvbQpkPSckZCcKcT1zdHJ1Y3QucGFjaygnPkhISEhISCcscmFuZG9tLnJhbmRpbnQoMCw2NTUzNSksMHgxMDAsMSwwLDAsMCkKZm9yIHAgaW4gZC5zcGxpdCgnLicpOiBxKz1ieXRlcyhbbGVuKHApXSkrcC5lbmNvZGUoKQpxKz1iJ1x4MDAnK3N0cnVjdC5wYWNrKCc+SEgnLDEsMSkKcz1zb2NrZXQuc29ja2V0KHNvY2tldC5BRl9JTkVULHNvY2tldC5TT0NLX0RHUkFNKTtzLnNldHRpbWVvdXQoMykKcy5zZW5kdG8ocSwoJzEyNy4wLjAuMScsNTMpKTtyLF89cy5yZWN2ZnJvbSg0MDk2KQphbmM9c3RydWN0LnVucGFjaygnPkgnLHJbNjo4XSlbMF07aT0xMgp3aGlsZSByW2ldIT0wOiBpKz1yW2ldKzEKaSs9NQppcHM9W10KZm9yIF8gaW4gcmFuZ2UoYW5jKToKICBpZiByW2ldPj42PT0zOiBpKz0yCiAgZWxzZTogaSs9NgogIHR5cD1zdHJ1Y3QudW5wYWNrKCc+SCcscltpOmkrMl0pWzBdO2krPTQKICBsbj1zdHJ1Y3QudW5wYWNrKCc+SCcscltpOmkrMl0pWzBdO2krPTIKICBpZiB0eXA9PTE6IGlwcy5hcHBlbmQoJy4nLmpvaW4obWFwKHN0cixyW2k6aStsbl0pKSkKICBpKz1sbgpwcmludCgnLCcuam9pbihpcHMpIGlmIGlwcyBlbHNlICdOT19BJykKIiAyPi9kZXYvbnVsbCkKICBmaQogIGVjaG8gIiRkID0+IEE9JEEiCmRvbmUK
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "$SCRIPT_B64" | base64 -d > /tmp/diag.sh
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP} 'bash -s' < /tmp/diag.sh
