@@ -719,6 +719,10 @@ AD_FORCE = {
     # 子域 ads.pinduoduo.com 被父域连带放行（服务器实测返回 121.5.84.15）。
     # 只加这一条精确子域：拼多多购物/支付/物流主域全部照常放行，不受影响。
     "ads.pinduoduo.com",
+    # 2026-12-17 补强：京东 App 风控上报/推送通道。下午 querylog 与实时 check_host
+    # 状态不一致，其中三条当前为 NotFilteredNotFound(未拦)。均为纯后台风控上报域，
+    # 不含京东购物/支付/商品图业务，置顶强制拦截确保稳定生效。
+    "anti-sdk-report.m.jd.com", "blackhole.m.jd.com", "jpushsc.m.jd.com",
 }
 # ===== 用户反馈「误杀」专用放行清单（最高优先级）=====
 # 误杀 = 正常网站被误拦 → 往这里加域名，规则生成时强制放行。
