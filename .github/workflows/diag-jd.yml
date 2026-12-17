@@ -1,0 +1,23 @@
+name: 诊断-京东开屏querylog
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 抓京东开屏querylog
+        env:
+          SERVER_IP: ${{ secrets.SERVER_IP }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SCRIPT_B64: UEFTUz0kKHN1ZG8gY2F0IC9ldGMvbHVja2Rucy9hZ2hfcGFzcyAyPi9kZXYvbnVsbCkKZWNobyAiPT09IFNFUlZFUl9USU1FID09PSIKZGF0ZSAnKyVGICVUICVaJwplY2hvICI9PT0gcXVlcnlsb2cgZmV0Y2ggPT09IgpjdXJsIC1zIC1tIDQwIC11ICJhZG1pbjokUEFTUyIgImh0dHA6Ly8xMjcuMC4wLjE6MzAwMC9jb250cm9sL3F1ZXJ5bG9nP2xpbWl0PTEyMDAwIiAtbyAvdG1wL3EuanNvbgplY2hvICJieXRlczogJCh3YyAtYyA8L3RtcC9xLmpzb24pIgpweXRob24zIC0gPDwnUFlFT0YnCmltcG9ydCBqc29uCmZyb20gY29sbGVjdGlvbnMgaW1wb3J0IENvdW50ZXIKZD1qc29uLmxvYWQob3BlbignL3RtcC9xLmpzb24nKSkKZGF0YSA9IGQuZ2V0KCdkYXRhJyxbXSkgaWYgaXNpbnN0YW5jZShkLGRpY3QpIGVsc2UgZApwcmludCgicmVjb3JkczoiLCBsZW4oZGF0YSkpCmlmIG5vdCBkYXRhOgogICAgcmFpc2UgU3lzdGVtRXhpdApwcmludCgib2xkZXN0OiIsIGRhdGFbMF0uZ2V0KCd0aW1lJykpCnByaW50KCJuZXdlc3Q6IiwgZGF0YVstMV0uZ2V0KCd0aW1lJykpCiMg5a6i5oi356uv5YiG5biDCmNsID0gQ291bnRlcihzdHIoci5nZXQoJ2NsaWVudCcsJycpKSBmb3IgciBpbiBkYXRhKQpwcmludCgiLS0tIENMSUVOVFMgdG9wMTAgLS0tIikKZm9yIGMsbiBpbiBjbC5tb3N0X2NvbW1vbigxMCk6CiAgICBwcmludChuLCBjWzo0MF0pCmt3PVsnamQuY29tJywnamQubmV0JywnamluZ2RvbmcnLCczNjBidXknLCczLmNuJywnamRjbG91ZCcsJ2pjbG91ZCcsJ2pkLmhrJywnamRwYXknLCdqci5qZCddCmpkcm93cz1bciBmb3IgciBpbiBkYXRhIGlmIGFueShrIGluIHN0cihyLmdldCgncXVlc3Rpb24nLCcnKSkubG93ZXIoKSBmb3IgayBpbiBrdyldCnByaW50KCItLS0gSkQgcmVsYXRlZCAoJWQpIC0tLSIgJSBsZW4oamRyb3dzKSkKZm9yIHIgaW4gamRyb3dzWy0xMjA6XToKICAgIHByaW50KHIuZ2V0KCd0aW1lJyksJ3wnLHIuZ2V0KCdyZXN1bHQnKSwnfCcsci5nZXQoJ3JlYXNvbicpLCd8JyxzdHIoci5nZXQoJ2NsaWVudCcsJycpKVs6MjJdLCd8JyxyLmdldCgncXVlc3Rpb24nKSwnLT4nLHN0cihyLmdldCgnYW5zd2VyJywnJykpWzo1MF0pCiMg5pyA6L+R6KKr5oum5oiq5Z+f5ZCN77yI5om+5byA5bGP5bm/5ZGK57Sg5p2Q77yJCmJsaz1bciBmb3IgciBpbiBkYXRhIGlmIHN0cihyLmdldCgncmVhc29uJywnJykpLmxvd2VyKCkgbm90IGluICgnJywnbm90ZmlsdGVyZWQnLCdub3RmaWx0ZXJlZHdoaXRlbGlzdCcsJ2ZpbHRlcmVkd2hpdGVsaXN0JyldCnByaW50KCItLS0gQkxPQ0tFRCBkb21haW5zIGZyZXEgKGFsbCB3aW5kb3cpIC0tLSIpCmJjPUNvdW50ZXIoc3RyKHIuZ2V0KCdxdWVzdGlvbicsJycpKSBmb3IgciBpbiBibGspCmZvciBkb20sbiBpbiBiYy5tb3N0X2NvbW1vbig2MCk6CiAgICBwcmludChuLCBkb20pClBZRU9GCg==
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "$SCRIPT_B64" | base64 -d > /tmp/diag.sh
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -o ConnectTimeout=20 ${SERVER_USER}@${SERVER_IP} 'bash -s' < /tmp/diag.sh
