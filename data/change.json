@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-18 22:59",
+  "time": "2026-12-19 04:31",
   "event": "定时",
   "first": false,
   "total": {
-    "new": 12278847,
-    "old": 12252985,
-    "delta": 25862
+    "new": 12287115,
+    "old": 12278847,
+    "delta": 8268
   },
   "lite": {
     "new": 7500000,
@@ -14,162 +14,155 @@
   },
   "allow": {
     "new": 9918,
-    "old": 9917,
-    "delta": 1
+    "old": 9918,
+    "delta": 0
   },
   "src_changed": [
     {
       "num": "21",
       "name": "hagezi-tif",
-      "old": 826220,
-      "new": 843864,
-      "delta": 17644
+      "old": 843864,
+      "new": 855465,
+      "delta": 11601
     },
     {
       "num": "41",
       "name": "trli-Pro",
-      "old": 9202112,
-      "new": 9207434,
-      "delta": 5322
-    },
-    {
-      "num": "23",
-      "name": "hagezi-gambling",
-      "old": 703838,
-      "new": 706315,
-      "delta": 2477
-    },
-    {
-      "num": "01",
-      "name": "天影ADS拦截",
-      "old": 125954,
-      "new": 126453,
-      "delta": 499
+      "old": 9207434,
+      "new": 9203415,
+      "delta": -4019
     },
     {
       "num": "59",
       "name": "PhishingArmy",
-      "old": 864,
-      "new": 1141,
-      "delta": 277
+      "old": 1141,
+      "new": 510,
+      "delta": -631
+    },
+    {
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 706315,
+      "new": 706832,
+      "delta": 517
+    },
+    {
+      "num": "17",
+      "name": "666rules",
+      "old": 8019,
+      "new": 8202,
+      "delta": 183
     },
     {
       "num": "19",
       "name": "AdRules-plus",
-      "old": 4192,
-      "new": 3927,
-      "delta": -265
+      "old": 3927,
+      "new": 4020,
+      "delta": 93
     },
     {
-      "num": "79",
-      "name": "hagezi-AntiPiracy",
-      "old": 60314,
-      "new": 60519,
-      "delta": 205
+      "num": "03",
+      "name": "anti-AD",
+      "old": 85867,
+      "new": 85820,
+      "delta": -47
     },
     {
-      "num": "04",
-      "name": "217heidai",
-      "old": 54145,
-      "new": 53959,
-      "delta": -186
-    },
-    {
-      "num": "35",
-      "name": "hagezi-DoH绕过",
-      "old": 22,
-      "new": 78,
-      "delta": 56
+      "num": "01",
+      "name": "天影ADS拦截",
+      "old": 126453,
+      "new": 126410,
+      "delta": -43
     },
     {
       "num": "67",
       "name": "Phishing-PhishTank",
-      "old": 14,
-      "new": 38,
-      "delta": 24
-    },
-    {
-      "num": "80",
-      "name": "hagezi-Ultimate",
-      "old": 11783,
-      "new": 11806,
-      "delta": 23
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 48911,
-      "new": 48931,
-      "delta": 20
-    },
-    {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 14,
-      "new": 29,
-      "delta": 15
+      "old": 38,
+      "new": 14,
+      "delta": -24
     },
     {
       "num": "89",
       "name": "1Hosts-Xtra",
-      "old": 590127,
-      "new": 590114,
-      "delta": -13
+      "old": 590114,
+      "new": 590091,
+      "delta": -23
     },
     {
-      "num": "82",
-      "name": "hagezi-ProPlus",
-      "old": 0,
-      "new": 5,
-      "delta": 5
-    },
-    {
-      "num": "77",
-      "name": "ShadowWhisperer-Malware",
-      "old": 3525,
-      "new": 3521,
-      "delta": -4
+      "num": "06",
+      "name": "GOODBYEADS拦截",
+      "old": 42557,
+      "new": 42542,
+      "delta": -15
     },
     {
       "num": "18",
       "name": "dnshosts-all",
-      "old": 514757,
-      "new": 514754,
-      "delta": -3
+      "old": 514754,
+      "new": 514769,
+      "delta": 15
     },
     {
-      "num": "91",
-      "name": "rentianyu-AdSet",
-      "old": 232,
-      "new": 230,
-      "delta": -2
-    },
-    {
-      "num": "87",
-      "name": "hagezi-URLShortener",
-      "old": 6956,
-      "new": 6958,
-      "delta": 2
-    },
-    {
-      "num": "88",
-      "name": "ShadowWhisperer-Tracking",
-      "old": 4265,
-      "new": 4267,
-      "delta": 2
-    },
-    {
-      "num": "70",
-      "name": "hagezi-Normal",
-      "old": 2,
-      "new": 4,
-      "delta": 2
+      "num": "04",
+      "name": "217heidai",
+      "old": 53959,
+      "new": 53973,
+      "delta": 14
     },
     {
       "num": "38",
       "name": "OISD-Big",
-      "old": 24,
-      "new": 25,
+      "old": 25,
+      "new": 32,
+      "delta": 7
+    },
+    {
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 48931,
+      "new": 48926,
+      "delta": -5
+    },
+    {
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 60519,
+      "new": 60517,
+      "delta": -2
+    },
+    {
+      "num": "10",
+      "name": "EasyPrivacy",
+      "old": 9928,
+      "new": 9926,
+      "delta": -2
+    },
+    {
+      "num": "88",
+      "name": "ShadowWhisperer-Tracking",
+      "old": 4267,
+      "new": 4269,
+      "delta": 2
+    },
+    {
+      "num": "52",
+      "name": "URLHaus",
+      "old": 29,
+      "new": 28,
+      "delta": -1
+    },
+    {
+      "num": "77",
+      "name": "ShadowWhisperer-Malware",
+      "old": 3521,
+      "new": 3520,
+      "delta": -1
+    },
+    {
+      "num": "44",
+      "name": "PeterLowe",
+      "old": 1,
+      "new": 2,
       "delta": 1
     }
   ]
