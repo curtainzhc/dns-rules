@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9396 + 通配符 521 | 其中用户误杀放行 24 个
+! 纯域名 9396 + 通配符 522 | 其中用户误杀放行 24 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -9866,6 +9866,7 @@
 @@||translate.google.*/translate_a/single^
 @@||trc*.taboola.com^$domain=msnbc.com
 @@||tripo-data.s*-accelerate.amazonaws.com^$stealth=3p-auth,domain=tripo3d.ai
+@@||unagi.amazon.*/events/com.amazon.csm.csa.prod$~third-party
 @@||upload*.jianshu.io^$stealth=referrer
 @@||upos-*-estg*.bilivideo.com^
 @@||upos-*-mirror*.akamaized.net^
