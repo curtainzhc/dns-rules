@@ -25,6 +25,7 @@ TARGET = None          # None = 不裁剪，输出全部去重规则
 BUILD_TO = None
 LITE_TOTAL = 7500000   # 精简版纯拦截条数（项目与服务器统一档：750 万，压测为稳定上限）
 LITE_500K_TOTAL = 500000  # 轻量档：50 万条，供低配设备/只想拦主流广告的场景订阅（价值队列前 50 万）
+LITE_200K_TOTAL = 200000  # 超轻量档：20 万条，供更低配设备/只想拦主流广告的场景订阅（价值队列前 20 万）
 SKIP_NUMS = {"15"}       # gitcode WAF 拦截页
 SPECIAL_NUMS = {"18"}    # 斜杠分隔聚合格式
 
@@ -728,7 +729,7 @@ AD_FORCE = {
 # 误杀 = 正常网站被误拦 → 往这里加域名，规则生成时强制放行。
 # 与 AD_FORCE（漏拦 → 强制拦截）方向相反，千万别加反。
 # 加入这里的域：
-#   1) 不进入任何拦截输出（全量 / 750万 / 50万）
+#   1) 不进入任何拦截输出（全量 / 750万 / 50万 / 20万）
 #   2) 写入 allow.txt，全量+白名单订阅者同样放行
 #   3) 若同时出现在 AD_FORCE 中，以此清单为准（放行优先）
 # 例：USER_ALLOW = {"example.com", "static.example.com"}
@@ -3271,7 +3272,7 @@ ALLOW_BAD_ROOTS |= set(_ABR_RESTORE_TXT.split())
 BAD_ALLOW_CONFLICT = set(_CONFLICT_TXT.split())
 # 2026-12-11 审计修复：2338 条冲突清单由自动扫描生成、未经人工审核，
 # 混入了大量"源白名单显式放行 + 黑名单源收录"的正常业务域。这些域一旦从白名单剔除，
-# 就会直接进入全量/750万/50万拦截清单。已实测高德三域（restapi/restsdk/store.is.autonavi）
+# 就会直接进入全量/750万/50万/20万拦截清单。已实测高德三域（restapi/restsdk/store.is.autonavi）
 # 因此全废；下面这批同属核心功能，按价值分级必进 750 万（多数也进 50 万）：
 #   短信/验证码：code.sms.mob.com、sdkapi.sms.mob.com（Mob 短信验证）、ac.dun.163yun.com（网易易盾）
 #   推送/云服务：access1.tpns.tencent.com（腾讯推送）、api.xmpush*.xiaomi.com（小米推送）、
@@ -3534,6 +3535,14 @@ def build(fetch_res=None):
     lite_500k_rules = force_list + base_500k
     lite_500k_rules = lite_500k_rules[:LITE_500K_TOTAL]
 
+    # 超轻量档 20 万：复用同一价值队列的前 20 万条（价值最高），
+    # 同样把 FORCE_BLOCK 置顶并尾部等量移除，总数恒定 20 万。
+    # lite_items 已按价值分级排序，取前 20 万即高价值优先；不含白名单。
+    items_200k = lite_items[:LITE_200K_TOTAL]
+    base_200k = sorted(v for d, (v, _) in items_200k if v not in force_set)
+    lite_200k_rules = force_list + base_200k
+    lite_200k_rules = lite_200k_rules[:LITE_200K_TOTAL]
+
     atomic_write_stream(
         os.path.join(DATA, "rules-lite.txt"),
         (f"! 精简版订阅规则 | 更新于 {ts}\n"
@@ -3546,7 +3555,13 @@ def build(fetch_res=None):
          f"! 纯拦截 {len(lite_500k_rules):,} 条 | 不含白名单 | 价值队列前50万+强制拦截\n"
          + "! " + "=" * 58 + "\n\n"),
         lite_500k_rules)
-    del lite_rules, lite_500k_rules, base_lite, base_500k, items_500k
+    atomic_write_stream(
+        os.path.join(DATA, "rules-lite-200k.txt"),
+        (f"! 超轻量版订阅规则（20万）| 更新于 {ts}\n"
+         f"! 纯拦截 {len(lite_200k_rules):,} 条 | 不含白名单 | 价值队列前20万+强制拦截\n"
+         + "! " + "=" * 58 + "\n\n"),
+        lite_200k_rules)
+    del lite_rules, lite_500k_rules, lite_200k_rules, base_lite, base_500k, base_200k, items_500k, items_200k
 
     allow_text = (f"! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高\n"
                   f"! 纯域名 {len(allow_set)} + 通配符 {len(allow_wild)} | 其中用户误杀放行 {len(USER_ALLOW)} 个\n"
@@ -3559,6 +3574,7 @@ def build(fetch_res=None):
             "lite_total": LITE_TOTAL, "lite_allow": 0,
             "lite_sum": LITE_TOTAL, "lite_cat": lite_cat,
             "lite_500k_total": LITE_500K_TOTAL,
+            "lite_200k_total": LITE_200K_TOTAL,
             "allow": len(allow_set) + len(allow_wild), "removed_sub": removed,
             "cat": cat_count, "per_src": per_src}
 
