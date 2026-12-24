@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9397 + 通配符 522 | 其中用户误杀放行 24 个
+! 纯域名 9397 + 通配符 523 | 其中用户误杀放行 24 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -9836,6 +9836,7 @@
 @@||sso.*.gov.vn^$stealth=dpi
 @@||st-*.dynamicyield.com/spa/json?sec=$domain=platekompaniet.no
 @@||st-*.dynamicyield.com/st*&inHead=true&id=*&jsession=*scriptVersion=*&noConsent=
+@@||st-*.dynamicyield.com/st/$domain=platekompaniet.no
 @@||st-*.dynamicyield.com/st?$script,domain=easytoys.pl|easytoys.nl|easytoys.be|easytoys.es|easytoys.it
 @@||st-*.dynamicyield.com/st?sec=$domain=platekompaniet.no
 @@||static*.nytimes.com/newsgraphics/*/_assets/graphics/$xmlhttprequest,elemhide,jsinject,extension
