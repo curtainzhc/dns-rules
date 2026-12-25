@@ -1,3 +1,7 @@
+【2026-12-25 13:52 定时更新】
+全量规则 11,997,432 条，较上次减少 358,428 条；精简版 7,500,000 条，无变化；放行白名单 9,920 条，无变化。
+本次 21 个规则源有变化：trli-Pro减少 356,528 条、hagezi-tif减少 1,580 条、1Hosts-Xtra减少 562 条、AdRules-plus增加 235 条、hagezi-AntiPiracy增加 180 条、dnshosts-all减少 64 条、PhishingArmy增加 46 条、ShadowWhisperer-Dating减少 41 条，另有 13 个源小幅变动。
+
 【2026-12-25 05:18 定时更新】
 全量规则 12,355,860 条，较上次减少 61,359 条；精简版 7,500,000 条，无变化；放行白名单 9,920 条，无变化。
 本次 23 个规则源有变化：trli-Pro减少 64,386 条、hagezi-Ultimate增加 2,146 条、1Hosts-Xtra增加 775 条、217heidai增加 254 条、PhishingArmy减少 213 条、hagezi-tif减少 190 条、dnshosts-all增加 141 条、hagezi-pro减少 136 条，另有 15 个源小幅变动。
@@ -189,4 +193,3 @@
 【2026-12-14 09:19 手动更新】
 全量规则 12,211,359 条，较上次增加 95 条；精简版 7,500,000 条，无变化；放行白名单 9,912 条，减少 10 条。
 本次 14 个规则源有变化：OISD-Big增加 81 条、AdGuard-DNS增加 16 条、Phishing-PhishTank增加 9 条、666rules增加 5 条、SM-AdHosts增加 5 条、217heidai增加 4 条、HG增加 3 条、trli-Pro增加 3 条，另有 6 个源小幅变动。
-
