@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9406 + 通配符 523 | 其中用户误杀放行 24 个
+! 纯域名 9420 + 通配符 525 | 其中用户误杀放行 24 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -176,6 +176,13 @@
 @@||abs.twimg.com^
 @@||absciss.algonoew.online^
 @@||abstream.to^
+@@||abtest-ch.snssdk.com^
+@@||abtest3-misc-hl.zijieapi.com^
+@@||abtest3-misc-lq.zijieapi.com^
+@@||abtest3-misc.zijieapi.com^
+@@||abtest5-misc-hl.zijieapi.com^
+@@||abtest5-misc-lq.zijieapi.com^
+@@||abtest5-misc.zijieapi.com^
 @@||abv-p.com^
 @@||ac.dun.163yun.com^
 @@||ac.ebis.ne.jp^
@@ -2968,6 +2975,7 @@
 @@||extractpics.com^
 @@||extraimage.co^
 @@||extreme-down.plus^
+@@||extshort.weixin.qq.com^
 @@||eyalo.com^
 @@||eyejokerdb.com^
 @@||ez3c.tw^
@@ -3241,6 +3249,9 @@
 @@||fritz.com^
 @@||friv.com^
 @@||frkn64modding.com^
+@@||frontier100-toutiao-hl.fqnovel.com^
+@@||frontier100-toutiao-lf.fqnovel.com^
+@@||frontier100-toutiao.toutiaoapi.com^
 @@||frontroute.org^
 @@||fruithosted.net^
 @@||fs-im-kefu.7moor-fs1.com^
@@ -3914,6 +3925,7 @@
 @@||ibon.com.tw^
 @@||icantw.com^
 @@||icbc.com.cn^
+@@||ichannel.snssdk.com^
 @@||ichberlin.com^
 @@||icloud-content.com^
 @@||icloud.apple.com^
@@ -8661,6 +8673,7 @@
 @@||vnhax.com^
 @@||vnjpclub.com^
 @@||vo.msecnd.net^
+@@||vod-settings.bytedanceapi.com^
 @@||vod.cc.163.com^
 @@||vod.olympics2010.msn.com^
 @@||vod.tvp.pl^
@@ -9157,6 +9170,7 @@
 @@||wwwimage-tve.cbsstatic.com^
 @@||wwwstream.pro^
 @@||wx.17u.cn^
+@@||wx.gtimg.com^
 @@||wx.qlogo.cn^
 @@||wx.qq.com^
 @@||wx.tenpay.com^
@@ -9487,6 +9501,7 @@
 @@||*.xn--ngstr-lra8j.com^
 @@||*.y.qq.com^$important
 @@||*.yt2api.com/api/$domain=ytapi.cc,stealth=referrer
+@@||*/snscosdownload/*/reserved/*$app=com.tencent.mm
 @@||*ad*.ksyungslb.com^
 @@||*apk.cosama.cn^
 @@||*hubst.guru/uploads/$stealth=referrer
@@ -9798,6 +9813,7 @@
 @@||pic*.zhimg.com^
 @@||play.*.com/vendor/VisitorAPI.js$domain=play.aetv.com|play.mylifetime.com
 @@||player*.cinestream.bid^$stealth=referrer
+@@||polaris*-normal-*.zijieapi.com^
 @@||pornhub.*/*?*&ajax=$xmlhttprequest
 @@||pornhub.*/*?ajax=*&$xmlhttprequest
 @@||pornhub.*/devices/wankband^$document
