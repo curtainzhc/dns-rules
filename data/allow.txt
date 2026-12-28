@@ -1,5 +1,5 @@
 ! 放行白名单 | 需与全量版 rules.txt 同时订阅，优先级最高
-! 纯域名 9398 + 通配符 523 | 其中用户误杀放行 24 个
+! 纯域名 9406 + 通配符 523 | 其中用户误杀放行 24 个
 ! ==========================================================
 
 @@||000714.xyz^
@@ -6380,7 +6380,14 @@
 @@||point.rakuten.co.jp^
 @@||pokemonblackwhite.com^
 @@||poki.com^
+@@||polaris-sinfonlinea.zijieapi.com^
 @@||polaris.yammer.com^
+@@||polaris3-normal-hl.zijieapi.com^
+@@||polaris3-normal-lf.zijieapi.com^
+@@||polaris3-normal-lq.zijieapi.com^
+@@||polaris5-normal-hl.zijieapi.com^
+@@||polaris5-normal-lf.zijieapi.com^
+@@||polaris5-normal-lq.zijieapi.com^
 @@||polfan.pl^
 @@||politics-dz.com^
 @@||politiken.dk^
@@ -7058,6 +7065,7 @@
 @@||securenetsystems.net^
 @@||secureservercdn.net^
 @@||securevideotoken.tmgrup.com.tr^
+@@||security-lq.snssdk.com^
 @@||security.snssdk.com^
 @@||security.taobao.com^
 @@||security.vivo.com^
