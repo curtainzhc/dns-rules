@@ -1,11 +1,11 @@
 {
-  "time": "2026-12-31 00:01",
+  "time": "2026-12-31 06:02",
   "event": "定时",
   "first": false,
   "total": {
-    "new": 12447793,
-    "old": 12482408,
-    "delta": -34615
+    "new": 12450241,
+    "old": 12447793,
+    "delta": 2448
   },
   "lite": {
     "new": 7500000,
@@ -21,148 +21,99 @@
     {
       "num": "41",
       "name": "trli-Pro",
-      "old": 9357215,
-      "new": 9316939,
-      "delta": -40276
-    },
-    {
-      "num": "23",
-      "name": "hagezi-gambling",
-      "old": 739079,
-      "new": 741088,
-      "delta": 2009
+      "old": 9316939,
+      "new": 9320566,
+      "delta": 3627
     },
     {
       "num": "21",
       "name": "hagezi-tif",
-      "old": 856505,
-      "new": 858188,
-      "delta": 1683
-    },
-    {
-      "num": "80",
-      "name": "hagezi-Ultimate",
-      "old": 12983,
-      "new": 13605,
-      "delta": 622
-    },
-    {
-      "num": "20",
-      "name": "hagezi-pro",
-      "old": 50560,
-      "new": 51109,
-      "delta": 549
-    },
-    {
-      "num": "79",
-      "name": "hagezi-AntiPiracy",
-      "old": 62718,
-      "new": 63150,
-      "delta": 432
+      "old": 858188,
+      "new": 857357,
+      "delta": -831
     },
     {
       "num": "18",
       "name": "dnshosts-all",
-      "old": 512803,
-      "new": 513152,
-      "delta": 349
-    },
-    {
-      "num": "19",
-      "name": "AdRules-plus",
-      "old": 4924,
-      "new": 4649,
-      "delta": -275
-    },
-    {
-      "num": "59",
-      "name": "PhishingArmy",
-      "old": 717,
-      "new": 882,
-      "delta": 165
-    },
-    {
-      "num": "89",
-      "name": "1Hosts-Xtra",
-      "old": 589194,
-      "new": 589328,
-      "delta": 134
+      "old": 513152,
+      "new": 512879,
+      "delta": -273
     },
     {
       "num": "04",
       "name": "217heidai",
-      "old": 52758,
-      "new": 52694,
-      "delta": -64
+      "old": 52694,
+      "new": 52786,
+      "delta": 92
     },
     {
-      "num": "35",
-      "name": "hagezi-DoH绕过",
-      "old": 39,
-      "new": 77,
-      "delta": 38
-    },
-    {
-      "num": "01",
-      "name": "天影ADS拦截",
-      "old": 128530,
-      "new": 128565,
-      "delta": 35
-    },
-    {
-      "num": "77",
-      "name": "ShadowWhisperer-Malware",
-      "old": 3529,
-      "new": 3535,
-      "delta": 6
-    },
-    {
-      "num": "52",
-      "name": "URLHaus",
-      "old": 22,
-      "new": 18,
-      "delta": -4
-    },
-    {
-      "num": "88",
-      "name": "ShadowWhisperer-Tracking",
-      "old": 4086,
-      "new": 4083,
-      "delta": -3
+      "num": "59",
+      "name": "PhishingArmy",
+      "old": 882,
+      "new": 864,
+      "delta": -18
     },
     {
       "num": "38",
       "name": "OISD-Big",
-      "old": 34,
-      "new": 37,
-      "delta": 3
+      "old": 37,
+      "new": 25,
+      "delta": -12
     },
     {
-      "num": "82",
-      "name": "hagezi-ProPlus",
-      "old": 6,
-      "new": 3,
-      "delta": -3
+      "num": "89",
+      "name": "1Hosts-Xtra",
+      "old": 589328,
+      "new": 589318,
+      "delta": -10
     },
     {
-      "num": "51",
-      "name": "Scam-DurableNapkin",
-      "old": 6,
-      "new": 4,
-      "delta": -2
+      "num": "20",
+      "name": "hagezi-pro",
+      "old": 51109,
+      "new": 51117,
+      "delta": 8
     },
     {
-      "num": "70",
-      "name": "hagezi-Normal",
-      "old": 108,
-      "new": 107,
-      "delta": -1
+      "num": "23",
+      "name": "hagezi-gambling",
+      "old": 741088,
+      "new": 741081,
+      "delta": -7
     },
     {
       "num": "67",
       "name": "Phishing-PhishTank",
-      "old": 22,
-      "new": 21,
+      "old": 21,
+      "new": 14,
+      "delta": -7
+    },
+    {
+      "num": "80",
+      "name": "hagezi-Ultimate",
+      "old": 13605,
+      "new": 13601,
+      "delta": -4
+    },
+    {
+      "num": "14",
+      "name": "HG",
+      "old": 6528,
+      "new": 6530,
+      "delta": 2
+    },
+    {
+      "num": "79",
+      "name": "hagezi-AntiPiracy",
+      "old": 63150,
+      "new": 63149,
+      "delta": -1
+    },
+    {
+      "num": "77",
+      "name": "ShadowWhisperer-Malware",
+      "old": 3535,
+      "new": 3534,
       "delta": -1
     }
   ]
