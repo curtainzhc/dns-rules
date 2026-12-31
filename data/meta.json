@@ -1,39 +1,39 @@
 {
-  "updated_at": "2026-12-30 22:01:58 UTC",
-  "updated_ts": 1798668130,
-  "total": 12450241,
+  "updated_at": "2026-12-31 06:07:34 UTC",
+  "updated_ts": 1798697268,
+  "total": 12013412,
   "lite_total": 7500000,
   "lite_allow": 0,
   "lite_sum": 7500000,
   "lite_cat": {
     "设备原生广告": 2663,
-    "国内广告": 341718,
+    "国内广告": 296352,
     "广告": 42,
-    "动态DNS/威胁": 1894,
+    "动态DNS/威胁": 1892,
     "国际广告/隐私": 1623,
-    "隐私追踪": 9932,
-    "威胁情报": 912182,
-    "赌博/成人": 741081,
-    "综合hosts": 5488750,
+    "隐私追踪": 9933,
+    "威胁情报": 939795,
+    "赌博/成人": 740822,
+    "综合hosts": 5506811,
     "补充拦截": 5,
-    "其他": 151
+    "其他": 103
   },
   "lite_500k_total": 500000,
   "lite_200k_total": 200000,
   "allow": 9945,
-  "removed_sub": 79166,
+  "removed_sub": 78677,
   "cat": {
     "设备原生广告": 2663,
-    "动态DNS/威胁": 1894,
-    "国内广告": 341718,
-    "国际广告/隐私": 594811,
-    "隐私追踪": 9932,
-    "威胁情报": 912182,
-    "赌博/成人": 741081,
-    "综合hosts": 9760626,
+    "动态DNS/威胁": 1892,
+    "国内广告": 296352,
+    "国际广告/隐私": 595129,
+    "隐私追踪": 9933,
+    "威胁情报": 939795,
+    "赌博/成人": 740822,
+    "综合hosts": 9342713,
     "区域广告": 936,
-    "补充拦截": 83826,
-    "其他": 560,
+    "补充拦截": 82652,
+    "其他": 513,
     "广告": 12
   },
   "per_src": {
@@ -48,27 +48,27 @@
     "32": 298,
     "33": 512,
     "34": 261,
-    "22": 1894,
-    "05": 818,
+    "22": 1892,
+    "05": 829,
     "12": 321,
     "13": 4277,
-    "11": 2620,
-    "14": 6530,
-    "16": 3293,
+    "11": 2616,
+    "14": 6527,
+    "16": 3288,
     "08": 3367,
     "09": 22,
-    "17": 8508,
+    "17": 8509,
     "03": 89987,
-    "10": 9932,
+    "10": 9933,
     "06": 41773,
     "01": 128565,
-    "21": 857357,
-    "19": 4649,
-    "04": 52786,
-    "20": 51117,
-    "23": 741081,
-    "18": 512879,
-    "41": 9320566,
+    "21": 839178,
+    "19": 4905,
+    "04": 7171,
+    "20": 96925,
+    "23": 740822,
+    "18": 512633,
+    "41": 8902631,
     "42": 0,
     "43": 0,
     "44": 1,
@@ -79,14 +79,14 @@
     "49": 0,
     "50": 22,
     "51": 4,
-    "52": 18,
+    "52": 20,
     "53": 17,
     "54": 2,
     "55": 1031,
     "56": 0,
     "57": 13,
     "58": 0,
-    "59": 864,
+    "59": 612,
     "60": 0,
     "61": 3,
     "62": 0,
@@ -94,37 +94,37 @@
     "64": 71,
     "65": 1,
     "66": 0,
-    "67": 14,
+    "67": 13,
     "68": 0,
     "69": 38,
-    "70": 107,
+    "70": 2,
     "71": 1,
     "72": 20,
     "73": 16,
     "74": 3,
     "75": 0,
     "76": 0,
-    "77": 3534,
+    "77": 3544,
     "78": 0,
-    "79": 63149,
-    "80": 13601,
+    "79": 63386,
+    "80": 12288,
     "81": 0,
-    "82": 3,
+    "82": 0,
     "83": 0,
     "84": 0,
     "85": 922,
     "86": 0,
-    "87": 6966,
-    "88": 4083,
-    "89": 589318,
+    "87": 6976,
+    "88": 4086,
+    "89": 589630,
     "90": 0,
     "02": 0,
     "07": 0,
-    "35": 77,
+    "35": 27,
     "36": 3,
     "37": 0,
-    "38": 25,
-    "39": 0,
+    "38": 26,
+    "39": 2,
     "40": 74,
     "91": 229,
     "92": 152,
@@ -153,13 +153,13 @@
     "04": {
       "name": "217heidai",
       "ok": true,
-      "bytes": 6782041,
+      "bytes": 5394581,
       "stale_rounds": 0
     },
     "05": {
       "name": "AWAvenue",
       "ok": true,
-      "bytes": 24538,
+      "bytes": 24756,
       "stale_rounds": 0
     },
     "06": {
@@ -189,7 +189,7 @@
     "10": {
       "name": "EasyPrivacy",
       "ok": true,
-      "bytes": 1460261,
+      "bytes": 1460305,
       "stale_rounds": 0
     },
     "11": {
@@ -237,31 +237,31 @@
     "19": {
       "name": "AdRules-plus",
       "ok": true,
-      "bytes": 19889643,
+      "bytes": 19900734,
       "stale_rounds": 0
     },
     "20": {
       "name": "hagezi-pro",
       "ok": true,
-      "bytes": 5608712,
+      "bytes": 5609993,
       "stale_rounds": 0
     },
     "21": {
       "name": "hagezi-tif",
       "ok": true,
-      "bytes": 18053275,
+      "bytes": 17668717,
       "stale_rounds": 0
     },
     "22": {
       "name": "hagezi-dyndns",
       "ok": true,
-      "bytes": 30071,
+      "bytes": 30033,
       "stale_rounds": 0
     },
     "23": {
       "name": "hagezi-gambling",
       "ok": true,
-      "bytes": 15626369,
+      "bytes": 15619154,
       "stale_rounds": 0
     },
     "24": {
@@ -332,56 +332,56 @@
     },
     "35": {
       "name": "hagezi-DoH绕过",
-      "ok": true,
+      "ok": false,
       "bytes": 318921,
-      "stale_rounds": 0
+      "stale_rounds": 1
     },
     "36": {
       "name": "AdGuard-DNS",
       "ok": true,
-      "bytes": 5195437,
+      "bytes": 5198547,
       "stale_rounds": 0
     },
     "37": {
       "name": "AdGuard-钓鱼",
       "ok": true,
-      "bytes": 423679,
+      "bytes": 423069,
       "stale_rounds": 0
     },
     "38": {
       "name": "OISD-Big",
       "ok": true,
-      "bytes": 4962595,
+      "bytes": 4970750,
       "stale_rounds": 0
     },
     "39": {
       "name": "hagezi-Fake",
-      "ok": true,
+      "ok": false,
       "bytes": 199988,
-      "stale_rounds": 0
+      "stale_rounds": 1
     },
     "40": {
       "name": "hagezi-Hoster",
-      "ok": true,
+      "ok": false,
       "bytes": 20753,
-      "stale_rounds": 0
+      "stale_rounds": 1
     },
     "41": {
       "name": "trli-Pro",
       "ok": true,
-      "bytes": 252946299,
+      "bytes": 244313882,
       "stale_rounds": 0
     },
     "42": {
       "name": "EasyList-China",
       "ok": true,
-      "bytes": 494548,
+      "bytes": 494616,
       "stale_rounds": 0
     },
     "43": {
       "name": "hagezi-Fake镜像",
       "ok": true,
-      "bytes": 200136,
+      "bytes": 200137,
       "stale_rounds": 0
     },
     "44": {
@@ -398,9 +398,9 @@
     },
     "46": {
       "name": "OISD-Small",
-      "ok": false,
-      "bytes": 1603743,
-      "stale_rounds": 1
+      "ok": true,
+      "bytes": 1604519,
+      "stale_rounds": 0
     },
     "47": {
       "name": "Dandelion-GameConsole",
@@ -429,13 +429,13 @@
     "51": {
       "name": "Scam-DurableNapkin",
       "ok": true,
-      "bytes": 18381,
+      "bytes": 18360,
       "stale_rounds": 0
     },
     "52": {
       "name": "URLHaus",
       "ok": true,
-      "bytes": 407909,
+      "bytes": 407384,
       "stale_rounds": 0
     },
     "53": {
@@ -477,7 +477,7 @@
     "59": {
       "name": "PhishingArmy",
       "ok": true,
-      "bytes": 3184289,
+      "bytes": 3182385,
       "stale_rounds": 0
     },
     "60": {
@@ -519,13 +519,13 @@
     "66": {
       "name": "AdRules-DNS",
       "ok": true,
-      "bytes": 5617847,
+      "bytes": 5623531,
       "stale_rounds": 0
     },
     "67": {
       "name": "Phishing-PhishTank",
       "ok": true,
-      "bytes": 430288,
+      "bytes": 429644,
       "stale_rounds": 0
     },
     "68": {
@@ -537,13 +537,13 @@
     "69": {
       "name": "StevenBlack",
       "ok": true,
-      "bytes": 2582389,
+      "bytes": 2580928,
       "stale_rounds": 0
     },
     "70": {
       "name": "hagezi-Normal",
       "ok": true,
-      "bytes": 4528598,
+      "bytes": 4530581,
       "stale_rounds": 0
     },
     "71": {
@@ -579,7 +579,7 @@
     "76": {
       "name": "CERT-Polska",
       "ok": true,
-      "bytes": 3625730,
+      "bytes": 3639809,
       "stale_rounds": 0
     },
     "77": {
@@ -597,13 +597,13 @@
     "79": {
       "name": "hagezi-AntiPiracy",
       "ok": true,
-      "bytes": 1517528,
+      "bytes": 1517589,
       "stale_rounds": 0
     },
     "80": {
       "name": "hagezi-Ultimate",
       "ok": true,
-      "bytes": 7184794,
+      "bytes": 7191878,
       "stale_rounds": 0
     },
     "81": {
@@ -615,7 +615,7 @@
     "82": {
       "name": "hagezi-ProPlus",
       "ok": true,
-      "bytes": 6523676,
+      "bytes": 6527490,
       "stale_rounds": 0
     },
     "83": {
@@ -645,7 +645,7 @@
     "87": {
       "name": "hagezi-URLShortener",
       "ok": true,
-      "bytes": 131596,
+      "bytes": 131671,
       "stale_rounds": 0
     },
     "88": {
@@ -669,13 +669,13 @@
     "91": {
       "name": "rentianyu-AdSet",
       "ok": true,
-      "bytes": 4923913,
+      "bytes": 4922378,
       "stale_rounds": 0
     },
     "92": {
       "name": "lingeringsound-adblock-auto",
       "ok": true,
-      "bytes": 9650492,
+      "bytes": 9653449,
       "stale_rounds": 0
     },
     "93": {
@@ -687,7 +687,7 @@
     "94": {
       "name": "lingeringsound-10007",
       "ok": true,
-      "bytes": 362794,
+      "bytes": 364819,
       "stale_rounds": 0
     }
   }
